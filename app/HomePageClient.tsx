@@ -324,25 +324,17 @@ function HomePageClientInner({ initialProducts }: { initialProducts: any[] }) {
 
   return (
     <PublicRoute>
-      <div
-        style={{
-          minHeight: '100vh',
-          backgroundColor: '#ffffff'
-        }}
-      >
-        <div className="mx-auto" style={{ maxWidth: '1200px', padding: '0 16px' }}>
+      <div className="min-h-screen bg-white">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="pt-4">
             <EditableMessagesBanner location="homepage" />
           </div>
-        </div>
         {/* Hero Section - La Marketplace du Futur */}
         <section
+          className="relative overflow-hidden bg-white text-black py-12 sm:py-20 lg:py-24"
           style={{
             position: 'relative',
             overflow: 'hidden',
-            backgroundColor: '#ffffff',
-            color: '#000000',
-            padding: '80px 0'
           }}
         >
           <div
@@ -527,8 +519,7 @@ function HomePageClientInner({ initialProducts }: { initialProducts: any[] }) {
         </section>
 
         {/* Section Produits Populaires */}
-        <section style={{
-          padding: '80px 0',
+        <section className="py-12 sm:py-20 bg-white" style={{
           backgroundColor: 'white'
         }}>
           <div style={{
@@ -564,11 +555,7 @@ function HomePageClientInner({ initialProducts }: { initialProducts: any[] }) {
             ) : dbProducts.length === 0 ? (
               <div style={{ padding: '16px 0', color: '#535455', textAlign: 'center' }}>Aucun produit populaire pour le moment.</div>
             ) : (
-              <div style={{
-                display: 'grid',
-                gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))',
-                gap: '32px'
-              }}>
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6 lg:gap-8">
                 {dbProducts.map((product) => (
                   <AdvancedProductCard
                     key={String(product.id)}
@@ -642,8 +629,7 @@ function HomePageClientInner({ initialProducts }: { initialProducts: any[] }) {
         </section>
 
         {/* Section Fonctionnalités Exclusives */}
-        <section style={{
-          padding: '80px 0',
+        <section className="py-12 sm:py-20 bg-gray-50" style={{
           backgroundColor: '#f8fafc'
         }}>
           <div style={{
@@ -674,11 +660,7 @@ function HomePageClientInner({ initialProducts }: { initialProducts: any[] }) {
               </p>
             </div>
 
-            <div style={{
-              display: 'grid',
-              gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))',
-              gap: '32px'
-            }}>
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6 lg:gap-8">
               {/* Fonctionnalité 1 - Système de Points Révolutionnaire */}
               <Card style={{
                 border: 'none',
@@ -965,8 +947,7 @@ function HomePageClientInner({ initialProducts }: { initialProducts: any[] }) {
       </section>
 
       {/* Section CTA - Prêt à Révolutionner Votre Commerce */}
-      <section style={{
-        padding: '80px 0',
+      <section className="py-12 sm:py-20 text-center bg-orange-500 text-white" style={{
         backgroundColor: '#ff6600',
         color: 'white',
         textAlign: 'center'
@@ -1066,8 +1047,7 @@ function HomePageClientInner({ initialProducts }: { initialProducts: any[] }) {
       </section>
       
       {/* Section Statistiques */}
-      <section style={{
-        padding: '60px 0',
+      <section className="py-8 sm:py-16 bg-gray-50" style={{
         backgroundColor: '#f8fafc'
       }}>
         <div style={{
@@ -1075,12 +1055,7 @@ function HomePageClientInner({ initialProducts }: { initialProducts: any[] }) {
           margin: '0 auto',
           padding: '0 16px'
         }}>
-          <div style={{
-            display: 'grid',
-            gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))',
-            gap: '32px',
-            textAlign: 'center'
-          }}>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6 text-center">
             {/* Statistique 1 */}
             <div style={{
               animation: 'fadeInUp 1s ease-out 3.2s both'
@@ -1176,6 +1151,8 @@ function HomePageClientInner({ initialProducts }: { initialProducts: any[] }) {
         {isModalOpen && selectedProduct && (
           <ProductModal product={selectedProduct} isOpen={isModalOpen} onClose={handleCloseProductModal} />
         )}
+
+        </div>
 
         {/* Container des notifications modernes */}
         <NotificationContainer />

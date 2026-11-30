@@ -435,7 +435,7 @@ export default function AdvancedProductCard({
 
   return (
     <Card 
-      className="group hover:shadow-2xl transition-all duration-500 overflow-hidden border-0 bg-white rounded-2xl transform hover:scale-105 hover:-translate-y-2 cursor-pointer"
+      className="group overflow-hidden border-0 bg-white rounded-2xl cursor-pointer"
     >
              <div 
          className="relative overflow-hidden cursor-pointer"
@@ -500,7 +500,7 @@ export default function AdvancedProductCard({
            alt={product.name}
            width={300}
            height={300}
-           className="w-full h-56 object-cover group-hover:scale-110 transition-transform duration-700"
+           className="w-full h-48 sm:h-56 md:h-64 object-cover"
          />
 
         {/* Animated Background Gradient */}
@@ -576,12 +576,12 @@ export default function AdvancedProductCard({
         )}
 
         {/* Floating Action Buttons - Positionnés en dessous du badge de réduction */}
-        <div className="absolute top-12 right-3 flex flex-col space-y-2 opacity-0 group-hover:opacity-100 transition-all duration-500 transform translate-y-2 group-hover:translate-y-0">
+        <div className="absolute top-4 right-3 flex flex-col space-y-2 opacity-0 group-hover:opacity-100 transition-all duration-300 transform translate-y-2 group-hover:translate-y-0">
           {/* Bouton Favori */}
           <Button
             variant="ghost"
             size="icon"
-            className={`${isInWishlist ? 'bg-red-50 hover:bg-red-100' : 'bg-white/90 hover:bg-white'} shadow-lg rounded-full h-9 w-9 transition-all duration-300 relative overflow-hidden group`}
+            className={`${isInWishlist ? 'bg-red-50 hover:bg-red-100' : 'bg-white/90 hover:bg-white'} shadow-lg rounded-full h-11 w-11 min-h-[44px] min-w-[44px] transition-all duration-300 relative overflow-hidden group`}
             onClick={(e: MouseEvent) => {
               e.stopPropagation()
               if (!requireAuth("Connectez-vous pour ajouter aux favoris.")) {
@@ -610,7 +610,7 @@ export default function AdvancedProductCard({
           <Button
             variant="ghost"
             size="icon"
-            className="bg-white/90 hover:bg-white shadow-lg rounded-full h-9 w-9 transition-all duration-300 relative overflow-hidden group"
+            className="bg-white/90 hover:bg-white shadow-lg rounded-full h-11 w-11 min-h-[44px] min-w-[44px] transition-all duration-300 relative overflow-hidden group"
             onClick={(e: MouseEvent) => {
               e.stopPropagation()
               if (!requireAuth("Connectez-vous pour ajouter au panier.")) {
@@ -632,7 +632,7 @@ export default function AdvancedProductCard({
           <Button
             variant="ghost"
             size="icon"
-            className="bg-white/90 hover:bg-white shadow-lg rounded-full h-9 w-9 transition-all duration-300 relative overflow-hidden group"
+            className="bg-white/90 hover:bg-white shadow-lg rounded-full h-11 w-11 min-h-[44px] min-w-[44px] transition-all duration-300 relative overflow-hidden group"
             onClick={(e: MouseEvent) => {
               e.stopPropagation()
               if (!requireAuth("Connectez-vous pour comparer des produits.")) {
@@ -656,7 +656,7 @@ export default function AdvancedProductCard({
           <Button
             variant="ghost"
             size="icon"
-            className="bg-white/90 hover:bg-white shadow-lg rounded-full h-9 w-9 transition-all duration-300 relative overflow-hidden group"
+            className="bg-white/90 hover:bg-white shadow-lg rounded-full h-11 w-11 min-h-[44px] min-w-[44px] transition-all duration-300 relative overflow-hidden group"
             onClick={(e) => {
               e.stopPropagation()
               console.log('🛍️ Bouton chat carte produit cliqué pour:', product.name)
@@ -814,9 +814,9 @@ export default function AdvancedProductCard({
         </div>
       </CardContent>
 
-      <CardFooter className="p-6 pt-0 space-y-3">
+      <CardFooter className="p-4 sm:p-6 pt-0 space-y-3">
         <div className="flex flex-col space-y-3 w-full">
-          <div className="flex space-x-3 w-full">
+          <div className="flex flex-col sm:flex-row space-y-3 sm:space-y-0 sm:space-x-3 w-full">
             <Button
               className="flex-1 bg-gradient-to-r from-[#ff6600] to-[#ff8533] hover:from-[#e55a00] hover:to-[#ff6600] text-white border-0 shadow-lg transform hover:scale-105 transition-all duration-300 relative overflow-hidden group"
               onClick={() => {

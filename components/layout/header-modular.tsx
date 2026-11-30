@@ -4,7 +4,7 @@ import { useMemo, useState, useEffect, useRef, useCallback, ReactNode } from "re
 import { usePathname, useRouter } from "next/navigation"
 import Link from "next/link"
 import Image from "next/image"
-import { Search, ChevronDown, Gift, Heart, ShoppingCart, User, ChevronLeft, ChevronRight, Home, ShoppingBag, Grid, Flame, Sparkles, Store, Headphones, Lock, Truck, LogOut, Settings, CreditCard, Bell, Package, MapPin, Clock, CheckCircle, X, Share2, Coins, Star, BarChart3, Shield, Trash2, Zap, Smartphone, RefreshCw, Phone, Mail, Minus, Plus, Calculator, Info, Calendar, MessageCircle, MessageSquare, FileText, Download, Copy, Printer, HelpCircle, Save, Globe, ArrowLeft, ArrowRight, Volume2, RotateCcw, AlertTriangle, List, BookOpen, Send, Users, Building, Car, Camera, Music, Gamepad2, Palette, Wrench, Hammer, Drill, Ruler, Microscope, TestTube, Atom, Dna, Leaf, Flower, Sun, Moon, Cloud, Wind, Rainbow, Umbrella, Snowflake, Droplets, Waves, Fish, Bird, Cat, Dog, Rabbit, Mouse, Rat, Turtle, Shell, Diamond, Bone, Eye, Glasses, Shirt, Wallet, Backpack, Briefcase, Bed, Table, Apple, Play, Smile, Paperclip } from "lucide-react"
+import { Search, ChevronDown, Gift, Heart, ShoppingCart, User, ChevronLeft, ChevronRight, Home, ShoppingBag, Grid, Flame, Sparkles, Store, Headphones, Lock, Truck, LogOut, Settings, CreditCard, Bell, Package, MapPin, Clock, CheckCircle, X, Share2, Coins, Star, BarChart3, Shield, Trash2, Zap, Smartphone, RefreshCw, Phone, Mail, Minus, Plus, Calculator, Info, Calendar, MessageCircle, MessageSquare, FileText, Download, Copy, Printer, HelpCircle, Save, Globe, ArrowLeft, ArrowRight, Volume2, RotateCcw, AlertTriangle, List, Menu, BookOpen, Send, Users, Building, Car, Camera, Music, Gamepad2, Palette, Wrench, Hammer, Drill, Ruler, Microscope, TestTube, Atom, Dna, Leaf, Flower, Sun, Moon, Cloud, Wind, Rainbow, Umbrella, Snowflake, Droplets, Waves, Fish, Bird, Cat, Dog, Rabbit, Mouse, Rat, Turtle, Shell, Diamond, Bone, Eye, Glasses, Shirt, Wallet, Backpack, Briefcase, Bed, Table, Apple, Play, Smile, Paperclip } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
@@ -32,6 +32,8 @@ import HeaderCart from "./header-cart"
 import HeaderWishlist from "./header-wishlist"
 import HeaderCompare from "./header-compare"
 import HeaderDelivery from "./header-delivery"
+import MobileMenu from "./mobile-menu"
+import MobileBottomNav from "./mobile-bottom-nav"
 
 const renderGuestActions = () => (
   <div className="flex items-center space-x-3">
@@ -159,6 +161,7 @@ export default function HeaderModular({
   })
   const [isClient, setIsClient] = useState(false)
   const [showUserDropdown, setShowUserDropdown] = useState(false)
+  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false)
   const userDropdownRef = useRef<HTMLDivElement | null>(null)
   const [userRole, setUserRole] = useState<UserRole>('client')
   const [userId, setUserId] = useState<string>("INV-0000")
@@ -1184,7 +1187,17 @@ export default function HeaderModular({
             </div>
           </div>
 
-          <div className="flex items-center space-x-3">
+          <div className="flex items-center space-x-3 md:space-x-4">
+            {/* Bouton hamburger mobile */}
+            <button
+              type="button"
+              onClick={() => setIsMobileMenuOpen((prev) => !prev)}
+              className="md:hidden p-2 text-white hover:text-orange-200 transition-colors"
+              aria-label="Ouvrir le menu"
+            >
+              <Menu className="w-6 h-6" />
+            </button>
+
             {hideUserActions ? (
               renderGuestActions()
             ) : resolvedLoggedIn ? (
@@ -1577,7 +1590,7 @@ export default function HeaderModular({
           </div>
         </div>
 
-        <nav className="border-t border-gray-600 bg-gray-700">
+        <nav className="md:hidden border-t border-gray-600 bg-gray-700">
           <div className="flex items-center justify-center space-x-12 py-4">
             <Link
               href="/"
@@ -1686,6 +1699,19 @@ export default function HeaderModular({
           </div>
         </nav>
       </div>
+
+      {/* Menu mobile (drawer) */}
+      <MobileMenu
+        isOpen={isMobileMenuOpen}
+        onClose={() => setIsMobileMenuOpen(false)}
+        cartCount={cartItems}
+        wishlistCount={wishlistItems}
+        compareCount={compareListLength}
+      />
+
+      {/* Navigation inférieure type app native (mobile seulement) */}
+      <MobileBottomNav />
+
     </header>
   )
 }
