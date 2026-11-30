@@ -2,7 +2,7 @@
 
 import Link from 'next/link'
 import { usePathname, useRouter } from 'next/navigation'
-import { X, ShoppingCart, Heart, User, BarChart3, Truck, LogOut, Settings } from 'lucide-react'
+import { X, Home, Search, ShoppingCart, Heart, User, BarChart3, Truck, LogOut, Settings, Grid, Flame, Sparkles, Store, Headphones } from 'lucide-react'
 import { useAuth } from '@/contexts/AuthContext'
 
 interface MobileMenuProps {
