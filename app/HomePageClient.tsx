@@ -643,7 +643,7 @@ function HomePageClientInner({ initialProducts }: { initialProducts: any[] }) {
             margin: '0 auto',
             padding: '0 16px'
           }}>
-            <div style={{
+            <div className="home-feature-heading" style={{
               textAlign: 'center',
               marginBottom: '64px',
               animation: 'fadeInUp 1s ease-out 1.8s both'
@@ -666,7 +666,11 @@ function HomePageClientInner({ initialProducts }: { initialProducts: any[] }) {
               </p>
             </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6 lg:gap-8">
+            <AutoScrollRail
+              ariaLabel="Fonctionnalités exclusives"
+              className="grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-6 lg:grid-cols-3 lg:gap-8"
+              itemClassName="auto-scroll-rail-item--feature"
+            >
               {/* Fonctionnalité 1 - Système de Points Révolutionnaire */}
               <Card style={{
                 border: 'none',
@@ -948,7 +952,7 @@ function HomePageClientInner({ initialProducts }: { initialProducts: any[] }) {
                 Suggestions intelligentes, recherche vocale et visuelle, assistant virtuel intégré pour une expérience sur mesure.
               </p>
             </Card>
-          </div>
+            </AutoScrollRail>
         </div>
       </section>
 
@@ -1061,95 +1065,87 @@ function HomePageClientInner({ initialProducts }: { initialProducts: any[] }) {
           margin: '0 auto',
           padding: '0 16px'
         }}>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6 text-center">
+          <AutoScrollRail
+            ariaLabel="Statistiques de Probooster"
+            className="grid grid-cols-1 gap-3 text-center sm:grid-cols-2 sm:gap-6 lg:grid-cols-4"
+            itemClassName="auto-scroll-rail-item--stat"
+          >
             {/* Statistique 1 */}
-            <div style={{
+            <div className="flex min-h-28 flex-col items-center justify-center rounded-xl bg-white px-3 py-3 text-center shadow-sm sm:min-h-36" style={{
               animation: 'fadeInUp 1s ease-out 3.2s both'
             }}>
               <div style={{
-                fontSize: '3rem',
                 fontWeight: 'bold',
-              color: '#ff6600',
-                marginBottom: '8px',
+                color: '#ff6600',
                 animation: 'bounce 2s ease-in-out infinite 0.5s'
-              }} className="heartbeat-animation neon-glow">
+              }} className="mb-1 text-2xl leading-none heartbeat-animation neon-glow sm:text-4xl">
                 50K+
               </div>
               <div style={{
-              fontSize: '1.125rem',
                 color: '#535455',
                 fontWeight: '500'
-              }}>
+              }} className="text-xs leading-tight sm:text-base">
                 Utilisateurs Actifs
               </div>
             </div>
             
             {/* Statistique 2 */}
-            <div style={{
+            <div className="flex min-h-28 flex-col items-center justify-center rounded-xl bg-white px-3 py-3 text-center shadow-sm sm:min-h-36" style={{
               animation: 'fadeInUp 1s ease-out 3.4s both'
             }}>
               <div style={{
-                fontSize: '3rem',
                 fontWeight: 'bold',
                 color: '#4f46e5',
-                marginBottom: '8px',
                 animation: 'bounce 2s ease-in-out infinite 1s'
-              }} className="heartbeat-animation neon-glow">
+              }} className="mb-1 text-2xl leading-none heartbeat-animation neon-glow sm:text-4xl">
                 1M+
               </div>
               <div style={{
-              fontSize: '1.125rem',
                 color: '#535455',
                 fontWeight: '500'
-              }}>
+              }} className="text-xs leading-tight sm:text-base">
                 Points Distribués
               </div>
             </div>
             
             {/* Statistique 3 */}
-            <div style={{
+            <div className="flex min-h-28 flex-col items-center justify-center rounded-xl bg-white px-3 py-3 text-center shadow-sm sm:min-h-36" style={{
               animation: 'fadeInUp 1s ease-out 3.6s both'
             }}>
               <div style={{
-                fontSize: '3rem',
                 fontWeight: 'bold',
                 color: '#10b981',
-                marginBottom: '8px',
                 animation: 'bounce 2s ease-in-out infinite 1.5s'
-              }} className="heartbeat-animation neon-glow">
+              }} className="mb-1 text-2xl leading-none heartbeat-animation neon-glow sm:text-4xl">
                 95%
               </div>
               <div style={{
-                fontSize: '1.125rem',
                 color: '#535455',
                 fontWeight: '500'
-              }}>
+              }} className="text-xs leading-tight sm:text-base">
                 Satisfaction Client
               </div>
             </div>
             
             {/* Statistique 4 */}
-            <div style={{
+            <div className="flex min-h-28 flex-col items-center justify-center rounded-xl bg-white px-3 py-3 text-center shadow-sm sm:min-h-36" style={{
               animation: 'fadeInUp 1s ease-out 3.8s both'
             }}>
               <div style={{
-                fontSize: '3rem',
                 fontWeight: 'bold',
                 color: '#8b5cf6',
-                marginBottom: '8px',
                 animation: 'bounce 2s ease-in-out infinite 2s'
-              }} className="heartbeat-animation neon-glow">
+              }} className="mb-1 text-2xl leading-none heartbeat-animation neon-glow sm:text-4xl">
                 24/7
               </div>
               <div style={{
-                fontSize: '1.125rem',
                 color: '#535455',
                 fontWeight: '500'
-              }}>
+              }} className="text-xs leading-tight sm:text-base">
                 Support Disponible
               </div>
             </div>
-          </div>
+          </AutoScrollRail>
         </div>
       </section>
 

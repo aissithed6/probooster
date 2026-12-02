@@ -19,6 +19,7 @@ interface ShareButtonsProps {
   productName: string
   vendorId: string
   productUrl?: string
+  compactMobile?: boolean
   shareData?: {
     facebook: number
     twitter: number
@@ -32,6 +33,7 @@ export default function ShareButtons({
   productName,
   vendorId,
   productUrl = "",
+  compactMobile = false,
   shareData = { facebook: 0, twitter: 0, whatsapp: 0, instagram: 0 },
 }: ShareButtonsProps) {
   const { user } = useAuth()
@@ -232,7 +234,7 @@ export default function ShareButtons({
   const totalShares = Object.values(shares).reduce((sum, count) => sum + count, 0)
 
   return (
-    <div className="flex items-center space-x-2">
+    <div className={compactMobile ? "flex shrink-0 items-center" : "flex items-center space-x-2"}>
       <ShareConfirmModal
         open={confirmOpen}
         platform={(confirmPlatform || 'copy') as any}
@@ -274,13 +276,15 @@ export default function ShareButtons({
           <Button
             variant="outline"
             size="sm"
-            className="bg-transparent border-[#ff6600] text-[#ff6600] hover:bg-[#ff6600] hover:text-white group animate-pulse"
+            aria-label="Partager le produit"
+            title="Partager"
+            className={`group border-[#ff6600] bg-transparent text-[#ff6600] hover:bg-[#ff6600] hover:text-white ${compactMobile ? "h-10 w-10 shrink-0 justify-center px-0 sm:h-auto sm:w-auto sm:px-3" : "animate-pulse"}`}
             disabled={isSharing}
           >
-            <Share2 className="h-4 w-4 mr-1 group-hover:scale-110 transition-transform duration-300 animate-bounce" />
-            Partager
+            <Share2 className={`h-4 w-4 group-hover:scale-110 transition-transform duration-300 ${compactMobile ? "sm:mr-1" : "mr-1 animate-bounce"}`} />
+            <span className={compactMobile ? "hidden sm:inline" : undefined}>Partager</span>
             {totalShares > 0 && (
-              <Badge className="ml-2 bg-[#ff6600] text-white text-xs animate-pulse">
+              <Badge className={`ml-2 bg-[#ff6600] text-xs text-white animate-pulse ${compactMobile ? "hidden sm:inline-flex" : ""}`}>
                 {totalShares}
               </Badge>
             )}

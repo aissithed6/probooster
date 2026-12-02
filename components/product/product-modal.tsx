@@ -2079,24 +2079,24 @@ export default function ProductModal({
               </div>
 
               {/* Action Buttons */}
-              <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+              <div className="grid grid-cols-2 gap-2 sm:gap-3">
                 <Button 
-                  className="bg-[#ff6600] hover:bg-[#e55a00] text-white py-3 text-lg font-semibold transform hover:scale-105 transition-all duration-300 hover:shadow-lg active:scale-95"
+                  className="min-w-0 whitespace-normal bg-[#ff6600] px-2 py-2 text-xs font-semibold leading-tight text-white hover:bg-[#e55a00] sm:py-3 sm:text-base"
                   onClick={handleAddToCart}
                   disabled={!productForModal.inStock}
                 >
-                  <ShoppingCart className="h-5 w-5 mr-2 animate-bounce" />
+                  <ShoppingCart className="mr-1 h-4 w-4 shrink-0 sm:mr-2 sm:h-5 sm:w-5" />
                   Ajouter au panier
                 </Button>
                 
                 <Button 
                   variant="outline" 
-                  className="border-purple-200 text-purple-600 hover:bg-purple-50 py-3 transform hover:scale-105 transition-all duration-300 hover:shadow-md active:scale-95 hover:border-purple-300 group"
+                  className="group min-w-0 whitespace-normal border-purple-200 px-2 py-2 text-xs leading-tight text-purple-600 hover:border-purple-300 hover:bg-purple-50 sm:py-3 sm:text-base"
                   onClick={handleBuyWithPoints}
                   disabled={!productForModal.inStock}
                 >
-                  <div className="relative mr-2">
-                    <Coins className="h-5 w-5 animate-bounce group-hover:animate-spin" />
+                  <div className="relative mr-1 shrink-0 sm:mr-2">
+                    <Coins className="h-4 w-4 animate-bounce group-hover:animate-spin sm:h-5 sm:w-5" />
                     {/* Pièce animée en haut à droite */}
                     <div className="absolute -top-1 -right-1 w-2 h-2 bg-yellow-400 rounded-full animate-ping group-hover:animate-bounce"></div>
                     {/* Pièce animée en bas à gauche */}
@@ -2109,7 +2109,7 @@ export default function ProductModal({
                     <div className="absolute -top-2 -right-2 w-1 h-1 bg-yellow-400 rounded-full opacity-0 group-hover:opacity-100 group-hover:animate-bounce transition-opacity duration-300" style={{ animationDelay: '0.2s' }}></div>
                     <div className="absolute -bottom-2 -left-2 w-1 h-1 bg-yellow-500 rounded-full opacity-0 group-hover:opacity-100 group-hover:animate-bounce transition-opacity duration-300" style={{ animationDelay: '0.7s' }}></div>
                   </div>
-                  Acheter avec points
+                  <span className="text-center">Acheter avec points</span>
                 </Button>
               </div>
 
@@ -2168,33 +2168,36 @@ export default function ProductModal({
                     </div>
                   </div>
                   
-                  <div className="flex flex-wrap gap-2">
+                  <div className="grid grid-cols-3 gap-2">
                     <Button
                       variant="outline"
                       size="sm"
-                      className="min-w-0 flex-[1_1_7.5rem] whitespace-normal border-green-200 text-green-600 hover:bg-green-50 hover:shadow-md hover:border-green-300 sm:flex-1"
+                      aria-label="Contacter le vendeur par chat"
+                      className="min-w-0 justify-center gap-1 border-green-200 px-1 text-[11px] text-green-600 hover:border-green-300 hover:bg-green-50 hover:shadow-md sm:gap-2 sm:px-3 sm:text-sm"
                       onClick={() => handleContactSeller('chat')}
                     >
-                      <MessageCircle className="h-4 w-4 mr-2 animate-pulse" />
-                      Chat
+                      <MessageCircle className="h-4 w-4 shrink-0 animate-pulse" />
+                      <span className="truncate">Chat</span>
                     </Button>
                     <Button
                       variant="outline"
                       size="sm"
-                      className="min-w-0 flex-[1_1_7.5rem] whitespace-normal border-blue-200 text-blue-600 hover:bg-blue-50 hover:shadow-md hover:border-blue-300 sm:flex-1"
+                      aria-label="Appeler le vendeur"
+                      className="min-w-0 justify-center gap-1 border-blue-200 px-1 text-[11px] text-blue-600 hover:border-blue-300 hover:bg-blue-50 hover:shadow-md sm:gap-2 sm:px-3 sm:text-sm"
                       onClick={() => handleContactSeller('phone')}
                     >
-                      <Phone className="h-4 w-4 mr-2 animate-bounce" />
-                      Appeler
+                      <Phone className="h-4 w-4 shrink-0 animate-bounce" />
+                      <span className="truncate">Appeler</span>
                     </Button>
                     <Button
                       variant="outline"
                       size="sm"
-                      className="min-w-0 flex-[1_1_7.5rem] whitespace-normal border-gray-200 text-gray-600 hover:bg-gray-50 hover:shadow-md hover:border-gray-300 sm:flex-1"
+                      aria-label="Envoyer un email au vendeur"
+                      className="min-w-0 justify-center gap-1 border-gray-200 px-1 text-[11px] text-gray-600 hover:border-gray-300 hover:bg-gray-50 hover:shadow-md sm:gap-2 sm:px-3 sm:text-sm"
                       onClick={() => handleContactSeller('email')}
                     >
-                      <Mail className="h-4 w-4 mr-2 animate-pulse" />
-                      Email
+                      <Mail className="h-4 w-4 shrink-0 animate-pulse" />
+                      <span className="truncate">Email</span>
                     </Button>
                   </div>
                 </CardContent>
@@ -2873,24 +2876,28 @@ export default function ProductModal({
              )}
 
                 {/* Action Buttons - Design Amélioré */}
-                <div className="mt-3 flex flex-wrap items-center gap-2 sm:mt-4">
+                <div className="mt-3 flex flex-nowrap items-center gap-1.5 sm:mt-4 sm:gap-2">
                    <Button
                      size="sm"
                      onClick={() => handleChatAction('buy')}
-                     className="min-w-0 flex-[1_1_7.5rem] justify-center whitespace-normal rounded-full border-0 bg-gradient-to-br from-orange-500 to-red-500 px-3 py-2 text-xs font-medium text-white shadow-lg sm:flex-none sm:px-5"
+                     aria-label="Acheter"
+                     title="Acheter"
+                     className="min-w-0 flex-1 justify-center rounded-full border-0 bg-gradient-to-br from-orange-500 to-red-500 px-1.5 py-2 text-white shadow-lg sm:flex-none sm:px-5"
                    >
-                     <ShoppingCart className="h-4 w-4 mr-2 animate-bounce" />
-                     Acheter
+                     <ShoppingCart className="h-4 w-4 shrink-0 sm:mr-2" />
+                     <span className="sr-only sm:not-sr-only">Acheter</span>
                    </Button>
                    
                    <Button
                      variant="outline"
                      size="sm"
                      onClick={() => handleChatAction('cart')}
-                     className="min-w-0 flex-[1_1_7.5rem] justify-center whitespace-normal rounded-full border-2 border-green-200 bg-white text-xs font-medium hover:border-green-400 hover:text-green-600 hover:bg-green-50 sm:flex-none"
+                     aria-label="Ajouter au panier"
+                     title="Panier"
+                     className="min-w-0 flex-1 justify-center rounded-full border-2 border-green-200 bg-white px-1.5 sm:flex-none"
                    >
-                     <ShoppingCart className="h-4 w-4 mr-2 animate-pulse" />
-                     Panier
+                     <ShoppingCart className="h-4 w-4 shrink-0 sm:mr-2" />
+                     <span className="sr-only sm:not-sr-only">Panier</span>
                    </Button>
                    
                    <Button
@@ -2993,10 +3000,12 @@ export default function ProductModal({
                          }
                        }
                      }}
-                     className="group relative min-w-0 flex-[1_1_7.5rem] justify-center whitespace-normal rounded-full border-2 border-blue-200 bg-white text-xs font-medium hover:border-blue-400 hover:text-blue-600 hover:bg-blue-50 sm:flex-none"
+                     aria-label="Comparer le produit"
+                     title="Comparer"
+                     className="group relative min-w-0 flex-1 justify-center rounded-full border-2 border-blue-200 bg-white px-1.5 hover:border-blue-400 hover:text-blue-600 hover:bg-blue-50 sm:flex-none"
                    >
-                     <BarChart3 className="h-4 w-4 mr-2 animate-pulse group-hover:animate-bounce" />
-                     Comparer
+                     <BarChart3 className="h-4 w-4 shrink-0 sm:mr-2" />
+                     <span className="sr-only sm:not-sr-only">Comparer</span>
                      
                      {/* Tooltip informatif */}
                      <div className="absolute bottom-full left-1/2 z-50 mb-2 hidden -translate-x-1/2 whitespace-nowrap rounded-lg bg-blue-900 px-3 py-2 text-xs text-white opacity-0 transition-opacity duration-300 pointer-events-none sm:block group-hover:opacity-100">
@@ -3013,20 +3022,24 @@ export default function ProductModal({
                      variant="outline"
                      size="sm"
                      onClick={() => handleChatAction('wishlist')}
-                     className={`min-w-0 flex-[1_1_7.5rem] justify-center whitespace-normal rounded-full border-2 bg-white text-xs font-medium sm:flex-none ${isWishlisted ? 'text-red-500 border-red-300 bg-red-50 hover:bg-red-100' : 'border-gray-200 hover:border-red-400 hover:text-red-500 hover:bg-red-50'}`}
+                     aria-label="Ajouter aux favoris"
+                     title="Favoris"
+                     className={`min-w-0 flex-1 justify-center rounded-full border-2 bg-white px-1.5 sm:flex-none ${isWishlisted ? 'text-red-500 border-red-300 bg-red-50 hover:bg-red-100' : 'border-gray-200 hover:border-red-400 hover:text-red-500 hover:bg-red-50'}`}
                    >
-                     <Heart className={`h-4 w-4 mr-2 transition-all duration-300 ${isWishlisted ? 'fill-current animate-pulse' : ''}`} />
-                     Favoris
+                     <Heart className={`h-4 w-4 shrink-0 sm:mr-2 ${isWishlisted ? 'fill-current' : ''}`} />
+                     <span className="sr-only sm:not-sr-only">Favoris</span>
                    </Button>
                    
                    <Button
                      variant="outline"
                      size="sm"
                      onClick={() => handleShare('whatsapp')}
-                     className="min-w-0 flex-[1_1_7.5rem] justify-center whitespace-normal rounded-full border-2 border-green-200 bg-white text-xs font-medium hover:border-green-400 hover:text-green-600 hover:bg-green-50 sm:flex-none"
+                     aria-label="Partager le produit"
+                     title="Partager"
+                     className="min-w-0 flex-1 justify-center rounded-full border-2 border-green-200 bg-white px-1.5 hover:border-green-400 hover:text-green-600 hover:bg-green-50 sm:flex-none"
                    >
-                     <Share2 className="h-4 w-4 mr-2 animate-pulse" />
-                     Partager
+                     <Share2 className="h-4 w-4 shrink-0 sm:mr-2" />
+                     <span className="sr-only sm:not-sr-only">Partager</span>
                    </Button>
                  </div>
                </div>

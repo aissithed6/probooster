@@ -815,10 +815,10 @@ export default function AdvancedProductCard({
       </CardContent>
 
       <CardFooter className="p-4 sm:p-6 pt-0 space-y-3">
-        <div className="flex flex-col space-y-3 w-full">
-          <div className="flex flex-col sm:flex-row space-y-3 sm:space-y-0 sm:space-x-3 w-full">
+        <div className="flex w-full flex-col gap-3">
+          <div className="flex w-full min-w-0 flex-row items-stretch gap-2">
             <Button
-              className="flex-1 bg-gradient-to-r from-[#ff6600] to-[#ff8533] hover:from-[#e55a00] hover:to-[#ff6600] text-white border-0 shadow-lg transform hover:scale-105 transition-all duration-300 relative overflow-hidden group"
+              className="group relative min-w-0 flex-1 overflow-hidden border-0 bg-gradient-to-r from-[#ff6600] to-[#ff8533] px-2 text-xs text-white shadow-lg transition-all duration-300 hover:from-[#e55a00] hover:to-[#ff6600] hover:shadow-xl sm:px-4 sm:text-sm"
               onClick={() => {
                 if (!requireAuth("Connectez-vous pour ajouter au panier.")) {
                   return
@@ -836,12 +836,12 @@ export default function AdvancedProductCard({
               {/* Effet de brillance */}
               <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/20 to-transparent -translate-x-full group-hover:translate-x-full transition-transform duration-1000"></div>
               
-              <ShoppingCart className="h-4 w-4 mr-2 animate-pulse" />
+              <ShoppingCart className="mr-1 h-4 w-4 shrink-0 sm:mr-2" />
               {product.inStock ? "Ajouter au panier" : "Indisponible"}
               
               {/* Indicateur d'urgence */}
               {product.inStock && (
-                <span className="ml-2 text-xs bg-white/20 px-2 py-1 rounded-full animate-pulse">
+                  <span className="ml-1 rounded-full bg-white/20 px-1.5 py-1 text-[10px] animate-pulse sm:ml-2 sm:px-2 sm:text-xs">
                   🔥
                 </span>
               )}
@@ -851,6 +851,7 @@ export default function AdvancedProductCard({
               productId={product.id.toString()}
               productName={product.name}
               vendorId={resolvedVendorId || product.vendorId || 'unknown'}
+              compactMobile
             />
           </div>
 

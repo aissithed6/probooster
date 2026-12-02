@@ -129,11 +129,11 @@ export default function Footer() {
 
   return (
     <footer className="fixed-footer-bottom bg-[#535455] text-white">
-      <div className="container mx-auto px-4 py-12 relative z-20">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+      <div className="container relative z-20 mx-auto px-4 py-8 sm:py-12">
+        <div className="grid grid-cols-1 gap-7 md:grid-cols-2 md:gap-8 lg:grid-cols-4">
           {/* Company Info */}
-          <div className="space-y-4">
-            <div className="flex items-center group relative z-30">
+          <div className="space-y-4 text-center md:text-left">
+            <div className="group relative z-30 flex items-center justify-center md:justify-start">
               <div className="w-20 h-20 group-hover:scale-110 transition-transform duration-300 animate-pulse animate-float">
                 {canUseNextImageForLogo ? (
                   <Image 
@@ -157,7 +157,7 @@ export default function Footer() {
               La marketplace innovante qui révolutionne le commerce en ligne avec son système de points unique et ses
               fonctionnalités sociales avancées.
             </p>
-            <div className="flex space-x-3">
+            <div className="flex justify-center space-x-3 md:justify-start">
               <Button 
                 size="icon" 
                 variant="ghost" 
@@ -185,31 +185,31 @@ export default function Footer() {
           </div>
 
           {/* Quick Links */}
-          <div className="space-y-4">
+          <div className="space-y-4 text-center md:text-left">
             <h3 className="font-semibold text-lg hover:text-[#ff6600] transition-colors duration-300 group-hover:text-shimmer">Liens Rapides</h3>
-            <ul className="space-y-2 text-sm">
+            <ul className="flex flex-wrap justify-center gap-x-5 gap-y-2 text-sm md:block md:space-y-2">
               <li className="group">
-                <Link href="/about" className="text-gray-300 hover:text-[#ff6600] transition-all duration-300 group-hover:translate-x-1 inline-block">
+                <Link href="/about" className="inline-block text-gray-300 transition-all duration-300 hover:text-[#ff6600] md:group-hover:translate-x-1">
                   À propos
                 </Link>
               </li>
               <li className="group">
-                <Link href="/how-it-works" className="text-gray-300 hover:text-[#ff6600] transition-all duration-300 group-hover:translate-x-1 inline-block">
+                <Link href="/how-it-works" className="inline-block text-gray-300 transition-all duration-300 hover:text-[#ff6600] md:group-hover:translate-x-1">
                   Comment ça marche
                 </Link>
               </li>
               <li className="group">
-                <Link href="/become-seller" className="text-gray-300 hover:text-[#ff6600] transition-all duration-300 group-hover:translate-x-1 inline-block">
+                <Link href="/become-seller" className="inline-block text-gray-300 transition-all duration-300 hover:text-[#ff6600] md:group-hover:translate-x-1">
                   Devenir vendeur
                 </Link>
               </li>
               <li className="group">
-                <Link href="/points-system" className="text-gray-300 hover:text-[#ff6600] transition-all duration-300 group-hover:translate-x-1 inline-block">
+                <Link href="/points-system" className="inline-block text-gray-300 transition-all duration-300 hover:text-[#ff6600] md:group-hover:translate-x-1">
                   Système de points
                 </Link>
               </li>
               <li className="group">
-                <Link href="/mobile-app" className="text-gray-300 hover:text-[#ff6600] transition-all duration-300 group-hover:translate-x-1 inline-block">
+                <Link href="/mobile-app" className="inline-block text-gray-300 transition-all duration-300 hover:text-[#ff6600] md:group-hover:translate-x-1">
                   Application mobile
                 </Link>
               </li>
@@ -217,57 +217,57 @@ export default function Footer() {
           </div>
 
           {/* Support */}
-          <div className="space-y-4">
+          <div className="space-y-4 text-center md:text-left">
             <h3 className="font-semibold text-lg hover:text-[#ff6600] transition-colors duration-300 group-hover:text-shimmer">Support</h3>
-            <ul className="space-y-2 text-sm">
+            <ul className="flex flex-col items-center space-y-2 text-sm md:items-start">
               <li className="group">
-                <Link href="/help" className="text-gray-300 hover:text-[#ff6600] transition-all duration-300 group-hover:translate-x-1 inline-block">
+                <Link href="/help" className="inline-block text-gray-300 transition-all duration-300 hover:text-[#ff6600] md:group-hover:translate-x-1">
                   Centre d'aide
                 </Link>
               </li>
               <li className="group">
-                <Link href="/contact" className="text-gray-300 hover:text-[#ff6600] transition-all duration-300 group-hover:translate-x-1 inline-block">
+                <Link href="/contact" className="inline-block text-gray-300 transition-all duration-300 hover:text-[#ff6600] md:group-hover:translate-x-1">
                   Nous contacter
                 </Link>
               </li>
               <li className="group">
-                <Link href="/shipping" className="text-gray-300 hover:text-[#ff6600] transition-all duration-300 group-hover:translate-x-1 inline-block">
+                <Link href="/shipping" className="inline-block text-gray-300 transition-all duration-300 hover:text-[#ff6600] md:group-hover:translate-x-1">
                   Livraison
                 </Link>
               </li>
               <li className="group">
-                <Link href="/returns" className="text-gray-300 hover:text-[#ff6600] transition-all duration-300 group-hover:translate-x-1 inline-block">
+                <Link href="/returns" className="inline-block text-gray-300 transition-all duration-300 hover:text-[#ff6600] md:group-hover:translate-x-1">
                   Retours
                 </Link>
               </li>
               <li className="group">
-                <Link href="/faq" className="text-gray-300 hover:text-[#ff6600] transition-all duration-300 group-hover:translate-x-1 inline-block">
+                <Link href="/faq" className="inline-block text-gray-300 transition-all duration-300 hover:text-[#ff6600] md:group-hover:translate-x-1">
                   FAQ
                 </Link>
               </li>
             </ul>
-            <div className="space-y-2 text-sm">
+            <div className="flex flex-col items-center gap-2 text-sm md:items-start">
               <a 
                 href={`https://wa.me/${resolvedSupportPhone.replace(/\D/g, '')}`} 
                 target="_blank" 
                 rel="noopener noreferrer"
-                className="flex items-center space-x-2 text-gray-300 group hover:text-[#ff6600] transition-colors duration-300 cursor-pointer"
+                className="group flex max-w-full items-center justify-center gap-2 text-gray-300 transition-colors duration-300 hover:text-[#ff6600] cursor-pointer md:justify-start"
               >
                 <Phone className="h-4 w-4 group-hover:animate-pulse animate-float" />
-                <span className="group-hover:translate-x-1 transition-transform duration-300">{resolvedSupportPhone}</span>
+                <span className="max-w-full break-all transition-transform duration-300 md:group-hover:translate-x-1 md:break-normal">{resolvedSupportPhone}</span>
               </a>
               <a 
                 href={`mailto:${resolvedSupportEmail}`} 
-                className="flex items-center space-x-2 text-gray-300 group hover:text-[#ff6600] transition-colors duration-300 cursor-pointer"
+                className="group flex max-w-full items-center justify-center gap-2 text-gray-300 transition-colors duration-300 hover:text-[#ff6600] cursor-pointer md:justify-start"
               >
                 <Mail className="h-4 w-4 group-hover:animate-pulse animate-float" style={{ animationDelay: '0.3s' }} />
-                <span className="group-hover:translate-x-1 transition-transform duration-300">{resolvedSupportEmail}</span>
+                <span className="max-w-full break-all transition-transform duration-300 md:group-hover:translate-x-1 md:break-normal">{resolvedSupportEmail}</span>
               </a>
             </div>
           </div>
 
           {/* Newsletter */}
-          <div className="space-y-4">
+          <div className="space-y-4 text-center md:text-left">
             <h3 className="font-semibold text-lg hover:text-[#ff6600] transition-colors duration-300 group-hover:text-shimmer">Newsletter</h3>
             <p className="text-gray-300 text-sm hover:text-white transition-colors duration-300">Restez informé des dernières offres et nouveautés</p>
             <div className="space-y-2">
