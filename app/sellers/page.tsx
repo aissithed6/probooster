@@ -26,6 +26,7 @@ import { Input } from "@/components/ui/input"
 import { Badge } from "@/components/ui/badge"
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
+import AutoScrollRail from "@/components/ui/auto-scroll-rail"
 // Import supprimé - remplacé par le nouveau système de chat global
 import { useRouter } from "next/navigation"
 import { useVendorPresence } from "@/lib/hooks/use-vendor-presence"
@@ -99,10 +100,10 @@ function FeaturedSellerCard({
       <div className="absolute top-0 right-0 w-20 h-20 bg-gradient-to-br from-orange-200 to-yellow-200 rounded-full opacity-0 group-hover:opacity-20 transition-opacity duration-500 transform translate-x-10 -translate-y-10"></div>
       <div className="absolute bottom-0 left-0 w-16 h-16 bg-gradient-to-br from-purple-200 to-pink-200 rounded-full opacity-0 group-hover:opacity-20 transition-opacity duration-500 transform -translate-x-8 translate-y-8"></div>
 
-      <CardHeader className="pb-6 relative z-10">
+      <CardHeader className="relative z-10 p-4 pb-4 sm:p-6 sm:pb-6">
         <div className="flex items-center gap-4 min-w-0">
           <div className="relative shrink-0">
-            <Avatar className="h-20 w-20 group-hover:scale-110 transition-transform duration-300 ring-4 ring-white shadow-lg">
+            <Avatar className="h-16 w-16 ring-4 ring-white shadow-lg transition-transform duration-300 group-hover:scale-110 sm:h-20 sm:w-20">
               <AvatarImage src={seller.avatar} alt={seller.name} />
               <AvatarFallback className={`text-white font-bold text-xl ${seller.avatarColor} shadow-lg`}>
                 {seller.initials}
@@ -116,7 +117,7 @@ function FeaturedSellerCard({
           <div className="flex-1 min-w-0">
             <div className="flex flex-wrap items-center gap-2 mb-2">
               <h3
-                className="font-bold text-xl min-w-0 break-words group-hover:text-[#ff6600] transition-colors duration-300 cursor-pointer hover:scale-105 transform transition-transform duration-300"
+                className="min-w-0 break-words text-lg font-bold transition-colors duration-300 group-hover:text-[#ff6600] sm:text-xl"
                 onClick={() => onViewProducts(seller)}
               >
                 {seller.name}
@@ -134,37 +135,37 @@ function FeaturedSellerCard({
         </div>
       </CardHeader>
 
-      <CardContent className="space-y-6 relative z-10">
+      <CardContent className="relative z-10 space-y-4 p-4 pt-0 sm:space-y-6 sm:p-6 sm:pt-0">
         {/* Rating with Enhanced Design */}
-        <div className="flex items-center justify-between p-4 bg-gradient-to-r from-yellow-50 to-orange-50 rounded-xl border border-yellow-200">
-          <div className="flex items-center space-x-2">
+        <div className="flex min-w-0 items-center justify-between gap-2 rounded-xl border border-yellow-200 bg-gradient-to-r from-yellow-50 to-orange-50 p-3 sm:p-4">
+          <div className="flex min-w-0 items-center gap-1 sm:gap-2">
             <div className="flex items-center">
               {[...Array(5)].map((_, i) => (
                 <Star
                   key={i}
-                  className={`h-5 w-5 ${i < Math.floor(Number(ratingValue ?? 0)) ? 'text-yellow-400 fill-current' : 'text-gray-300'}`}
+                  className={`h-4 w-4 sm:h-5 sm:w-5 ${i < Math.floor(Number(ratingValue ?? 0)) ? 'text-yellow-400 fill-current' : 'text-gray-300'}`}
                 />
               ))}
             </div>
-            <span className="text-sm font-semibold text-gray-700">
+            <span className="min-w-0 text-xs font-semibold text-gray-700 sm:text-sm">
               {Number(ratingValue ?? 0).toFixed(1)} ({Number(reviewsValue ?? 0)} avis)
             </span>
           </div>
           <div className="text-right">
-            <div className="text-2xl font-bold text-[#ff6600]">{Number(ratingValue ?? 0).toFixed(1)}</div>
+            <div className="text-xl font-bold text-[#ff6600] sm:text-2xl">{Number(ratingValue ?? 0).toFixed(1)}</div>
             <div className="text-xs text-gray-500">Note globale</div>
           </div>
         </div>
 
         {/* Enhanced Stats Grid */}
-        <div className="grid grid-cols-2 gap-4">
-          <div className="text-center p-4 bg-gradient-to-br from-blue-50 to-purple-50 rounded-xl border border-blue-200 hover:shadow-md transition-all duration-300">
-            <div className="text-2xl font-bold text-blue-600 mb-1">{seller.products}+</div>
+        <div className="grid grid-cols-2 gap-2 sm:gap-4">
+          <div className="rounded-xl border border-blue-200 bg-gradient-to-br from-blue-50 to-purple-50 p-3 text-center transition-all duration-300 hover:shadow-md sm:p-4">
+            <div className="mb-1 text-xl font-bold text-blue-600 sm:text-2xl">{seller.products}+</div>
             <div className="text-xs text-gray-600 font-medium">Produits</div>
             <div className="w-8 h-1 bg-blue-200 rounded-full mx-auto mt-2"></div>
           </div>
-          <div className="text-center p-4 bg-gradient-to-br from-green-50 to-emerald-50 rounded-xl border border-green-200 hover:shadow-md transition-all duration-300">
-            <div className="text-2xl font-bold text-green-600 mb-1">{Number(seller.sales ?? 0).toLocaleString()}</div>
+          <div className="rounded-xl border border-green-200 bg-gradient-to-br from-green-50 to-emerald-50 p-3 text-center transition-all duration-300 hover:shadow-md sm:p-4">
+            <div className="mb-1 text-xl font-bold text-green-600 sm:text-2xl">{Number(seller.sales ?? 0).toLocaleString()}</div>
             <div className="text-xs text-gray-600 font-medium">Ventes</div>
             <div className="w-8 h-1 bg-green-200 rounded-full mx-auto mt-2"></div>
           </div>
@@ -190,45 +191,45 @@ function FeaturedSellerCard({
         </div>
 
         {/* Response and Delivery Time with Enhanced Design */}
-        <div className="grid grid-cols-2 gap-4 p-4 bg-gradient-to-r from-gray-50 to-blue-50 rounded-xl border border-gray-200">
-          <div className="flex items-center space-x-2">
-            <div className="w-8 h-8 bg-blue-100 rounded-full flex items-center justify-center">
+        <div className="grid grid-cols-2 gap-2 rounded-xl border border-gray-200 bg-gradient-to-r from-gray-50 to-blue-50 p-3 sm:gap-4 sm:p-4">
+          <div className="flex min-w-0 items-center gap-1 sm:gap-2">
+            <div className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-blue-100 sm:h-8 sm:w-8">
               <MessageCircle className="h-4 w-4 text-blue-600" />
             </div>
-            <div>
+            <div className="min-w-0">
               <div className="text-xs text-gray-500">Réponse</div>
-              <div className="text-sm font-semibold text-gray-700">{responseTimeLabel}</div>
+              <div className="break-words text-xs font-semibold text-gray-700 sm:text-sm">{responseTimeLabel}</div>
             </div>
           </div>
-          <div className="flex items-center space-x-2">
-            <div className="w-8 h-8 bg-green-100 rounded-full flex items-center justify-center">
+          <div className="flex min-w-0 items-center gap-1 sm:gap-2">
+            <div className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-green-100 sm:h-8 sm:w-8">
               <Truck className="h-4 w-4 text-green-600" />
             </div>
-            <div>
+            <div className="min-w-0">
               <div className="text-xs text-gray-500">Livraison</div>
-              <div className="text-sm font-semibold text-gray-700">{seller.deliveryTime}</div>
+              <div className="break-words text-xs font-semibold text-gray-700 sm:text-sm">{seller.deliveryTime}</div>
             </div>
           </div>
         </div>
 
         {/* Enhanced Action Buttons */}
-        <div className="flex space-x-3 pt-2">
+        <div className="flex gap-2 pt-2 sm:gap-3">
           <Button
             variant="outline"
             size="sm"
             onClick={() => onOpenChat(seller)}
-            className="flex-1 border-blue-200 text-blue-600 hover:bg-blue-50 hover:border-blue-300 group-hover:scale-105 transition-all duration-300 font-medium group"
+            className="group min-w-0 flex-1 border-blue-200 px-2 text-xs font-medium text-blue-600 transition-all duration-300 hover:border-blue-300 hover:bg-blue-50 sm:px-4 sm:text-sm"
           >
-            <MessageCircle className="h-4 w-4 mr-2 group-hover:scale-110 transition-transform duration-300" />
+            <MessageCircle className="mr-1 h-4 w-4 shrink-0 transition-transform duration-300 group-hover:scale-110 sm:mr-2" />
             Chat
           </Button>
           <Button
             size="sm"
             onClick={() => onViewProducts(seller)}
-            className="flex-1 bg-gradient-to-r from-[#ff6600] to-orange-500 hover:from-orange-600 hover:to-[#ff6600] text-white border-0 shadow-lg group-hover:scale-105 transition-all duration-300 font-medium"
+            className="min-w-0 flex-1 bg-gradient-to-r from-[#ff6600] to-orange-500 px-2 text-xs font-medium text-white shadow-lg transition-all duration-300 hover:from-orange-600 hover:to-[#ff6600] sm:px-4 sm:text-sm"
           >
             Voir
-            <ArrowRight className="h-4 w-4 ml-2 group-hover:translate-x-1 transition-transform duration-300" />
+            <ArrowRight className="ml-1 h-4 w-4 shrink-0 transition-transform duration-300 group-hover:translate-x-1 sm:ml-2" />
           </Button>
         </div>
       </CardContent>
@@ -485,27 +486,31 @@ export default function SellersPage() {
         </div>
 
         {/* Stats Section */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-12 animate-fade-in-up animation-delay-600">
+        <AutoScrollRail
+          ariaLabel="Statistiques des vendeurs"
+          className="auto-scroll-rail--visible-scrollbar grid grid-cols-1 gap-4 mb-8 animate-fade-in-up animation-delay-600 md:mb-12 md:grid-cols-2 md:gap-6 lg:grid-cols-4"
+          itemClassName="auto-scroll-rail-item--stat"
+        >
           {stats.map((stat, index) => (
             <Card 
               key={index} 
-              className="border-0 shadow-lg hover:shadow-xl transition-all duration-300 hover:-translate-y-2 animate-fade-in-up"
+              className="h-full border-0 shadow-lg transition-all duration-300 hover:shadow-xl hover:-translate-y-2 animate-fade-in-up"
               style={{ animationDelay: stat.delay }}
             >
-              <CardContent className="p-6 text-center">
-                <div className={`w-16 h-16 mx-auto mb-4 rounded-full bg-gradient-to-r ${stat.color} flex items-center justify-center`}>
-                  <stat.icon className="h-8 w-8 text-white" />
+              <CardContent className="p-4 text-center sm:p-6">
+                <div className={`mx-auto mb-3 flex h-12 w-12 items-center justify-center rounded-full bg-gradient-to-r ${stat.color} sm:mb-4 sm:h-16 sm:w-16`}>
+                  <stat.icon className="h-6 w-6 text-white sm:h-8 sm:w-8" />
                 </div>
-                <div className="text-3xl font-bold text-gray-900 mb-2 animate-count-up">
+                <div className="mb-1 text-2xl font-bold text-gray-900 animate-count-up sm:mb-2 sm:text-3xl">
                   {stat.value}
                 </div>
-                <div className="text-gray-600 font-medium">
+                <div className="text-xs font-medium text-gray-600 sm:text-sm">
                   {stat.label}
                 </div>
               </CardContent>
             </Card>
           ))}
-        </div>
+        </AutoScrollRail>
 
         {/* Search and Filters */}
         <div className="flex flex-col md:flex-row gap-4 md:items-center md:justify-between mb-8 animate-fade-in-up animation-delay-800">
@@ -555,7 +560,11 @@ export default function SellersPage() {
             <p className="text-gray-600">Nos vendeurs les plus performants et fiables</p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 animate-fade-in-up animation-delay-1200">
+          <AutoScrollRail
+            ariaLabel="Vendeurs vedettes"
+            className="auto-scroll-rail--visible-scrollbar grid grid-cols-1 gap-6 animate-fade-in-up animation-delay-1200 md:grid-cols-2 md:gap-8 lg:grid-cols-3"
+            itemClassName="auto-scroll-rail-item--seller"
+          >
             {filteredSellers.map((seller: any, index: number) => (
               <FeaturedSellerCard
                 key={String(seller?.id ?? index)}
@@ -565,7 +574,7 @@ export default function SellersPage() {
                 onOpenChat={handleOpenChat}
               />
             ))}
-          </div>
+          </AutoScrollRail>
         </div>
 
         {/* View All Sellers Button */}
@@ -601,4 +610,4 @@ export default function SellersPage() {
       )}
     </div>
   )
-} 
+}

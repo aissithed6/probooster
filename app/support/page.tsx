@@ -54,6 +54,7 @@ import { supabase } from "@/lib/supabase"
 import { UserGuideModal } from "@/components/support/UserGuideModal"
 import { VideoTutorialsModal } from "@/components/support/VideoTutorialsModal"
 import { ApiDocumentationModal } from "@/components/support/ApiDocumentationModal"
+import AutoScrollRail from "@/components/ui/auto-scroll-rail"
 
 /**
  * Joue un son de notification pour alerter d'un nouveau message
@@ -203,10 +204,10 @@ export default function SupportPage() {
   }
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-gray-50 via-white to-gray-100">
+    <div className="support-page min-h-screen bg-gradient-to-br from-gray-50 via-white to-gray-100">
 
       {/* Enhanced Hero Section */}
-      <section className="py-12 sm:py-20 bg-gradient-to-br from-orange-50 via-white to-yellow-50 relative overflow-hidden">
+      <section className="relative overflow-hidden bg-gradient-to-br from-orange-50 via-white to-yellow-50 py-8 sm:py-20">
         {/* Animated Background Elements */}
         <div className="absolute inset-0">
           <div className="absolute top-20 left-20 w-32 h-32 bg-orange-200 rounded-full opacity-20 animate-pulse"></div>
@@ -215,29 +216,30 @@ export default function SupportPage() {
         </div>
         
         <div className="container mx-auto px-4 text-center relative z-10">
-          <div className="inline-flex flex-wrap items-center justify-center gap-2 max-w-full bg-gradient-to-r from-[#ff6600] to-orange-500 text-white px-6 py-3 rounded-full mb-6 animate-fade-in-up">
-            <Headphones className="h-5 w-5 animate-pulse" />
-            <span className="font-semibold text-lg">Support Probooster</span>
-            <Headphones className="h-5 w-5 animate-pulse delay-300" />
+          <div className="mb-4 inline-flex max-w-full flex-wrap items-center justify-center gap-2 rounded-full bg-gradient-to-r from-[#ff6600] to-orange-500 px-4 py-2 text-white animate-fade-in-up sm:mb-6 sm:px-6 sm:py-3">
+            <Headphones className="h-4 w-4 animate-pulse sm:h-5 sm:w-5" />
+            <span className="text-sm font-semibold sm:text-lg">Support Probooster</span>
+            <Headphones className="h-4 w-4 animate-pulse delay-300 sm:h-5 sm:w-5" />
           </div>
           
-          <h1 className="text-3xl sm:text-4xl md:text-6xl font-bold text-gray-900 mb-6 animate-fade-in-up animation-delay-200">
+          <h1 className="mb-4 text-2xl font-bold text-gray-900 animate-fade-in-up animation-delay-200 sm:mb-6 sm:text-4xl md:text-6xl">
             Nous sommes là pour <span className="text-[#ff6600] animate-pulse">vous aider</span>
           </h1>
-          <p className="text-lg sm:text-2xl text-gray-600 max-w-4xl mx-auto mb-8 animate-fade-in-up animation-delay-400 leading-relaxed">
+          <p className="mx-auto mb-6 max-w-4xl text-sm leading-relaxed text-gray-600 animate-fade-in-up animation-delay-400 sm:mb-8 sm:text-2xl">
             Notre équipe de support est disponible 24h/24 et 7j/7 pour répondre à toutes vos questions 
             et vous accompagner dans votre expérience Probooster
           </p>
           
-          <div className="flex flex-col sm:flex-row gap-4 justify-center animate-fade-in-up animation-delay-600">
+          <div className="mx-auto flex w-full max-w-xl flex-row justify-center gap-2 animate-fade-in-up animation-delay-600 sm:gap-4">
             <Button 
               size="lg" 
-              className="bg-[#ff6600] hover:bg-[#e55a00] text-white px-8 py-4 text-lg group relative overflow-hidden transition-all duration-300 hover:scale-105 hover:shadow-xl" 
+              className="group relative h-11 min-w-0 flex-1 overflow-hidden bg-[#ff6600] px-2 py-2 text-xs text-white transition-all duration-300 hover:bg-[#e55a00] hover:shadow-xl sm:h-auto sm:px-8 sm:py-4 sm:text-lg"
               asChild
             >
-              <Link href="#contact" className="flex items-center">
-                <span className="relative z-10">Contacter le support</span>
-                <MessageCircle className="ml-2 h-5 w-5 group-hover:translate-x-1 transition-transform duration-300" />
+              <Link href="#contact" className="flex w-full min-w-0 items-center justify-center gap-1 whitespace-nowrap sm:gap-2">
+                <span className="relative z-10 sm:hidden">Contacter</span>
+                <span className="relative z-10 hidden sm:inline">Contacter le support</span>
+                <MessageCircle className="h-4 w-4 shrink-0 transition-transform duration-300 group-hover:translate-x-1 sm:h-5 sm:w-5" />
                 <div className="absolute inset-0 bg-gradient-to-r from-orange-400 to-red-500 opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
               </Link>
             </Button>
@@ -245,12 +247,12 @@ export default function SupportPage() {
             <Button
               size="lg"
               variant="outline"
-              className="border-2 border-[#ff6600] text-[#ff6600] hover:bg-[#ff6600] hover:text-white px-8 py-4 text-lg group relative overflow-hidden transition-all duration-300 hover:scale-105 hover:shadow-xl"
+              className="group relative h-11 min-w-0 flex-1 overflow-hidden border-2 border-[#ff6600] bg-transparent px-2 py-2 text-xs text-[#ff6600] transition-all duration-300 hover:bg-[#ff6600] hover:text-white hover:shadow-xl sm:h-auto sm:px-8 sm:py-4 sm:text-lg"
               asChild
             >
-              <Link href="#faq" className="flex items-center">
+              <Link href="#faq" className="flex w-full min-w-0 items-center justify-center gap-1 whitespace-nowrap sm:gap-2">
                 <span className="relative z-10">FAQ</span>
-                <HelpCircle className="ml-2 h-5 w-5 group-hover:scale-110 transition-transform duration-300" />
+                <HelpCircle className="h-4 w-4 shrink-0 transition-transform duration-300 group-hover:scale-110 sm:h-5 sm:w-5" />
               </Link>
             </Button>
           </div>
@@ -258,23 +260,27 @@ export default function SupportPage() {
       </section>
 
       {/* Contact Methods Section */}
-      <section id="contact" className="py-12 sm:py-20 bg-gradient-to-b from-gray-50 to-white">
+      <section id="contact" className="bg-gradient-to-b from-gray-50 to-white py-8 sm:py-20">
         <div className="container mx-auto px-4">
-          <div className="text-center mb-16 animate-fade-in-up">
-            <div className="inline-flex flex-wrap items-center justify-center gap-2 max-w-full bg-gradient-to-r from-[#ff6600] to-orange-500 text-white px-6 py-3 rounded-full mb-6">
-              <MessageSquare className="h-5 w-5 animate-pulse" />
-              <span className="font-semibold text-lg">Moyens de Contact</span>
-              <MessageSquare className="h-5 w-5 animate-pulse delay-300" />
+          <div className="mb-8 text-center animate-fade-in-up sm:mb-16">
+            <div className="mb-4 inline-flex max-w-full flex-wrap items-center justify-center gap-2 rounded-full bg-gradient-to-r from-[#ff6600] to-orange-500 px-4 py-2 text-white sm:mb-6 sm:px-6 sm:py-3">
+              <MessageSquare className="h-4 w-4 animate-pulse sm:h-5 sm:w-5" />
+              <span className="text-sm font-semibold sm:text-lg">Moyens de Contact</span>
+              <MessageSquare className="h-4 w-4 animate-pulse delay-300 sm:h-5 sm:w-5" />
             </div>
-            <h2 className="text-2xl sm:text-3xl md:text-5xl font-bold text-gray-900 mb-6">
+            <h2 className="mb-4 text-xl font-bold text-gray-900 sm:mb-6 sm:text-3xl md:text-5xl">
               Contactez-nous <span className="text-[#ff6600] animate-pulse">facilement</span>
             </h2>
-            <p className="text-xl text-gray-600 max-w-3xl mx-auto">
+            <p className="mx-auto max-w-3xl text-sm text-gray-600 sm:text-xl">
               Choisissez le moyen qui vous convient le mieux pour nous contacter
             </p>
           </div>
 
-          <div className="grid md:grid-cols-3 gap-8 animate-fade-in-up animation-delay-800">
+          <AutoScrollRail
+            ariaLabel="Moyens de contacter le support"
+            className="auto-scroll-rail--visible-scrollbar grid grid-cols-1 gap-5 animate-fade-in-up animation-delay-800 md:grid-cols-3 md:gap-8"
+            itemClassName="auto-scroll-rail-item--support-contact"
+          >
             {[
               {
                 title: "Chat en Direct",
@@ -306,7 +312,7 @@ export default function SupportPage() {
             ].map((method, index) => (
               <Card 
                 key={index} 
-                className="group hover:shadow-2xl transition-all duration-500 hover:-translate-y-3 cursor-pointer border-0 shadow-lg relative overflow-hidden animate-fade-in-up bg-white"
+                className="group relative cursor-pointer overflow-hidden border-0 bg-white shadow-lg transition-all duration-500 hover:-translate-y-3 hover:shadow-2xl animate-fade-in-up"
                 style={{ animationDelay: `${(index + 1) * 0.2}s` }}
               >
                 {/* Animated Background Gradient */}
@@ -315,37 +321,37 @@ export default function SupportPage() {
                 {/* Decorative Elements */}
                 <div className="absolute top-0 right-0 w-20 h-20 bg-gradient-to-br from-blue-200 to-purple-200 rounded-full opacity-0 group-hover:opacity-20 transition-opacity duration-500 transform translate-x-10 -translate-y-10"></div>
                 
-                <CardHeader className="text-center pb-6 relative z-10">
-                  <div className={`w-20 h-20 bg-gradient-to-r ${method.color} rounded-full flex items-center justify-center mx-auto mb-6 group-hover:scale-110 transition-transform duration-300 shadow-lg`}>
-                    <method.icon className="h-10 w-10 text-white" />
+                <CardHeader className="relative z-10 p-4 pb-4 text-center sm:p-6 sm:pb-6">
+                  <div className={`mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-full bg-gradient-to-r ${method.color} shadow-lg transition-transform duration-300 group-hover:scale-110 sm:mb-6 sm:h-20 sm:w-20`}>
+                    <method.icon className="h-7 w-7 text-white sm:h-10 sm:w-10" />
                   </div>
-                  <CardTitle className="text-2xl font-bold group-hover:text-blue-600 transition-colors duration-300">
+                  <CardTitle className="text-lg font-bold transition-colors duration-300 group-hover:text-blue-600 sm:text-2xl">
                     {method.title}
                   </CardTitle>
                 </CardHeader>
                 
-                <CardContent className="relative z-10">
-                  <CardDescription className="text-center text-base mb-6 leading-relaxed">
+                <CardContent className="relative z-10 p-4 pt-0 sm:p-6 sm:pt-0">
+                  <CardDescription className="mb-4 text-center text-sm leading-relaxed sm:mb-6 sm:text-base">
                     {method.description}
                   </CardDescription>
                   
-                  <div className="flex items-center justify-center space-x-2 mb-6">
+                  <div className="mb-4 flex items-center justify-center gap-2 sm:mb-6">
                     <Clock className="h-4 w-4 text-gray-500" />
                     <span className="text-sm text-gray-600">{method.time}</span>
                   </div>
                   
                   <Button 
-                    className={`w-full bg-gradient-to-r ${method.color} hover:from-[#e55a00] hover:to-orange-600 text-white group-hover:scale-105 transition-all duration-300`}
+                    className={`w-full bg-gradient-to-r ${method.color} text-sm text-white transition-all duration-300 hover:from-[#e55a00] hover:to-orange-600 group-hover:scale-105`}
                     onClick={method.title === "Chat en Direct" ? handleOpenChat : undefined}
                     asChild={method.title !== "Chat en Direct"}
                   >
                     {method.title === "Chat en Direct" ? (
-                      <span className="flex items-center justify-center">
+                      <span className="flex items-center justify-center whitespace-nowrap">
                         <span>{isLoadingChat ? "Ouverture..." : method.action}</span>
                         <ArrowRight className="ml-2 h-4 w-4 group-hover:translate-x-1 transition-transform duration-300" />
                       </span>
                     ) : (
-                      <Link href={method.href} className="flex items-center justify-center">
+                      <Link href={method.href} className="flex items-center justify-center whitespace-nowrap">
                         <span>{method.action}</span>
                         <ArrowRight className="ml-2 h-4 w-4 group-hover:translate-x-1 transition-transform duration-300" />
                       </Link>
@@ -354,29 +360,29 @@ export default function SupportPage() {
                 </CardContent>
               </Card>
             ))}
-          </div>
+          </AutoScrollRail>
         </div>
       </section>
 
       {/* FAQ Section */}
-      <section id="faq" className="py-12 sm:py-20 bg-gradient-to-b from-white to-gray-50">
+      <section id="faq" className="bg-gradient-to-b from-white to-gray-50 py-8 sm:py-20">
         <div className="container mx-auto px-4">
-          <div className="text-center mb-16 animate-fade-in-up">
-            <div className="inline-flex flex-wrap items-center justify-center gap-2 max-w-full bg-gradient-to-r from-[#ff6600] to-orange-500 text-white px-6 py-3 rounded-full mb-6">
-              <HelpCircle className="h-5 w-5 animate-pulse" />
-              <span className="font-semibold text-lg">Questions Fréquentes</span>
-              <HelpCircle className="h-5 w-5 animate-pulse delay-300" />
+          <div className="mb-8 text-center animate-fade-in-up sm:mb-16">
+            <div className="mb-4 inline-flex max-w-full flex-wrap items-center justify-center gap-2 rounded-full bg-gradient-to-r from-[#ff6600] to-orange-500 px-4 py-2 text-white sm:mb-6 sm:px-6 sm:py-3">
+              <HelpCircle className="h-4 w-4 animate-pulse sm:h-5 sm:w-5" />
+              <span className="text-sm font-semibold sm:text-lg">Questions Fréquentes</span>
+              <HelpCircle className="h-4 w-4 animate-pulse delay-300 sm:h-5 sm:w-5" />
             </div>
-            <h2 className="text-2xl sm:text-3xl md:text-5xl font-bold text-gray-900 mb-6">
+            <h2 className="mb-4 text-xl font-bold text-gray-900 sm:mb-6 sm:text-3xl md:text-5xl">
               FAQ <span className="text-[#ff6600] animate-pulse">Probooster</span>
             </h2>
-            <p className="text-xl text-gray-600 max-w-3xl mx-auto">
+            <p className="mx-auto max-w-3xl text-sm text-gray-600 sm:text-xl">
               Trouvez rapidement les réponses à vos questions les plus courantes
             </p>
           </div>
 
-          <div className="grid lg:grid-cols-2 gap-8 animate-fade-in-up animation-delay-800">
-            <div className="space-y-6">
+          <div className="grid gap-4 animate-fade-in-up animation-delay-800 sm:gap-6 lg:grid-cols-2 lg:gap-8">
+            <div className="space-y-4 sm:space-y-6">
               {[
                 {
                   category: "Compte & Inscription",
@@ -417,22 +423,25 @@ export default function SupportPage() {
                   ]
                 }
               ].map((category, catIndex) => (
-                <Card key={catIndex} className="border-0 shadow-lg hover:shadow-xl transition-all duration-300 bg-white">
-                  <CardHeader>
-                    <div className="flex items-center space-x-3 min-w-0">
-                      <div className={`w-12 h-12 flex-shrink-0 bg-gradient-to-r ${category.color} rounded-full flex items-center justify-center`}>
+                <Card key={catIndex} className="overflow-hidden rounded-2xl border border-gray-100 bg-white shadow-md transition-shadow duration-300 hover:shadow-lg">
+                  <CardHeader className="p-4 sm:p-6">
+                    <div className="flex min-w-0 items-center gap-3">
+                      <div className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-gradient-to-r ${category.color} sm:h-12 sm:w-12`}>
                         <category.icon className="h-6 w-6 text-white" />
                       </div>
-                      <CardTitle className="text-xl font-bold min-w-0 break-words">{category.category}</CardTitle>
+                      <CardTitle className="min-w-0 break-words text-base font-bold sm:text-xl">{category.category}</CardTitle>
                     </div>
                   </CardHeader>
-                  <CardContent>
-                    <div className="space-y-4">
+                  <CardContent className="px-4 pb-4 pt-0 sm:px-6 sm:pb-6">
+                    <div className="space-y-2">
                       {category.questions.map((item, qIndex) => (
-                        <div key={qIndex} className="border-l-4 border-blue-200 pl-4">
-                          <h4 className="font-semibold text-gray-900 mb-2">{item.q}</h4>
-                          <p className="text-gray-600 text-sm leading-relaxed">{item.a}</p>
-                        </div>
+                        <details key={qIndex} className="support-faq-question group rounded-xl border border-gray-100 bg-gray-50/70 px-3 transition-all duration-200 open:border-orange-200 open:bg-white open:shadow-sm">
+                          <summary className="flex cursor-pointer list-none items-center justify-between gap-3 py-3 text-left text-sm font-semibold leading-snug text-gray-900 [&::-webkit-details-marker]:hidden">
+                            <span>{item.q}</span>
+                            <ChevronRight className="faq-chevron h-4 w-4 shrink-0 text-[#ff6600] transition-transform duration-200" />
+                          </summary>
+                          <p className="support-faq-answer border-t border-gray-100 pb-3 pt-3 text-xs leading-relaxed text-gray-600 sm:text-sm">{item.a}</p>
+                        </details>
                       ))}
                     </div>
                   </CardContent>
@@ -440,7 +449,7 @@ export default function SupportPage() {
               ))}
             </div>
 
-            <div className="space-y-6">
+            <div className="space-y-4 sm:space-y-6">
               {[
                 {
                   category: "Achats & Paiements",
@@ -481,22 +490,25 @@ export default function SupportPage() {
                   ]
                 }
               ].map((category, catIndex) => (
-                <Card key={catIndex} className="border-0 shadow-lg hover:shadow-xl transition-all duration-300 bg-white">
-                  <CardHeader>
-                    <div className="flex items-center space-x-3 min-w-0">
-                      <div className={`w-12 h-12 flex-shrink-0 bg-gradient-to-r ${category.color} rounded-full flex items-center justify-center`}>
+                <Card key={catIndex} className="overflow-hidden rounded-2xl border border-gray-100 bg-white shadow-md transition-shadow duration-300 hover:shadow-lg">
+                  <CardHeader className="p-4 sm:p-6">
+                    <div className="flex min-w-0 items-center gap-3">
+                      <div className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-gradient-to-r ${category.color} sm:h-12 sm:w-12`}>
                         <category.icon className="h-6 w-6 text-white" />
                       </div>
-                      <CardTitle className="text-xl font-bold min-w-0 break-words">{category.category}</CardTitle>
+                      <CardTitle className="min-w-0 break-words text-base font-bold sm:text-xl">{category.category}</CardTitle>
                     </div>
                   </CardHeader>
-                  <CardContent>
-                    <div className="space-y-4">
+                  <CardContent className="px-4 pb-4 pt-0 sm:px-6 sm:pb-6">
+                    <div className="space-y-2">
                       {category.questions.map((item, qIndex) => (
-                        <div key={qIndex} className="border-l-4 border-blue-200 pl-4">
-                          <h4 className="font-semibold text-gray-900 mb-2">{item.q}</h4>
-                          <p className="text-gray-600 text-sm leading-relaxed">{item.a}</p>
-                        </div>
+                        <details key={qIndex} className="support-faq-question group rounded-xl border border-gray-100 bg-gray-50/70 px-3 transition-all duration-200 open:border-orange-200 open:bg-white open:shadow-sm">
+                          <summary className="flex cursor-pointer list-none items-center justify-between gap-3 py-3 text-left text-sm font-semibold leading-snug text-gray-900 [&::-webkit-details-marker]:hidden">
+                            <span>{item.q}</span>
+                            <ChevronRight className="faq-chevron h-4 w-4 shrink-0 text-[#ff6600] transition-transform duration-200" />
+                          </summary>
+                          <p className="support-faq-answer border-t border-gray-100 pb-3 pt-3 text-xs leading-relaxed text-gray-600 sm:text-sm">{item.a}</p>
+                        </details>
                       ))}
                     </div>
                   </CardContent>
@@ -642,23 +654,27 @@ export default function SupportPage() {
       </section>
 
       {/* Resources Section */}
-      <section className="py-12 sm:py-20 bg-gradient-to-b from-white to-gray-50">
+      <section className="bg-gradient-to-b from-white to-gray-50 py-8 sm:py-20">
         <div className="container mx-auto px-4">
-          <div className="text-center mb-16 animate-fade-in-up">
-            <div className="inline-flex flex-wrap items-center justify-center gap-2 max-w-full bg-gradient-to-r from-[#ff6600] to-orange-500 text-white px-6 py-3 rounded-full mb-6">
-              <BookOpen className="h-5 w-5 animate-pulse" />
-              <span className="font-semibold text-lg">Ressources Utiles</span>
-              <BookOpen className="h-5 w-5 animate-pulse delay-300" />
+          <div className="mb-8 text-center animate-fade-in-up sm:mb-16">
+            <div className="mb-4 inline-flex max-w-full flex-wrap items-center justify-center gap-2 rounded-full bg-gradient-to-r from-[#ff6600] to-orange-500 px-4 py-2 text-white sm:mb-6 sm:px-6 sm:py-3">
+              <BookOpen className="h-4 w-4 animate-pulse sm:h-5 sm:w-5" />
+              <span className="text-sm font-semibold sm:text-lg">Ressources Utiles</span>
+              <BookOpen className="h-4 w-4 animate-pulse delay-300 sm:h-5 sm:w-5" />
             </div>
-            <h2 className="text-2xl sm:text-3xl md:text-5xl font-bold text-gray-900 mb-6">
+            <h2 className="mb-4 text-xl font-bold text-gray-900 sm:mb-6 sm:text-3xl md:text-5xl">
               Centre de <span className="text-[#ff6600] animate-pulse">Ressources</span>
             </h2>
-            <p className="text-xl text-gray-600 max-w-3xl mx-auto">
+            <p className="mx-auto max-w-3xl text-sm text-gray-600 sm:text-xl">
               Accédez à nos guides, tutoriels et documentations pour une meilleure expérience
             </p>
           </div>
 
-          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8 animate-fade-in-up animation-delay-800">
+          <AutoScrollRail
+            ariaLabel="Centre de ressources"
+            className="auto-scroll-rail--visible-scrollbar grid grid-cols-1 gap-5 animate-fade-in-up animation-delay-800 md:grid-cols-2 md:gap-8 lg:grid-cols-4"
+            itemClassName="auto-scroll-rail-item--support-resource"
+          >
             {[
               {
                 title: "Guide Utilisateur",
@@ -695,39 +711,39 @@ export default function SupportPage() {
             ].map((resource, index) => (
               <Card 
                 key={index} 
-                className="group hover:shadow-2xl transition-all duration-500 hover:-translate-y-3 cursor-pointer border-0 shadow-lg relative overflow-hidden animate-fade-in-up bg-white"
+                className="group relative cursor-pointer overflow-hidden border-0 bg-white shadow-lg transition-all duration-500 hover:-translate-y-3 hover:shadow-2xl animate-fade-in-up"
                 style={{ animationDelay: `${(index + 1) * 0.1}s` }}
               >
                 {/* Animated Background Gradient */}
                 <div className={`absolute inset-0 bg-gradient-to-br ${resource.color} opacity-0 group-hover:opacity-5 transition-opacity duration-500`}></div>
                 
-                <CardHeader className="text-center pb-6 relative z-10">
-                  <div className={`w-16 h-16 bg-gradient-to-r ${resource.color} rounded-full flex items-center justify-center mx-auto mb-6 group-hover:scale-110 transition-transform duration-300 shadow-lg`}>
-                    <resource.icon className="h-8 w-8 text-white" />
+                <CardHeader className="relative z-10 p-4 pb-4 text-center sm:p-6 sm:pb-6">
+                  <div className={`mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-full bg-gradient-to-r ${resource.color} shadow-lg transition-transform duration-300 group-hover:scale-110 sm:mb-6 sm:h-16 sm:w-16`}>
+                    <resource.icon className="h-6 w-6 text-white sm:h-8 sm:w-8" />
                   </div>
-                  <CardTitle className="text-xl font-bold group-hover:text-blue-600 transition-colors duration-300">
+                  <CardTitle className="text-base font-bold transition-colors duration-300 group-hover:text-blue-600 sm:text-xl">
                     {resource.title}
                   </CardTitle>
                 </CardHeader>
                 
-                <CardContent className="relative z-10">
-                  <CardDescription className="text-center text-base mb-6 leading-relaxed">
+                <CardContent className="relative z-10 p-4 pt-0 sm:p-6 sm:pt-0">
+                  <CardDescription className="mb-4 text-center text-sm leading-relaxed sm:mb-6 sm:text-base">
                     {resource.description}
                   </CardDescription>
                   
                   <Button
                     variant="outline"
-                    className="w-full border-[#ff6600] text-[#ff6600] hover:bg-[#ff6600] hover:text-white group-hover:scale-105 transition-all duration-300"
+                    className="w-full border-[#ff6600] text-xs text-[#ff6600] transition-all duration-300 hover:bg-[#ff6600] hover:text-white group-hover:scale-105 sm:text-sm"
                     onClick={"onClick" in resource ? resource.onClick : undefined}
                     asChild={"href" in resource && !!resource.href}
                   >
                     {"href" in resource && resource.href ? (
-                      <Link href={resource.href} className="flex items-center justify-center">
+                      <Link href={resource.href} className="flex items-center justify-center whitespace-nowrap">
                         <span>{resource.action}</span>
                         <ExternalLink className="ml-2 h-4 w-4 group-hover:translate-x-1 transition-transform duration-300" />
                       </Link>
                     ) : (
-                      <span className="flex items-center justify-center">
+                      <span className="flex items-center justify-center whitespace-nowrap">
                         <span>{resource.action}</span>
                         <ExternalLink className="ml-2 h-4 w-4 group-hover:translate-x-1 transition-transform duration-300" />
                       </span>
@@ -736,12 +752,12 @@ export default function SupportPage() {
                 </CardContent>
               </Card>
             ))}
-          </div>
+          </AutoScrollRail>
         </div>
       </section>
 
             {/* CTA Section */}
-      <section className="py-12 sm:py-20 bg-gradient-to-r from-[#ff6600] to-orange-500 relative overflow-hidden">
+      <section className="relative overflow-hidden bg-gradient-to-r from-[#ff6600] to-orange-500 py-8 sm:py-20">
         {/* Animated Background Elements */}
         <div className="absolute inset-0">
           <div className="absolute top-10 left-10 w-20 h-20 bg-white/10 rounded-full animate-pulse"></div>
@@ -750,37 +766,37 @@ export default function SupportPage() {
         </div>
         
         <div className="container mx-auto px-4 text-center relative z-10">
-          <h2 className="text-2xl sm:text-3xl md:text-5xl font-bold text-white mb-6 animate-fade-in-up">
+          <h2 className="mb-4 text-xl font-bold text-white animate-fade-in-up sm:mb-6 sm:text-3xl md:text-5xl">
             Besoin d'aide <span className="animate-pulse">immédiate</span> ?
           </h2>
-          <p className="text-xl text-orange-100 mb-8 max-w-3xl mx-auto animate-fade-in-up animation-delay-200 leading-relaxed">
+          <p className="mx-auto mb-6 max-w-3xl text-sm leading-relaxed text-orange-100 animate-fade-in-up animation-delay-200 sm:mb-8 sm:text-xl">
             Notre équipe de support est disponible 24h/24 et 7j/7 pour vous accompagner 
             dans toutes vos démarches sur Probooster
           </p>
           
-          <div className="flex flex-col sm:flex-row gap-6 justify-center animate-fade-in-up animation-delay-400">
+          <div className="mx-auto flex w-full max-w-xl flex-row justify-center gap-2 animate-fade-in-up animation-delay-400 sm:gap-4">
             <Button
               size="lg"
               variant="secondary"
-              className="bg-white text-[#ff6600] hover:bg-gray-100 px-8 py-4 text-lg group relative overflow-hidden transition-all duration-300 hover:scale-105 hover:shadow-xl"
+              className="group relative h-11 min-w-0 flex-1 overflow-hidden bg-white px-2 py-2 text-[11px] text-[#ff6600] transition-all duration-300 hover:bg-gray-100 hover:shadow-xl sm:h-auto sm:px-8 sm:py-4 sm:text-lg"
               onClick={handleOpenChat}
               disabled={isLoadingChat}
             >
-              <span className="relative z-10 flex items-center">
+              <span className="relative z-10 flex items-center justify-center gap-1 whitespace-nowrap sm:gap-2">
                 {isLoadingChat ? "Ouverture..." : "Chat en direct"}
-                <MessageCircle className="ml-2 h-5 w-5 group-hover:scale-110 transition-transform duration-300" />
+                <MessageCircle className="h-4 w-4 shrink-0 transition-transform duration-300 group-hover:scale-110 sm:h-5 sm:w-5" />
               </span>
             </Button>
             
             <Button
               size="lg"
               variant="outline"
-              className="border-2 border-white text-white hover:bg-white hover:text-[#ff6600] px-8 py-4 text-lg group relative overflow-hidden transition-all duration-300 hover:scale-105 hover:shadow-xl bg-transparent"
+              className="group relative h-11 min-w-0 flex-1 overflow-hidden border-2 border-white bg-transparent px-2 py-2 text-[11px] text-white transition-all duration-300 hover:bg-white hover:text-[#ff6600] hover:shadow-xl sm:h-auto sm:px-8 sm:py-4 sm:text-lg"
               asChild
             >
-              <Link href="tel:+22991505757" className="flex items-center">
+              <Link href="tel:+22991505757" className="flex w-full items-center justify-center gap-1 whitespace-nowrap sm:gap-2">
                 <span className="relative z-10">Appeler maintenant</span>
-                <Phone className="ml-2 h-5 w-5 group-hover:scale-110 transition-transform duration-300" />
+                <Phone className="h-4 w-4 shrink-0 transition-transform duration-300 group-hover:scale-110 sm:h-5 sm:w-5" />
               </Link>
             </Button>
           </div>
@@ -793,4 +809,4 @@ export default function SupportPage() {
       <ApiDocumentationModal open={showApiDocs} onOpenChange={setShowApiDocs} />
     </div>
   )
-} 
+}

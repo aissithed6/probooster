@@ -9,6 +9,7 @@ import { Input } from "@/components/ui/input"
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
 import { Badge } from "@/components/ui/badge"
 import Image from "next/image"
+import AutoScrollRail from "@/components/ui/auto-scroll-rail"
 
 type Category = {
   id: string
@@ -201,8 +202,10 @@ export default function CategoriesPage() {
           </div>
         ) : (
           <>
-            <div
-              className={`grid gap-6 animate-fade-in-up animation-delay-800 ${
+            <AutoScrollRail
+              ariaLabel="Catégories de produits"
+              itemClassName="auto-scroll-rail-item--category"
+              className={`auto-scroll-rail--visible-scrollbar grid gap-6 animate-fade-in-up animation-delay-800 ${
                 viewMode === "grid" ? "grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4" : "grid-cols-1"
               }`}
             >
@@ -310,7 +313,7 @@ export default function CategoriesPage() {
               </Link>
             </Card>
           ))}
-            </div>
+            </AutoScrollRail>
 
             {filteredCategories.length === 0 && (
               <div className="text-center py-12 animate-fade-in-up">

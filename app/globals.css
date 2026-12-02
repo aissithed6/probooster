@@ -2348,6 +2348,23 @@ table {
 .auto-scroll-rail::-webkit-scrollbar {
   display: none;
 }
+.auto-scroll-rail--visible-scrollbar {
+  scrollbar-width: thin;
+  -ms-overflow-style: auto;
+  scrollbar-color: #ff6600 #e5e7eb;
+}
+.auto-scroll-rail--visible-scrollbar::-webkit-scrollbar {
+  display: block;
+  height: 4px;
+}
+.auto-scroll-rail--visible-scrollbar::-webkit-scrollbar-track {
+  background: #e5e7eb;
+  border-radius: 9999px;
+}
+.auto-scroll-rail--visible-scrollbar::-webkit-scrollbar-thumb {
+  background: #ff6600;
+  border-radius: 9999px;
+}
 
 /* Le drawer mobile tient compte des encoches */
 .mobile-drawer {
@@ -2475,6 +2492,18 @@ table {
   .auto-scroll-rail-item--feature {
     flex-basis: min(82vw, 22rem);
   }
+  .auto-scroll-rail-item--category {
+    flex-basis: min(82vw, 22rem);
+  }
+  .auto-scroll-rail-item--seller {
+    flex-basis: min(90vw, 26rem);
+  }
+  .auto-scroll-rail-item--support-contact {
+    flex-basis: min(86vw, 23rem);
+  }
+  .auto-scroll-rail-item--support-resource {
+    flex-basis: min(82vw, 20rem);
+  }
   .auto-scroll-rail-item--feature > * {
     height: 100%;
     padding: 1rem !important;
@@ -2504,6 +2533,56 @@ table {
     font-size: 0.9375rem !important;
     line-height: 1.45;
   }
+  .support-page .text-base {
+    font-size: 0.875rem !important;
+    line-height: 1.45;
+  }
+  .support-page .text-lg {
+    font-size: 0.9375rem !important;
+    line-height: 1.4;
+  }
+  .support-page .text-xl {
+    font-size: 1rem !important;
+    line-height: 1.4;
+  }
+  .support-page .text-2xl {
+    font-size: 1.25rem !important;
+    line-height: 1.25;
+  }
+  .support-page .text-3xl {
+    font-size: clamp(1.4rem, 5vw, 1.6rem) !important;
+    line-height: 1.2;
+  }
+  .support-page .text-4xl,
+  .support-page .text-5xl,
+  .support-page .text-6xl {
+    font-size: clamp(1.6rem, 6vw, 2rem) !important;
+    line-height: 1.15;
+  }
+}
+
+@keyframes support-faq-reveal {
+  from {
+    opacity: 0;
+    transform: translateY(-0.25rem);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.support-faq-question[open] .support-faq-answer {
+  animation: support-faq-reveal 180ms ease-out;
+}
+
+.support-faq-question[open] .faq-chevron {
+  transform: rotate(90deg);
+}
+
+.support-faq-question > summary:focus-visible {
+  outline: 2px solid #ff6600;
+  outline-offset: 2px;
 }
 
 /* Respect de la préférence système de réduction des animations */
