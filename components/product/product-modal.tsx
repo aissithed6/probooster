@@ -1823,12 +1823,12 @@ export default function ProductModal({
     return (
       <>
         <Dialog open={isOpen} onOpenChange={onClose}>
-          <DialogContent className="w-[calc(100vw-1rem)] max-w-6xl h-[90vh] max-h-[90vh] overflow-hidden p-0 sm:w-full">
+          <DialogContent className="product-detail-dialog w-[calc(100vw-0.5rem)] max-w-6xl h-[calc(100dvh-1rem)] max-h-[calc(100dvh-1rem)] overflow-hidden rounded-xl p-0 sm:h-[90vh] sm:max-h-[90vh] sm:rounded-lg sm:w-full">
             <div className="h-full overflow-y-auto overscroll-contain touch-pan-y [-webkit-overflow-scrolling:touch]">
               <DialogHeader className="sr-only">
                 <DialogTitle>Détails du produit</DialogTitle>
               </DialogHeader>
-              <div className="p-6 text-sm text-gray-600">Chargement du produit…</div>
+              <div className="p-3 text-sm text-gray-600 sm:p-6">Chargement du produit…</div>
             </div>
           </DialogContent>
         </Dialog>
@@ -1839,8 +1839,8 @@ export default function ProductModal({
   return (
     <>
     <Dialog open={isOpen} onOpenChange={onClose}>
-      <DialogContent className="w-[calc(100vw-1rem)] max-w-6xl h-[90vh] max-h-[90vh] overflow-hidden p-0 sm:w-full">
-        <div className="h-full overflow-y-auto overscroll-contain touch-pan-y [-webkit-overflow-scrolling:touch]">
+      <DialogContent className="product-detail-dialog w-[calc(100vw-0.5rem)] max-w-6xl h-[calc(100dvh-1rem)] max-h-[calc(100dvh-1rem)] overflow-hidden rounded-xl p-0 sm:h-[90vh] sm:max-h-[90vh] sm:rounded-lg sm:w-full">
+        <div className="product-modal-scroll h-full min-w-0 overflow-x-hidden overflow-y-auto overscroll-contain touch-pan-y [-webkit-overflow-scrolling:touch]">
           <DialogHeader className="sr-only">
             <DialogTitle>Détails du produit - {productForModal.name}</DialogTitle>
           </DialogHeader>
@@ -1875,7 +1875,7 @@ export default function ProductModal({
             <EditableMessagesBanner location="product_page" />
           </div>
 
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-0">
+          <div className="product-modal-layout grid min-w-0 grid-cols-1 gap-0 lg:grid-cols-2">
             {/* Left Column - Images */}
             <div className="relative bg-gray-50 p-6">
               <div className="space-y-4">
@@ -2116,7 +2116,7 @@ export default function ProductModal({
               {/* Seller Info */}
               <Card className="border-orange-200 bg-orange-50">
                 <CardContent className="p-4">
-                  <div className="flex items-center space-x-3 mb-3">
+                  <div className="flex min-w-0 items-center space-x-3 mb-3">
                     <div className="relative">
                       {productForModal.seller.logo ? (
                         <Image 
@@ -2139,9 +2139,9 @@ export default function ProductModal({
                       ></span>
                     </div>
                     <div className="flex-1">
-                      <div className="flex items-center space-x-2">
+                      <div className="flex min-w-0 flex-wrap items-center gap-x-2 gap-y-1">
                         <h4 
-                          className="font-semibold text-gray-900 cursor-pointer hover:text-blue-600 transition-colors duration-300"
+                          className="min-w-0 break-words font-semibold text-gray-900 cursor-pointer hover:text-blue-600 transition-colors duration-300"
                           onClick={goToSellerPage}
                         >
                           {productForModal.seller.name}
@@ -2155,7 +2155,7 @@ export default function ProductModal({
                           {isSellerOnline ? 'Actif' : 'Hors ligne'}
                         </Badge>
                       </div>
-                      <div className="flex items-center space-x-2 text-sm text-gray-600">
+                      <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-sm text-gray-600">
                         <Star className="h-3 w-3 text-yellow-400 fill-current" />
                         <span>{ratingLabel || productForModal.seller.rating}</span>
                         <span>•</span>
@@ -2168,11 +2168,11 @@ export default function ProductModal({
                     </div>
                   </div>
                   
-                  <div className="flex space-x-2">
+                  <div className="flex flex-wrap gap-2">
                     <Button
                       variant="outline"
                       size="sm"
-                      className="flex-1 border-green-200 text-green-600 hover:bg-green-50 transform hover:scale-105 transition-all duration-300 hover:shadow-md active:scale-95 hover:border-green-300"
+                      className="min-w-0 flex-[1_1_7.5rem] whitespace-normal border-green-200 text-green-600 hover:bg-green-50 hover:shadow-md hover:border-green-300 sm:flex-1"
                       onClick={() => handleContactSeller('chat')}
                     >
                       <MessageCircle className="h-4 w-4 mr-2 animate-pulse" />
@@ -2181,7 +2181,7 @@ export default function ProductModal({
                     <Button
                       variant="outline"
                       size="sm"
-                      className="flex-1 border-blue-200 text-blue-600 hover:bg-blue-50 transform hover:scale-105 transition-all duration-300 hover:shadow-md active:scale-95 hover:border-blue-300"
+                      className="min-w-0 flex-[1_1_7.5rem] whitespace-normal border-blue-200 text-blue-600 hover:bg-blue-50 hover:shadow-md hover:border-blue-300 sm:flex-1"
                       onClick={() => handleContactSeller('phone')}
                     >
                       <Phone className="h-4 w-4 mr-2 animate-bounce" />
@@ -2190,7 +2190,7 @@ export default function ProductModal({
                     <Button
                       variant="outline"
                       size="sm"
-                      className="flex-1 border-gray-200 text-gray-600 hover:bg-gray-50 transform hover:scale-105 transition-all duration-300 hover:shadow-md active:scale-95 hover:border-gray-300"
+                      className="min-w-0 flex-[1_1_7.5rem] whitespace-normal border-gray-200 text-gray-600 hover:bg-gray-50 hover:shadow-md hover:border-gray-300 sm:flex-1"
                       onClick={() => handleContactSeller('email')}
                     >
                       <Mail className="h-4 w-4 mr-2 animate-pulse" />
@@ -2785,15 +2785,15 @@ export default function ProductModal({
           </div>
 
          {/* Chat Section - Ancien design restauré avec nouveau système de chat */}
-         <div className="border-t border-gray-200 bg-gradient-to-br from-gray-50 to-white">
-           <div className="p-4">
+         <div className="min-w-0 border-t border-gray-200 bg-gradient-to-br from-gray-50 to-white">
+           <div className="p-3 sm:p-4">
              {/* En-tête du chat moderne */}
-             <div className="relative bg-gradient-to-r from-orange-500 via-red-500 to-pink-500 rounded-t-2xl p-4 border-b border-orange-200 shadow-lg">
+             <div className="relative min-w-0 overflow-hidden rounded-t-2xl bg-gradient-to-r from-orange-500 via-red-500 to-pink-500 p-3 border-b border-orange-200 shadow-lg sm:p-4">
                {/* Effet de brillance en arrière-plan */}
                <div className="absolute inset-0 bg-gradient-to-r from-white/10 via-transparent to-white/10 rounded-t-2xl animate-pulse"></div>
                
-               <div className="relative flex items-center justify-between">
-                 <div className="flex items-center space-x-3">
+               <div className="relative flex min-w-0 flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+                 <div className="flex w-full min-w-0 items-center space-x-3 sm:flex-1">
                    {/* Avatar du vendeur avec animation moderne */}
                    <div className="relative group">
                      <div className="w-12 h-12 bg-gradient-to-br from-white to-gray-100 rounded-full flex items-center justify-center shadow-lg ring-2 ring-white/50 group-hover:ring-orange-200 transition-all duration-300">
@@ -2825,15 +2825,15 @@ export default function ProductModal({
                    </div>
                    
                    {/* Informations du vendeur améliorées */}
-                   <div className="flex flex-col">
-                     <div className="flex items-center space-x-2">
+                   <div className="flex min-w-0 flex-1 flex-col">
+                     <div className="flex min-w-0 flex-wrap items-center gap-x-2 gap-y-1">
                        <h3 
-                         className="text-lg font-bold text-white drop-shadow-sm cursor-pointer hover:text-blue-200 transition-colors duration-300"
+                         className="max-w-full break-words text-base font-bold text-white drop-shadow-sm cursor-pointer hover:text-blue-200 transition-colors duration-300 sm:text-lg"
                          onClick={goToSellerPage}
                        >
                          {productForModal.seller.name}
                        </h3>
-                       <Badge className="bg-white/20 backdrop-blur-sm text-white text-xs px-2 py-1 rounded-full border border-white/30 animate-pulse">
+                       <Badge className="max-w-full shrink-0 bg-white/20 backdrop-blur-sm text-white text-[10px] px-2 py-1 rounded-full border border-white/30 sm:text-xs">
                          <span
                            className={`h-2 w-2 rounded-full mr-1.5 ${
                              isSellerOnline ? 'bg-green-400' : 'bg-gray-300'
@@ -2845,7 +2845,7 @@ export default function ProductModal({
                      
                      {/* Message informatif sur la comparaison automatique */}
                      <div className="mt-2 bg-white/20 backdrop-blur-sm rounded-lg p-2 border border-white/30">
-                       <p className="text-white text-sm">
+                       <p className="break-words text-white text-xs leading-relaxed sm:text-sm">
                          💬 <strong>Chat moderne et sécurisé</strong><br />
                          Connecté au système global de synchronisation
                        </p>
@@ -2858,7 +2858,7 @@ export default function ProductModal({
                    onClick={() => {
                      void openRealSellerChat()
                    }}
-                   className="bg-white/20 backdrop-blur-sm hover:bg-white/30 text-white border border-white/30 px-4 py-2 rounded-lg transition-all duration-300 hover:scale-105"
+                   className="w-full min-w-0 whitespace-normal bg-white/20 px-3 py-2 text-sm text-white border border-white/30 rounded-lg hover:bg-white/30 sm:w-auto sm:shrink-0 sm:px-4"
                  >
                    <MessageCircle className="h-4 w-4 mr-2" />
                    Démarrer le chat
@@ -2873,11 +2873,11 @@ export default function ProductModal({
              )}
 
                 {/* Action Buttons - Design Amélioré */}
-                <div className="flex items-center space-x-3 mt-4">
+                <div className="mt-3 flex flex-wrap items-center gap-2 sm:mt-4">
                    <Button
                      size="sm"
                      onClick={() => handleChatAction('buy')}
-                     className="bg-gradient-to-br from-orange-500 to-red-500 hover:from-orange-600 hover:to-red-600 text-white text-xs rounded-full px-5 py-2 shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-105 active:scale-95 font-medium border-0"
+                     className="min-w-0 flex-[1_1_7.5rem] justify-center whitespace-normal rounded-full border-0 bg-gradient-to-br from-orange-500 to-red-500 px-3 py-2 text-xs font-medium text-white shadow-lg sm:flex-none sm:px-5"
                    >
                      <ShoppingCart className="h-4 w-4 mr-2 animate-bounce" />
                      Acheter
@@ -2887,7 +2887,7 @@ export default function ProductModal({
                      variant="outline"
                      size="sm"
                      onClick={() => handleChatAction('cart')}
-                     className="text-xs rounded-full border-2 border-green-200 hover:border-green-400 hover:text-green-600 hover:bg-green-50 transition-all duration-300 hover:scale-105 active:scale-95 font-medium bg-white"
+                     className="min-w-0 flex-[1_1_7.5rem] justify-center whitespace-normal rounded-full border-2 border-green-200 bg-white text-xs font-medium hover:border-green-400 hover:text-green-600 hover:bg-green-50 sm:flex-none"
                    >
                      <ShoppingCart className="h-4 w-4 mr-2 animate-pulse" />
                      Panier
@@ -2993,13 +2993,13 @@ export default function ProductModal({
                          }
                        }
                      }}
-                     className="text-xs rounded-full border-2 border-blue-200 hover:border-blue-400 hover:text-blue-600 hover:bg-blue-50 transition-all duration-300 hover:scale-105 active:scale-95 font-medium bg-white group relative"
+                     className="group relative min-w-0 flex-[1_1_7.5rem] justify-center whitespace-normal rounded-full border-2 border-blue-200 bg-white text-xs font-medium hover:border-blue-400 hover:text-blue-600 hover:bg-blue-50 sm:flex-none"
                    >
                      <BarChart3 className="h-4 w-4 mr-2 animate-pulse group-hover:animate-bounce" />
                      Comparer
                      
                      {/* Tooltip informatif */}
-                     <div className="absolute bottom-full left-1/2 transform -translate-x-1/2 mb-2 px-3 py-2 bg-blue-900 text-white text-xs rounded-lg opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none whitespace-nowrap z-50">
+                     <div className="absolute bottom-full left-1/2 z-50 mb-2 hidden -translate-x-1/2 whitespace-nowrap rounded-lg bg-blue-900 px-3 py-2 text-xs text-white opacity-0 transition-opacity duration-300 pointer-events-none sm:block group-hover:opacity-100">
                        <div className="text-center">
                          <div className="font-semibold">Comparaison automatique</div>
                          <div className="text-blue-200">Produit similaire + actuel</div>
@@ -3013,7 +3013,7 @@ export default function ProductModal({
                      variant="outline"
                      size="sm"
                      onClick={() => handleChatAction('wishlist')}
-                     className={`text-xs rounded-full border-2 transition-all duration-300 hover:scale-105 active:scale-95 font-medium bg-white ${isWishlisted ? 'text-red-500 border-red-300 bg-red-50 hover:bg-red-100' : 'border-gray-200 hover:border-red-400 hover:text-red-500 hover:bg-red-50'}`}
+                     className={`min-w-0 flex-[1_1_7.5rem] justify-center whitespace-normal rounded-full border-2 bg-white text-xs font-medium sm:flex-none ${isWishlisted ? 'text-red-500 border-red-300 bg-red-50 hover:bg-red-100' : 'border-gray-200 hover:border-red-400 hover:text-red-500 hover:bg-red-50'}`}
                    >
                      <Heart className={`h-4 w-4 mr-2 transition-all duration-300 ${isWishlisted ? 'fill-current animate-pulse' : ''}`} />
                      Favoris
@@ -3023,7 +3023,7 @@ export default function ProductModal({
                      variant="outline"
                      size="sm"
                      onClick={() => handleShare('whatsapp')}
-                     className="text-xs rounded-full border-2 border-green-200 hover:border-green-400 hover:text-green-600 hover:bg-green-50 transition-all duration-300 hover:scale-105 active:scale-95 font-medium bg-white"
+                     className="min-w-0 flex-[1_1_7.5rem] justify-center whitespace-normal rounded-full border-2 border-green-200 bg-white text-xs font-medium hover:border-green-400 hover:text-green-600 hover:bg-green-50 sm:flex-none"
                    >
                      <Share2 className="h-4 w-4 mr-2 animate-pulse" />
                      Partager
@@ -3032,9 +3032,9 @@ export default function ProductModal({
                </div>
 
                {/* Messages - Design Amélioré */}
-               <div className="relative bg-white rounded-2xl p-4 shadow-lg border border-gray-100">
-                 <div className="flex items-center justify-between mb-4 pb-3 border-b border-gray-100">
-                   <div className="flex items-center space-x-3">
+                 <div className="relative min-w-0 rounded-2xl border border-gray-100 bg-white p-3 shadow-lg sm:p-4">
+                 <div className="mb-3 flex min-w-0 flex-wrap items-center justify-between gap-2 border-b border-gray-100 pb-3 sm:mb-4">
+                   <div className="flex min-w-0 items-center space-x-3">
                      <div className="relative">
                        {productForModal.seller.logo ? (
                          <Image 
@@ -3056,14 +3056,14 @@ export default function ProductModal({
                          } ${isSellerOnline ? 'animate-pulse' : ''}`}
                        ></span>
                      </div>
-                     <div>
+                     <div className="min-w-0">
                        <h4 
                          className="text-sm font-semibold text-gray-800 cursor-pointer hover:text-blue-600 transition-colors duration-300"
                          onClick={goToSellerPage}
                        >
                          {productForModal.seller.name}
                        </h4>
-                       <div className="flex items-center space-x-2">
+                       <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
                          <p className={`text-xs font-medium ${isSellerOnline ? 'text-green-600' : 'text-gray-500'}`}>
                           {isSellerOnline ? 'En ligne maintenant' : 'Hors ligne'}
                         </p>
@@ -3075,7 +3075,7 @@ export default function ProductModal({
                        </div>
                      </div>
                    </div>
-                   <Badge variant="outline" className="text-xs border-green-200 text-green-600 bg-green-50 px-2 py-1 rounded-full">
+                   <Badge variant="outline" className="max-w-full shrink-0 text-[10px] border-green-200 text-green-600 bg-green-50 px-2 py-1 rounded-full sm:text-xs">
                     <span
                       className={`h-2 w-2 rounded-full mr-1.5 ${
                         isSellerOnline ? 'bg-green-500' : 'bg-gray-400'
@@ -3084,7 +3084,7 @@ export default function ProductModal({
                     {isSellerOnline ? 'Actif' : 'Hors ligne'}
                   </Badge>
                  </div>
-                 <div className="space-y-4 max-h-80 overflow-y-auto mb-4 px-2 py-3 custom-scrollbar">
+                 <div className="mb-3 max-h-64 space-y-3 overflow-y-auto overflow-x-hidden px-1 py-2 custom-scrollbar sm:mb-4 sm:max-h-80 sm:space-y-4 sm:px-2 sm:py-3">
                  {currentSession?.messages.map((message, index) => (
                    <div
                     key={`${String((message as any)?.id ?? 'msg')}-${index}`}
@@ -3319,10 +3319,10 @@ export default function ProductModal({
                </div>
 
                {/* Input Moderne avec Fonctionnalités Avancées */}
-               <div className="relative mt-4 bg-white rounded-2xl p-4 shadow-lg border border-gray-100">
+                 <div className="relative mt-3 rounded-2xl border border-gray-100 bg-white p-3 shadow-lg sm:mt-4 sm:p-4">
                  {/* Zone de saisie principale */}
-                 <div className="relative">
-                 <div className="absolute left-4 top-1/2 transform -translate-y-1/2 text-gray-400">
+                 <div className="relative min-w-0">
+                 <div className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-gray-400">
                      <MessageCircle className="h-5 w-5" />
                  </div>
                  <Input
@@ -3330,18 +3330,18 @@ export default function ProductModal({
                    onChange={(e) => setChatInput(e.target.value)}
                    onKeyPress={(e) => e.key === 'Enter' && handleSendChatMessage()}
                    placeholder="Tapez votre message..."
-                     className="w-full pr-44 pl-12 py-4 rounded-2xl border-2 border-gray-200 focus:border-orange-400 focus:ring-2 focus:ring-orange-400 focus:ring-opacity-20 transition-all shadow-sm hover:shadow-md text-sm bg-gray-50 focus:bg-white"
+                     className="h-11 w-full min-w-0 rounded-xl border-2 border-gray-200 bg-gray-50 py-2 pl-10 pr-3 text-sm shadow-sm focus:border-orange-400 focus:bg-white focus:ring-2 focus:ring-orange-400 focus:ring-opacity-20 sm:h-12 sm:rounded-2xl sm:pl-12"
                    />
                    
                    {/* Boutons d'action modernes */}
-                   <div className="absolute right-2 top-1/2 transform -translate-y-1/2 flex space-x-2">
+                   <div className="mt-2 flex flex-wrap items-center justify-end gap-2">
                      {/* Bouton emojis avec sélecteur */}
                      <DropdownMenu>
                        <DropdownMenuTrigger asChild>
                    <Button
                            variant="ghost"
                            size="sm"
-                           className="h-10 w-10 p-0 rounded-full bg-gradient-to-br from-yellow-100 to-orange-100 hover:from-yellow-200 hover:to-orange-200 border border-yellow-200 shadow-md transition-all duration-300 hover:scale-110 active:scale-95"
+                           className="h-9 w-9 shrink-0 rounded-full border border-yellow-200 bg-gradient-to-br from-yellow-100 to-orange-100 p-0 shadow-sm hover:from-yellow-200 hover:to-orange-200 sm:h-10 sm:w-10"
                          >
                            <span className="text-lg">😊</span>
                          </Button>
@@ -3366,7 +3366,7 @@ export default function ProductModal({
                        variant="ghost"
                        size="sm"
                        onClick={() => fileInputRef.current?.click()}
-                       className="h-10 w-10 p-0 rounded-full bg-gradient-to-br from-blue-100 to-purple-100 hover:from-blue-200 hover:to-purple-200 border border-blue-200 shadow-md transition-all duration-300 hover:scale-110 active:scale-95"
+                       className="h-9 w-9 shrink-0 rounded-full border border-blue-200 bg-gradient-to-br from-blue-100 to-purple-100 p-0 shadow-sm hover:from-blue-200 hover:to-purple-200 sm:h-10 sm:w-10"
                      >
                        <Paperclip className="h-5 w-5 text-blue-600" />
                      </Button>
@@ -3380,7 +3380,7 @@ export default function ProductModal({
                         if (isRecording) return
                         void startRecording()
                       }}
-                      className={`h-10 w-10 p-0 rounded-full transition-all duration-300 hover:scale-110 active:scale-95 shadow-md ${
+                      className={`h-9 w-9 shrink-0 rounded-full p-0 shadow-sm sm:h-10 sm:w-10 ${
                         isRecording 
                           ? 'bg-gradient-to-br from-red-500 to-red-600 text-white animate-pulse border border-red-400' 
                           : 'bg-gradient-to-br from-green-100 to-emerald-100 hover:from-green-200 hover:to-emerald-200 border border-green-200'
@@ -3399,7 +3399,7 @@ export default function ProductModal({
                           variant="ghost"
                           size="sm"
                           onClick={toggleRecordingPause}
-                          className="h-10 px-3 rounded-full bg-yellow-100 hover:bg-yellow-200 border border-yellow-200 text-yellow-800 shadow-md transition-all duration-300 hover:scale-105 active:scale-95"
+                          className="h-9 rounded-full border border-yellow-200 bg-yellow-100 px-3 text-xs text-yellow-800 shadow-sm hover:bg-yellow-200 sm:h-10"
                           title={recordingPaused ? 'Reprendre' : 'Pause'}
                         >
                           {recordingPaused ? 'Reprendre' : 'Pause'}
@@ -3409,7 +3409,7 @@ export default function ProductModal({
                           variant="ghost"
                           size="sm"
                           onClick={stopRecording}
-                          className="h-10 px-3 rounded-full bg-red-500 hover:bg-red-600 text-white shadow-md transition-all duration-300 hover:scale-105 active:scale-95"
+                          className="h-9 rounded-full bg-red-500 px-3 text-xs text-white shadow-sm hover:bg-red-600 sm:h-10"
                           title="Stop"
                         >
                           Stop
@@ -3423,7 +3423,7 @@ export default function ProductModal({
                        size="sm"
                      onClick={handleSendChatMessage}
                        disabled={!chatInput.trim() && !isRecording}
-                       className="h-10 w-10 p-0 rounded-full bg-gradient-to-br from-orange-500 to-red-500 hover:from-orange-600 hover:to-red-600 text-white shadow-lg transition-all duration-300 hover:scale-110 active:scale-95 disabled:opacity-50 disabled:cursor-not-allowed border-0"
+                       className="h-9 w-9 shrink-0 rounded-full border-0 bg-gradient-to-br from-orange-500 to-red-500 p-0 text-white shadow-md hover:from-orange-600 hover:to-red-600 disabled:cursor-not-allowed disabled:opacity-50 sm:h-10 sm:w-10"
                    >
                        <Send className="h-5 w-5" />
                    </Button>
@@ -3455,7 +3455,7 @@ export default function ProductModal({
                  )}
                  
                  {/* Message d'aide */}
-                 <div className="absolute -bottom-6 left-0 right-0 text-center">
+                 <div className="mt-2 text-center">
                    <p className="text-xs text-gray-500 font-medium">💬 Réponse rapide en quelques secondes</p>
                  </div>
                  

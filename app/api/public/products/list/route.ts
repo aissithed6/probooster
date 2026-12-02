@@ -92,6 +92,10 @@ export async function GET(request: NextRequest) {
     const offsetRaw = url.searchParams.get('offset')
     const includeInactive = url.searchParams.get('includeInactive') === 'true'
     const idsRaw = url.searchParams.get('ids')
+    const searchTerm = String(url.searchParams.get('search') ?? '')
+      .trim()
+      .replace(/[%_*]/g, ' ')
+      .replace(/\s+/g, ' ')
 
     const ids = String(idsRaw ?? '')
       .split(',')
@@ -114,6 +118,10 @@ export async function GET(request: NextRequest) {
       )
       .neq('product_status', 'archived')
       .order('created_at', { ascending: false })
+
+    if (searchTerm.length >= 2) {
+      query = query.ilike('name', `%${searchTerm}%`)
+    }
 
     if (ids.length > 0) {
       query = query.in('id', ids).limit(ids.length)

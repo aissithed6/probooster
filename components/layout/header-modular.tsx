@@ -54,6 +54,15 @@ const renderGuestActions = () => (
 
 type UserRole = 'client' | 'vendor' | 'admin' | 'driver'
 
+type MobileSearchProduct = {
+  id: string | number
+  name?: string | null
+  image?: string | null
+  sellerName?: string | null
+  price?: number | null
+  salePrice?: number | null
+}
+
 const getRoleLabel = (role: UserRole) => {
   switch (role) {
     case 'client':
@@ -144,6 +153,10 @@ export default function HeaderModular({
   const [cartItems, setCartItems] = useState(0)
   const [wishlistItems, setWishlistItems] = useState(0)
   const [searchQuery, setSearchQuery] = useState("")
+  const [mobileSearchQuery, setMobileSearchQuery] = useState("")
+  const [mobileSearchOpen, setMobileSearchOpen] = useState(false)
+  const [mobileSearchResults, setMobileSearchResults] = useState<MobileSearchProduct[]>([])
+  const [mobileSearchLoading, setMobileSearchLoading] = useState(false)
   const [selectedCurrency, setSelectedCurrency] = useState("fcfa")
   const [showCartModal, setShowCartModal] = useState(false)
   const [showWishlistModal, setShowWishlistModal] = useState(false)
@@ -1045,6 +1058,45 @@ export default function HeaderModular({
     router.push(query ? `/products?search=${encodeURIComponent(query)}` : '/products')
   }
 
+  const handleMobileSearch = (query = mobileSearchQuery) => {
+    const normalizedQuery = query.trim()
+    setMobileSearchOpen(false)
+    router.push(normalizedQuery ? `/products?search=${encodeURIComponent(normalizedQuery)}` : '/products')
+  }
+
+  useEffect(() => {
+    const query = mobileSearchQuery.trim()
+    if (!mobileSearchOpen || query.length < 2) {
+      setMobileSearchResults([])
+      setMobileSearchLoading(false)
+      return
+    }
+
+    const controller = new AbortController()
+    const timeout = window.setTimeout(async () => {
+      setMobileSearchLoading(true)
+      try {
+        const params = new URLSearchParams({ limit: '8', search: query })
+        const response = await fetch(`/api/public/products/list?${params.toString()}`, {
+          signal: controller.signal,
+          cache: 'no-store'
+        })
+        const payload = await response.json()
+        const items = Array.isArray(payload?.data?.items) ? payload.data.items : []
+        setMobileSearchResults(items)
+      } catch {
+        if (!controller.signal.aborted) setMobileSearchResults([])
+      } finally {
+        if (!controller.signal.aborted) setMobileSearchLoading(false)
+      }
+    }, 250)
+
+    return () => {
+      window.clearTimeout(timeout)
+      controller.abort()
+    }
+  }, [mobileSearchOpen, mobileSearchQuery])
+
   // Fonction pour gérer la comparaison
   const handleAddToCompare = (item: any) => {
     if (typeof window === 'undefined') return
@@ -1186,14 +1238,101 @@ export default function HeaderModular({
           </div>
 
           <div className="flex shrink-0 items-center space-x-1 sm:space-x-2 md:space-x-4">
-            {/* Recherche mobile : ouvre la boutique */}
-            <Link
-              href="/products?focusSearch=1"
+            {/* Recherche mobile avec suggestions du catalogue */}
+            <button
+              type="button"
+              onClick={() => setMobileSearchOpen(true)}
               className="md:hidden flex h-9 w-9 items-center justify-center rounded-full text-white transition-colors hover:bg-white/10"
               aria-label="Rechercher"
+              aria-haspopup="dialog"
+              aria-expanded={mobileSearchOpen}
             >
               <Search className="h-5 w-5" />
-            </Link>
+            </button>
+
+            <Dialog open={mobileSearchOpen} onOpenChange={setMobileSearchOpen}>
+              <DialogContent className="top-[calc(env(safe-area-inset-top)+4.5rem)] w-[calc(100%-2rem)] max-w-md translate-y-0 gap-3 rounded-2xl border-0 p-4 shadow-2xl sm:p-5">
+                <DialogHeader className="space-y-1 text-left">
+                  <DialogTitle className="text-base">Rechercher un produit</DialogTitle>
+                  <DialogDescription className="text-xs">
+                    Les suggestions se mettent à jour pendant votre saisie.
+                  </DialogDescription>
+                </DialogHeader>
+
+                <form
+                  className="relative"
+                  onSubmit={(event) => {
+                    event.preventDefault()
+                    handleMobileSearch()
+                  }}
+                >
+                  <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-gray-400" />
+                  <Input
+                    type="search"
+                    autoFocus
+                    value={mobileSearchQuery}
+                    onChange={(event) => setMobileSearchQuery(event.target.value)}
+                    placeholder="Ex. téléphone, chaussures..."
+                    className="h-12 rounded-xl border-gray-200 pl-10 pr-3 text-sm focus-visible:ring-[#ff6600]"
+                    aria-label="Rechercher des produits"
+                  />
+                </form>
+
+                <div className="max-h-[52dvh] overflow-y-auto overscroll-contain" aria-live="polite">
+                  {mobileSearchQuery.trim().length < 2 ? (
+                    <p className="px-1 py-3 text-xs text-gray-500">
+                      Saisissez au moins 2 caractères pour voir les produits correspondants.
+                    </p>
+                  ) : mobileSearchLoading ? (
+                    <p className="px-1 py-3 text-xs text-gray-500">Recherche des produits...</p>
+                  ) : mobileSearchResults.length > 0 ? (
+                    <div className="divide-y divide-gray-100">
+                      {mobileSearchResults.map((product) => (
+                        <button
+                          key={product.id}
+                          type="button"
+                          onClick={() => {
+                            setMobileSearchOpen(false)
+                            router.push(`/product/${encodeURIComponent(String(product.id))}`)
+                          }}
+                          className="flex w-full items-center gap-3 py-3 text-left transition-colors hover:bg-orange-50"
+                        >
+                          <img
+                            src={product.image || '/placeholder.svg'}
+                            alt=""
+                            className="h-12 w-12 shrink-0 rounded-lg bg-gray-100 object-cover"
+                            loading="lazy"
+                          />
+                          <span className="min-w-0 flex-1">
+                            <span className="block truncate text-sm font-medium text-gray-900">
+                              {product.name || 'Produit'}
+                            </span>
+                            <span className="mt-0.5 block truncate text-xs text-gray-500">
+                              {product.sellerName || 'Boutique'}
+                            </span>
+                            <span className="mt-0.5 block text-xs font-semibold text-[#e55a00]">
+                              {new Intl.NumberFormat('fr-FR').format(Number(product.salePrice || product.price || 0))} FCFA
+                            </span>
+                          </span>
+                        </button>
+                      ))}
+                    </div>
+                  ) : (
+                    <p className="px-1 py-3 text-xs text-gray-500">
+                      Aucun produit trouvé. Essayez un autre mot-clé.
+                    </p>
+                  )}
+                </div>
+
+                <Button
+                  type="button"
+                  onClick={() => handleMobileSearch()}
+                  className="h-11 w-full rounded-xl bg-[#ff6600] text-sm font-semibold text-white hover:bg-[#e55a00]"
+                >
+                  Voir tous les résultats
+                </Button>
+              </DialogContent>
+            </Dialog>
 
             {/* Bouton hamburger mobile */}
             <button
