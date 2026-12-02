@@ -9,6 +9,7 @@ import { getClientAccessTokenSafe, supabase } from '@/lib/supabase'
 import { ChatService } from "@/lib/services/chat-service"
 import { ShareEngagementService } from '@/lib/services/share-engagement-service'
 import AdvancedProductCard from '@/components/product/advanced-product-card'
+import AutoScrollRail from '@/components/ui/auto-scroll-rail'
 import { useMoney } from '@/lib/hooks/use-money'
 import { Checkbox } from '@/components/ui/checkbox'
 import {
@@ -7856,7 +7857,11 @@ Pro Booster - Votre marketplace de confiance
             {activeTab === 'overview' && (
               <div className="space-y-6">
                 {/* Statistiques principales */}
-                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <AutoScrollRail
+                  ariaLabel="Statistiques principales du compte"
+                  className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6"
+                  itemClassName="auto-scroll-rail-item--stat"
+                >
                   <Card className="bg-gradient-to-br from-blue-50 to-blue-100 border-blue-200">
                     <CardHeader className="pb-3">
                       <CardTitle className="text-sm font-medium text-blue-700">Total Commandes</CardTitle>
@@ -7910,7 +7915,7 @@ Pro Booster - Votre marketplace de confiance
                       <p className="text-xs text-orange-600 mt-2">{overviewTopStats.revenuePct}% ce mois</p>
                     </CardContent>
                   </Card>
-                </div>
+                </AutoScrollRail>
 
                 <RealTimeStats
                   pointsToday={Math.round(pointsEarnedForDay(pointsTodayKey))}
@@ -8278,7 +8283,11 @@ Pro Booster - Votre marketplace de confiance
                     </div>
 
                     {/* Statistiques des commandes */}
-                    <div className="grid grid-cols-1 md:grid-cols-4 gap-4 mb-6">
+                    <AutoScrollRail
+                      ariaLabel="Statistiques des commandes"
+                      className="grid grid-cols-1 md:grid-cols-4 gap-3 sm:gap-4 mb-6"
+                      itemClassName="auto-scroll-rail-item--stat"
+                    >
                       <Card 
                         className="bg-gradient-to-br from-blue-50 to-blue-100 border-blue-200 hover:shadow-lg transition-all duration-300 cursor-pointer hover:scale-105"
                         onClick={() => {
@@ -8362,7 +8371,7 @@ Pro Booster - Votre marketplace de confiance
                           </div>
                         </CardContent>
                       </Card>
-                    </div>
+                    </AutoScrollRail>
 
                     {/* Liste des commandes */}
                     <div className="space-y-4">
@@ -10192,7 +10201,11 @@ Pro Booster - Votre marketplace de confiance
                 </Card>
 
                 {/* Statistiques détaillées */}
-                <div className="grid grid-cols-1 md:grid-cols-4 gap-6">
+                <AutoScrollRail
+                  ariaLabel="Statistiques détaillées des points"
+                  className="grid grid-cols-1 md:grid-cols-4 gap-4 sm:gap-6"
+                  itemClassName="auto-scroll-rail-item--stat"
+                >
                   <Card className="bg-gradient-to-br from-blue-50 to-blue-100 border-blue-200">
                     <CardHeader className="pb-3">
                       <CardTitle className="text-sm font-medium text-blue-700">Taux de Base</CardTitle>
@@ -10244,7 +10257,7 @@ Pro Booster - Votre marketplace de confiance
                       <p className="text-xs text-red-600 mt-2">Cette année</p>
                     </CardContent>
                   </Card>
-                </div>
+                </AutoScrollRail>
 
                 {/* Historique des transactions */}
                 <Card>

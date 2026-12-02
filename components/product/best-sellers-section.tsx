@@ -2,6 +2,7 @@
 
 import { useEffect, useMemo, useState } from "react"
 import BestSellerCard from "./best-seller-card"
+import AutoScrollRail from "@/components/ui/auto-scroll-rail"
 import { useNotifications, NotificationContainer } from "@/components/ui/modern-notification"
 import { enrichProductWithSpecs } from "@/lib/product-specifications"
 import PointsPurchaseModal from "./points-purchase-modal"
@@ -423,7 +424,9 @@ export default function BestSellersSection({
           </div>
         )}
 
-        <div
+        <AutoScrollRail
+          ariaLabel="Meilleures ventes"
+          itemClassName="auto-scroll-rail-item--product"
           className={
             viewMode === 'list'
               ? 'grid grid-cols-1 gap-8'
@@ -451,7 +454,7 @@ export default function BestSellersSection({
               </div>
             )
           })}
-        </div>
+        </AutoScrollRail>
 
         <div className="text-center mt-12">
           <button 

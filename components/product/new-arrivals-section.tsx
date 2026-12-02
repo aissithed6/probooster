@@ -2,6 +2,7 @@
 
 import { useEffect, useMemo, useState } from "react"
 import NewArrivalCard from "./new-arrival-card"
+import AutoScrollRail from "@/components/ui/auto-scroll-rail"
 import { useNotifications, NotificationContainer } from "@/components/ui/modern-notification"
 import { enrichProductWithSpecs } from "@/lib/product-specifications"
 import PointsPurchaseModal from "./points-purchase-modal"
@@ -436,7 +437,11 @@ export default function NewArrivalsSection({ onProductClick, onStartChat, search
       </div>
 
       {/* Grille des nouveautés */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+      <AutoScrollRail
+        ariaLabel="Nouveautés"
+        className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"
+        itemClassName="auto-scroll-rail-item--product"
+      >
         {newArrivalsProducts.map((product) => (
           <NewArrivalCard
             key={product.id}
@@ -448,7 +453,7 @@ export default function NewArrivalsSection({ onProductClick, onStartChat, search
             onProductClick={onProductClick}
           />
         ))}
-      </div>
+      </AutoScrollRail>
 
       {/* Modal d'achat avec points */}
       {selectedProductForPoints && (

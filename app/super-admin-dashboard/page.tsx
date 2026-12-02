@@ -15,6 +15,7 @@ import {
 } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
+import AutoScrollRail from '@/components/ui/auto-scroll-rail'
 import { Badge } from '@/components/ui/badge'
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'
 import { Input } from '@/components/ui/input'
@@ -1001,7 +1002,11 @@ function SuperAdminDashboardClient() {
 
       {/* Statistiques globales en temps réel */}
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-4 mb-6">
+        <AutoScrollRail
+          ariaLabel="Statistiques globales"
+          className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-4 mb-6"
+          itemClassName="auto-scroll-rail-item--stat"
+        >
           <Card className="bg-gradient-to-r from-blue-50 to-blue-100 border-blue-200">
             <CardContent className="p-4">
               <div className="flex items-center justify-between">
@@ -1083,7 +1088,7 @@ function SuperAdminDashboardClient() {
               </div>
             </CardContent>
           </Card>
-        </div>
+        </AutoScrollRail>
       </div>
 
       {/* Layout principal avec barre latérale et contenu */}

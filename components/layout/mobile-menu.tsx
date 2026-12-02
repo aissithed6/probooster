@@ -1,13 +1,16 @@
 'use client'
 
 import Link from 'next/link'
-import { usePathname, useRouter } from 'next/navigation'
+import { usePathname } from 'next/navigation'
 import { X, Home, Search, ShoppingCart, Heart, User, BarChart3, Truck, LogOut, Settings, Grid, Flame, Sparkles, Store, Headphones } from 'lucide-react'
 import { useAuth } from '@/contexts/AuthContext'
 
 interface MobileMenuProps {
   isOpen: boolean
   onClose: () => void
+  profileHref: string
+  onOpenCart: () => void
+  onOpenWishlist: () => void
   cartCount?: number
   wishlistCount?: number
   compareCount?: number
@@ -16,12 +19,14 @@ interface MobileMenuProps {
 export default function MobileMenu({
   isOpen,
   onClose,
+  profileHref,
+  onOpenCart,
+  onOpenWishlist,
   cartCount = 0,
   wishlistCount = 0,
   compareCount = 0,
 }: MobileMenuProps) {
   const pathname = usePathname()
-  const router = useRouter()
   const { user, signOut } = useAuth()
 
   const handleLogout = async () => {
@@ -42,9 +47,10 @@ export default function MobileMenu({
         <div className="mobile-overlay fixed inset-0 z-40 bg-black/40 backdrop-blur-sm" onClick={onClose} />
       )}
       <aside
-        className={`mobile-drawer fixed inset-y-0 right-0 z-50 w-full sm:max-w-[320px] bg-background shadow-2xl transform transition-transform duration-300 ease-in-out ${
-          isOpen ? 'translate-x-0' : 'translate-x-full'
+        className={`mobile-drawer fixed inset-y-0 right-0 z-[70] w-full bg-background shadow-2xl transition-transform duration-300 ease-in-out ${
+          isOpen ? 'open' : ''
         }`}
+        aria-hidden={!isOpen}
       >
         <div className="flex flex-col h-full">
           <div className="p-6 border-b border-border">
@@ -129,20 +135,14 @@ export default function MobileMenu({
 
             <div className="grid grid-cols-2 gap-3">
               <button
-                onClick={() => {
-                  onClose()
-                  router.push('/cart')
-                }}
+                onClick={onOpenCart}
                 className="flex flex-col items-center gap-1.5 px-3 py-3 rounded-xl bg-card text-foreground hover:bg-accent transition-colors border border-border"
               >
                 <ShoppingCart className="w-5 h-5" />
                 <span className="text-xs font-medium">Panier</span>
               </button>
               <button
-                onClick={() => {
-                  onClose()
-                  router.push('/wishlist')
-                }}
+                onClick={onOpenWishlist}
                 className="flex flex-col items-center gap-1.5 px-3 py-3 rounded-xl bg-card text-foreground hover:bg-accent transition-colors border border-border"
               >
                 <Heart className="w-5 h-5" />
@@ -155,7 +155,7 @@ export default function MobileMenu({
               {user ? (
                 <>
                   <Link
-                    href="/profile"
+                    href={profileHref}
                     onClick={onClose}
                     className="flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium transition-colors text-foreground hover:bg-accent dark:text-muted-foreground dark:hover:bg-accent/50"
                   >

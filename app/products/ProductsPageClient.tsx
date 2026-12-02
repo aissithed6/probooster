@@ -35,6 +35,7 @@ import { Input } from "@/components/ui/input"
 import { Badge } from "@/components/ui/badge"
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/components/ui/dropdown-menu"
+import AutoScrollRail from "@/components/ui/auto-scroll-rail"
 import { useCart } from "@/hooks/use-cart"
 import { useWishlist } from "@/hooks/use-wishlist"
 import { useNotifications, NotificationContainer } from "@/components/ui/modern-notification"
@@ -177,6 +178,7 @@ export default function ProductsPageClient({
   const [stats, setStats] = useState<ProductsPageStats>(initialStats ?? fallbackStats)
   const [viewMode, setViewMode] = useState<"grid" | "list">("grid")
   const [searchQuery, setSearchQuery] = useState("")
+  const searchInputRef = useRef<HTMLInputElement | null>(null)
   const [sortBy, setSortBy] = useState<'popular' | 'price-low' | 'price-high' | 'rating' | 'newest'>('popular')
   const [popularityScoreById, setPopularityScoreById] = useState<Record<string, number>>({})
   const [selectedProduct, setSelectedProduct] = useState<any>(null)
@@ -186,6 +188,15 @@ export default function ProductsPageClient({
   const [sharePointsByPlatform, setSharePointsByPlatform] = useState<Record<string, number>>({})
   const [defaultSharePoints, setDefaultSharePoints] = useState<number>(0)
   const [adminPointsConfig, setAdminPointsConfig] = useState<{ purchaseValue: number } | null>(null)
+
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search)
+    const query = params.get('search')
+    if (query) setSearchQuery(query)
+    if (params.has('focusSearch')) {
+      window.setTimeout(() => searchInputRef.current?.focus(), 100)
+    }
+  }, [])
 
   const {
     configuration: pointsConfiguration,
@@ -1679,6 +1690,7 @@ export default function ProductsPageClient({
                 <div className="relative group">
                   <Search className="absolute left-4 top-1/2 transform -translate-y-1/2 text-gray-400 h-5 w-5 group-hover:text-[#ff6600] transition-colors duration-300" />
                 <Input
+                  ref={searchInputRef}
                   type="search"
                     placeholder="Rechercher des produits magiques..."
                     className="pl-12 pr-4 py-3 text-lg border-2 border-gray-200 focus:border-[#ff6600] focus:ring-2 focus:ring-[#ff6600]/20 rounded-xl transition-all duration-300"
@@ -1735,53 +1747,59 @@ export default function ProductsPageClient({
         </div>
 
         {/* Stats Section */}
-        <div className="grid grid-cols-1 md:grid-cols-4 gap-6 mb-12">
-          <div className="bg-gradient-to-br from-blue-500 to-blue-600 text-white p-6 rounded-2xl shadow-lg transform hover:scale-105 transition-all duration-300">
+        <AutoScrollRail
+          ariaLabel="Statistiques de la boutique"
+          className="grid grid-cols-1 md:grid-cols-4 gap-4 sm:gap-6 mb-8 sm:mb-12"
+          itemClassName="auto-scroll-rail-item--stat"
+        >
+          <div className="bg-gradient-to-br from-blue-500 to-blue-600 text-white p-4 sm:p-6 rounded-2xl shadow-lg transform hover:scale-105 transition-all duration-300">
             <div className="flex items-center justify-between">
               <div>
-                <p className="text-sm opacity-90">Produits Totaux</p>
-                <p className="text-3xl font-bold">{stats.totalProducts.toLocaleString()}</p>
+                <p className="text-xs sm:text-sm opacity-90">Produits Totaux</p>
+                <p className="text-2xl sm:text-3xl font-bold">{stats.totalProducts.toLocaleString()}</p>
               </div>
-              <ShoppingBag className="h-8 w-8 animate-pulse" />
+              <ShoppingBag className="h-7 w-7 sm:h-8 sm:w-8 animate-pulse" />
             </div>
           </div>
           
-          <div className="bg-gradient-to-br from-green-500 to-green-600 text-white p-6 rounded-2xl shadow-lg transform hover:scale-105 transition-all duration-300">
+          <div className="bg-gradient-to-br from-green-500 to-green-600 text-white p-4 sm:p-6 rounded-2xl shadow-lg transform hover:scale-105 transition-all duration-300">
             <div className="flex items-center justify-between">
               <div>
-                <p className="text-sm opacity-90">Points Gagnés</p>
-                <p className="text-3xl font-bold">{stats.pointsEarned.toLocaleString()}</p>
+                <p className="text-xs sm:text-sm opacity-90">Points Gagnés</p>
+                <p className="text-2xl sm:text-3xl font-bold">{stats.pointsEarned.toLocaleString()}</p>
               </div>
-              <Coins className="h-8 w-8 animate-bounce" />
+              <Coins className="h-7 w-7 sm:h-8 sm:w-8 animate-bounce" />
             </div>
           </div>
           
-          <div className="bg-gradient-to-br from-purple-500 to-purple-600 text-white p-6 rounded-2xl shadow-lg transform hover:scale-105 transition-all duration-300">
+          <div className="bg-gradient-to-br from-purple-500 to-purple-600 text-white p-4 sm:p-6 rounded-2xl shadow-lg transform hover:scale-105 transition-all duration-300">
             <div className="flex items-center justify-between">
               <div>
-                <p className="text-sm opacity-90">Vendeurs Actifs</p>
-                <p className="text-3xl font-bold">{stats.activeVendors.toLocaleString()}</p>
+                <p className="text-xs sm:text-sm opacity-90">Vendeurs Actifs</p>
+                <p className="text-2xl sm:text-3xl font-bold">{stats.activeVendors.toLocaleString()}</p>
               </div>
-              <Users className="h-8 w-8 animate-pulse" />
+              <Users className="h-7 w-7 sm:h-8 sm:w-8 animate-pulse" />
             </div>
           </div>
           
-          <div className="bg-gradient-to-br from-orange-500 to-orange-600 text-white p-6 rounded-2xl shadow-lg transform hover:scale-105 transition-all duration-300">
+          <div className="bg-gradient-to-br from-orange-500 to-orange-600 text-white p-4 sm:p-6 rounded-2xl shadow-lg transform hover:scale-105 transition-all duration-300">
             <div className="flex items-center justify-between">
               <div>
-                <p className="text-sm opacity-90">Économies</p>
-                <p className="text-3xl font-bold">{stats.savingsPercent}%</p>
+                <p className="text-xs sm:text-sm opacity-90">Économies</p>
+                <p className="text-2xl sm:text-3xl font-bold">{stats.savingsPercent}%</p>
               </div>
-              <Award className="h-8 w-8 animate-bounce" />
+              <Award className="h-7 w-7 sm:h-8 sm:w-8 animate-bounce" />
             </div>
           </div>
-        </div>
+        </AutoScrollRail>
 
         {/* Enhanced Products Grid */}
-        <div
+        <AutoScrollRail
+          ariaLabel="Liste des produits"
           className={`grid gap-8 ${
             viewMode === "grid" ? "grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4" : "grid-cols-1"
           }`}
+          itemClassName="auto-scroll-rail-item--product"
         >
           {filteredProductsForDisplay.map((product) => (
             <Card 
@@ -2336,7 +2354,7 @@ export default function ProductsPageClient({
               </CardFooter>
             </Card>
           ))}
-        </div>
+        </AutoScrollRail>
 
         
 

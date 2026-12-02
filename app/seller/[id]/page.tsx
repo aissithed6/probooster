@@ -42,6 +42,7 @@ import { usePathname, useRouter } from "next/navigation"
 import Link from "next/link"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle, CardFooter } from "@/components/ui/card"
+import AutoScrollRail from "@/components/ui/auto-scroll-rail"
 import { Input } from "@/components/ui/input"
 import { Badge } from "@/components/ui/badge"
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
@@ -1175,7 +1176,11 @@ export default function SellerPage({ params }: { params: Promise<{ id: string }>
 
           {/* Grille des produits avec carte produit officielle */}
           {viewMode === "grid" ? (
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+            <AutoScrollRail
+              ariaLabel="Produits du vendeur"
+              className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 sm:gap-6"
+              itemClassName="auto-scroll-rail-item--product"
+            >
               {filteredProductsWithPoints.map((product: any, index: number) => (
                 <Card 
                   key={product.id} 
@@ -1622,7 +1627,7 @@ export default function SellerPage({ params }: { params: Promise<{ id: string }>
                   </CardFooter>
                 </Card>
               ))}
-            </div>
+            </AutoScrollRail>
           ) : (
             <div className="space-y-4">
               {filteredProductsWithPoints.map((product: any, index: number) => (

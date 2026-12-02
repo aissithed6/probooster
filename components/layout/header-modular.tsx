@@ -710,6 +710,8 @@ export default function HeaderModular({
       ? '/seller-dashboard'
       : role === 'admin'
         ? '/super-admin-dashboard'
+        : role === 'driver'
+          ? '/driver-dashboard'
         : '/dashboard'
     return section ? `${basePath}?tab=${section}` : basePath
   }
@@ -1039,10 +1041,8 @@ export default function HeaderModular({
 
   // Fonction de recherche
   const handleSearch = () => {
-    if (searchQuery.trim()) {
-      // Logique de recherche
-      console.log('Recherche:', searchQuery)
-    }
+    const query = searchQuery.trim()
+    router.push(query ? `/products?search=${encodeURIComponent(query)}` : '/products')
   }
 
   // Fonction pour gérer la comparaison
@@ -1188,7 +1188,7 @@ export default function HeaderModular({
           <div className="flex shrink-0 items-center space-x-1 sm:space-x-2 md:space-x-4">
             {/* Recherche mobile : ouvre la boutique */}
             <Link
-              href="/products"
+              href="/products?focusSearch=1"
               className="md:hidden flex h-9 w-9 items-center justify-center rounded-full text-white transition-colors hover:bg-white/10"
               aria-label="Rechercher"
             >
@@ -1602,13 +1602,34 @@ export default function HeaderModular({
       <MobileMenu
         isOpen={isMobileMenuOpen}
         onClose={() => setIsMobileMenuOpen(false)}
+        profileHref={resolvedLoggedIn ? getDashboardPath(userRole) : '/auth/login'}
+        onOpenCart={() => {
+          setIsMobileMenuOpen(false)
+          if (resolvedLoggedIn) setShowCartModal(true)
+          else router.push('/auth/login')
+        }}
+        onOpenWishlist={() => {
+          setIsMobileMenuOpen(false)
+          if (resolvedLoggedIn) setShowWishlistModal(true)
+          else router.push('/auth/login')
+        }}
         cartCount={cartItems}
         wishlistCount={wishlistItems}
         compareCount={compareListLength}
       />
 
       {/* Navigation inférieure type app native (mobile seulement) */}
-      <MobileBottomNav />
+      <MobileBottomNav
+        profileHref={resolvedLoggedIn ? getDashboardPath(userRole) : '/auth/login'}
+        onCartClick={() => {
+          if (resolvedLoggedIn) setShowCartModal(true)
+          else router.push('/auth/login')
+        }}
+        onWishlistClick={() => {
+          if (resolvedLoggedIn) setShowWishlistModal(true)
+          else router.push('/auth/login')
+        }}
+      />
 
     </header>
   )

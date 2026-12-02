@@ -7,6 +7,7 @@ import { Card, CardContent } from "@/components/ui/card"
 import { Input } from "@/components/ui/input"
 import { Badge } from "@/components/ui/badge"
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
+import AutoScrollRail from "@/components/ui/auto-scroll-rail"
 import ProductModal from "@/components/product/product-modal"
 import BestSellersSection from "@/components/product/best-sellers-section"
 import { useClientPoints } from "@/lib/hooks/use-client-points"
@@ -311,7 +312,11 @@ export default function BestSellersPageClient({
             </p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+          <AutoScrollRail
+            ariaLabel="Statistiques des meilleures ventes"
+            className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6"
+            itemClassName="auto-scroll-rail-item--stat"
+          >
             {/* Total Sales */}
             <Card className="bg-gradient-to-br from-blue-500 to-blue-600 text-white border-0 shadow-xl hover:shadow-2xl transition-all duration-500 group hover:scale-105">
               <CardContent className="p-6">
@@ -387,7 +392,7 @@ export default function BestSellersPageClient({
                 </div>
               </CardContent>
             </Card>
-          </div>
+          </AutoScrollRail>
 
           {/* Detailed Analytics (laissées telles quelles pour ne pas changer le contenu) */}
           <div className="mt-8 grid grid-cols-1 lg:grid-cols-2 gap-8">

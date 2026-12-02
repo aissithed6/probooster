@@ -4,6 +4,7 @@ import { Suspense, useEffect, useState } from "react"
 import { useSearchParams } from "next/navigation"
 import { Button } from "@/components/ui/button"
 import { SearchWithChat } from "@/components/search/SearchWithChat"
+import AutoScrollRail from "@/components/ui/auto-scroll-rail"
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card"
 import AdvancedProductCard from "@/components/product/advanced-product-card"
 import ProductModal from "@/components/product/product-modal"
@@ -556,7 +557,11 @@ function HomePageClientInner({ initialProducts }: { initialProducts: any[] }) {
             ) : dbProducts.length === 0 ? (
               <div style={{ padding: '16px 0', color: '#535455', textAlign: 'center' }}>Aucun produit populaire pour le moment.</div>
             ) : (
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6 lg:gap-8">
+              <AutoScrollRail
+                ariaLabel="Produits populaires"
+                className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6 lg:gap-8"
+                itemClassName="auto-scroll-rail-item--product"
+              >
                 {dbProducts.map((product) => (
                   <AdvancedProductCard
                     key={String(product.id)}
@@ -600,7 +605,7 @@ function HomePageClientInner({ initialProducts }: { initialProducts: any[] }) {
                     onProductClick={handleOpenProductModal}
                   />
                 ))}
-              </div>
+              </AutoScrollRail>
             )}
 
             <div style={{

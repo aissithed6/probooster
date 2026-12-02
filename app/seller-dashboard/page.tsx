@@ -10,6 +10,7 @@ import {
 } from 'lucide-react'
 
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
+import AutoScrollRail from '@/components/ui/auto-scroll-rail'
 import { Button } from '@/components/ui/button'
 import { Badge } from '@/components/ui/badge'
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar'
@@ -2030,7 +2031,11 @@ function SellerDashboardPageInner() {
           {activeTab === 'overview' && (
             <div className="space-y-6">
               {/* Statistiques principales */}
-              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+              <AutoScrollRail
+                ariaLabel="Statistiques principales du vendeur"
+                className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6"
+                itemClassName="auto-scroll-rail-item--stat"
+              >
                 <Card className="bg-gradient-to-br from-orange-50 to-orange-100 border-orange-200 shadow-sm">
                   <CardHeader className="pb-3">
                     <CardTitle className="text-sm font-medium text-orange-700">Chiffre d'Affaires</CardTitle>
@@ -2082,7 +2087,7 @@ function SellerDashboardPageInner() {
                     <p className="text-xs text-blue-600 mt-2">Sur {sellerStats.totalVendors} vendeurs</p>
                   </CardContent>
                 </Card>
-              </div>
+              </AutoScrollRail>
 
               {/* Graphiques et analyses */}
               <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
