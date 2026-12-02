@@ -912,8 +912,8 @@ function SuperAdminDashboardClient() {
       {/* En-tête du tableau de bord */}
       <div className="bg-white border-b border-gray-200">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex items-center justify-between h-16">
-            <div className="flex items-center gap-3">
+          <div className="flex flex-wrap items-center justify-between gap-2 py-3 sm:h-16 sm:py-0">
+            <div className="flex min-w-0 items-center gap-3">
               {resolvedLogoSrc ? (
                 <img
                   src={resolvedLogoSrc}
@@ -924,13 +924,13 @@ function SuperAdminDashboardClient() {
               <div className="p-2 bg-gradient-to-r from-orange-500 to-red-500 rounded-lg">
                 <Shield className="h-6 w-6 text-white" />
               </div>
-              <div>
-                <h1 className="text-xl font-bold text-gray-900">{resolvedSiteName} - {userMode.label}</h1>
+              <div className="min-w-0">
+                <h1 className="break-anywhere text-xl font-bold text-gray-900">{resolvedSiteName} - {userMode.label}</h1>
                 <p className="text-sm text-gray-600">{userMode.subtitle}</p>
               </div>
             </div>
             
-            <div className="flex items-center gap-3">
+            <div className="flex flex-wrap items-center gap-2">
               <Button 
                 variant="outline" 
                 size="sm"
@@ -1088,9 +1088,9 @@ function SuperAdminDashboardClient() {
 
       {/* Layout principal avec barre latérale et contenu */}
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-8">
-        <div className="flex gap-6">
+        <div className="flex flex-col gap-6 lg:flex-row">
           {/* Barre latérale gauche */}
-          <div className="w-80 flex-shrink-0">
+          <div className="w-full flex-shrink-0 lg:w-80">
             <div className="bg-white rounded-lg border border-gray-200 p-4">
               <h3 className="text-lg font-semibold text-gray-900 mb-4">Sections d'Administration</h3>
               
@@ -1136,8 +1136,8 @@ function SuperAdminDashboardClient() {
           </div>
 
           {/* Contenu principal */}
-          <div className="flex-1">
-            <div className="bg-white rounded-lg border border-gray-200 p-6">
+          <div className="min-w-0 flex-1">
+            <div className="bg-white rounded-lg border border-gray-200 p-4 sm:p-6">
               {/* En-tête de la section active */}
               <div className="mb-6">
                 <div className="flex items-center gap-3 mb-2">

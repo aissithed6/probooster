@@ -226,17 +226,17 @@ export default function BestSellersPageClient({
             <span className="font-semibold text-lg">Probooster</span>
             <Trophy className="h-5 w-5 animate-pulse delay-300" />
           </div>
-          <h1 className="text-5xl font-bold text-gray-900 mb-4 animate-fade-in-up animation-delay-200">
+          <h1 className="text-3xl sm:text-4xl md:text-5xl font-bold text-gray-900 mb-4 animate-fade-in-up animation-delay-200 break-words">
             <span className="text-[#ff6600] animate-pulse">Meilleures</span> Ventes
           </h1>
-          <p className="text-xl text-gray-600 max-w-2xl mx-auto animate-fade-in-up animation-delay-400">
+          <p className="text-base sm:text-xl text-gray-600 max-w-2xl mx-auto animate-fade-in-up animation-delay-400">
             Découvrez les produits les plus vendus et les plus appréciés par notre communauté
           </p>
         </div>
 
         {/* Enhanced Search and Filters */}
-        <div className="flex flex-col md:flex-row gap-4 items-center justify-between mb-8 animate-fade-in-up animation-delay-600">
-          <div className="flex-1 max-w-md">
+        <div className="flex flex-col md:flex-row gap-4 md:items-center md:justify-between mb-8 animate-fade-in-up animation-delay-600">
+          <div className="flex-1 w-full max-w-md">
             <div className="relative group">
               <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400 h-4 w-4 group-hover:text-[#ff6600] transition-colors duration-300" />
               <Input
@@ -249,9 +249,9 @@ export default function BestSellersPageClient({
             </div>
           </div>
 
-          <div className="flex items-center space-x-4">
+          <div className="flex flex-wrap items-center gap-3 w-full sm:w-auto sm:justify-end">
             <Select value={sortBy} onValueChange={(v: string) => setSortBy(v as any)}>
-              <SelectTrigger className="w-48 border-2 hover:border-[#ff6600] transition-all duration-300">
+              <SelectTrigger className="w-full sm:w-48 min-w-0 border-2 hover:border-[#ff6600] transition-all duration-300">
                 <SelectValue placeholder="Trier par" />
               </SelectTrigger>
               <SelectContent>
@@ -262,7 +262,7 @@ export default function BestSellersPageClient({
               </SelectContent>
             </Select>
 
-            <div className="flex border-2 rounded-lg overflow-hidden hover:border-[#ff6600] transition-all duration-300">
+            <div className="flex shrink-0 border-2 rounded-lg overflow-hidden hover:border-[#ff6600] transition-all duration-300">
               <Button
                 variant={viewMode === "grid" ? "default" : "ghost"}
                 size="icon"
@@ -471,14 +471,14 @@ export default function BestSellersPageClient({
                           key={p.productId || String(rank)}
                           className={`flex items-center justify-between p-3 bg-gradient-to-r ${rowClass} rounded-lg group hover:bg-gradient-to-r transition-all duration-300`}
                         >
-                          <div className="flex items-center space-x-3">
+                          <div className="flex items-center space-x-3 min-w-0">
                             <div
-                              className={`w-8 h-8 ${badgeClass} rounded-full flex items-center justify-center text-white font-bold text-sm`}
+                              className={`w-8 h-8 shrink-0 ${badgeClass} rounded-full flex items-center justify-center text-white font-bold text-sm`}
                             >
                               {rank}
                             </div>
-                            <div>
-                              <div className="font-semibold text-gray-900">{p.name}</div>
+                            <div className="min-w-0">
+                              <div className="font-semibold text-gray-900 truncate">{p.name}</div>
                               <div className="text-sm text-gray-600">{p.salesCount.toLocaleString()} ventes</div>
                             </div>
                           </div>

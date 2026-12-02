@@ -430,17 +430,17 @@ export default function NewArrivalsPage() {
             <span className="font-semibold text-lg">Probooster</span>
             <Sparkles className="h-5 w-5 animate-pulse delay-300" />
           </div>
-          <h1 className="text-5xl font-bold text-gray-900 mb-4 animate-fade-in-up animation-delay-200">
+          <h1 className="text-3xl sm:text-4xl md:text-5xl font-bold text-gray-900 mb-4 animate-fade-in-up animation-delay-200 break-words">
             <span className="text-[#ff6600] animate-pulse">Nouveautés</span> Exclusives
           </h1>
-          <p className="text-xl text-gray-600 max-w-2xl mx-auto animate-fade-in-up animation-delay-400">
+          <p className="text-base sm:text-xl text-gray-600 max-w-2xl mx-auto animate-fade-in-up animation-delay-400">
             Découvrez les derniers produits ajoutés à notre marketplace avec des offres exclusives
           </p>
         </div>
 
         {/* Enhanced Search and Filters */}
-        <div className="flex flex-col md:flex-row gap-4 items-center justify-between mb-8 animate-fade-in-up animation-delay-600">
-          <div className="flex-1 max-w-md">
+        <div className="flex flex-col md:flex-row gap-4 md:items-center md:justify-between mb-8 animate-fade-in-up animation-delay-600">
+          <div className="flex-1 w-full max-w-md">
             <div className="relative group">
               <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400 h-4 w-4 group-hover:text-[#ff6600] transition-colors duration-300" />
               <Input
@@ -453,9 +453,9 @@ export default function NewArrivalsPage() {
             </div>
           </div>
 
-          <div className="flex items-center space-x-4">
+          <div className="flex flex-wrap items-center gap-3 w-full sm:w-auto sm:justify-end">
             <Select value={sortKey} onValueChange={(v) => setSortKey(v as any)}>
-              <SelectTrigger className="w-48 border-2 hover:border-[#ff6600] transition-all duration-300">
+              <SelectTrigger className="w-full sm:w-48 min-w-0 border-2 hover:border-[#ff6600] transition-all duration-300">
                 <SelectValue placeholder="Trier par" />
               </SelectTrigger>
               <SelectContent>
@@ -466,7 +466,7 @@ export default function NewArrivalsPage() {
               </SelectContent>
             </Select>
 
-            <div className="flex border-2 rounded-lg overflow-hidden hover:border-[#ff6600] transition-all duration-300">
+            <div className="flex shrink-0 border-2 rounded-lg overflow-hidden hover:border-[#ff6600] transition-all duration-300">
               <Button
                 variant={viewMode === "grid" ? "default" : "ghost"}
                 size="icon"
@@ -642,13 +642,13 @@ export default function NewArrivalsPage() {
 
         {/* Alerts Modal */}
         <Dialog open={showAlertsModal} onOpenChange={setShowAlertsModal}>
-          <DialogContent className="max-w-4xl max-h-[90vh] overflow-y-auto">
+          <DialogContent className="max-w-[calc(100vw-1rem)] sm:max-w-4xl max-h-[90vh] overflow-y-auto">
             <DialogHeader>
-              <DialogTitle className="flex items-center space-x-3 text-2xl">
-                <div className="w-10 h-10 bg-gradient-to-r from-[#ff6600] to-orange-500 rounded-full flex items-center justify-center">
+              <DialogTitle className="flex items-center space-x-3 text-xl sm:text-2xl min-w-0">
+                <div className="w-10 h-10 shrink-0 bg-gradient-to-r from-[#ff6600] to-orange-500 rounded-full flex items-center justify-center">
                   <Bell className="h-5 w-5 text-white" />
                 </div>
-                <span>Configurer les Alertes WhatsApp</span>
+                <span className="min-w-0 break-words">Configurer les Alertes WhatsApp</span>
               </DialogTitle>
             </DialogHeader>
 
@@ -844,13 +844,13 @@ export default function NewArrivalsPage() {
 
         {/* Calendar Modal */}
         <Dialog open={showCalendarModal} onOpenChange={setShowCalendarModal}>
-          <DialogContent className="max-w-5xl max-h-[90vh] overflow-y-auto">
+          <DialogContent className="max-w-[calc(100vw-1rem)] sm:max-w-5xl max-h-[90vh] overflow-y-auto">
             <DialogHeader>
-              <DialogTitle className="flex items-center space-x-3 text-2xl">
-                <div className="w-10 h-10 bg-gradient-to-r from-[#ff6600] to-orange-500 rounded-full flex items-center justify-center">
+              <DialogTitle className="flex items-center space-x-3 text-xl sm:text-2xl min-w-0">
+                <div className="w-10 h-10 shrink-0 bg-gradient-to-r from-[#ff6600] to-orange-500 rounded-full flex items-center justify-center">
                   <Calendar className="h-5 w-5 text-white" />
                 </div>
-                <span>Calendrier des Événements</span>
+                <span className="min-w-0 break-words">Calendrier des Événements</span>
               </DialogTitle>
             </DialogHeader>
 
@@ -884,10 +884,10 @@ export default function NewArrivalsPage() {
                           }`}
                         >
                           <CardContent className="p-6">
-                            <div className="flex items-start justify-between mb-4">
-                              <div className="flex items-center space-x-3">
+                            <div className="flex items-start justify-between gap-2 mb-4">
+                              <div className="flex items-center space-x-3 min-w-0">
                                 <div
-                                  className={`w-12 h-12 rounded-full flex items-center justify-center text-2xl ${
+                                  className={`w-12 h-12 shrink-0 rounded-full flex items-center justify-center text-2xl ${
                                     event.status === 'upcoming'
                                       ? 'bg-gradient-to-r from-[#ff6600] to-orange-500'
                                       : 'bg-gradient-to-r from-blue-500 to-purple-600'
@@ -895,20 +895,20 @@ export default function NewArrivalsPage() {
                                 >
                                   {categoryIcon}
                                 </div>
-                                <div>
-                                  <h3 className="font-bold text-lg">{event.title}</h3>
-                                  <p className="text-sm text-gray-600">{categoryName}</p>
+                                <div className="min-w-0">
+                                  <h3 className="font-bold text-lg break-words">{event.title}</h3>
+                                  <p className="text-sm text-gray-600 break-words">{categoryName}</p>
                                 </div>
                               </div>
-                              <Badge className={`${event.status === 'upcoming' ? 'bg-[#ff6600]' : 'bg-blue-500'} text-white`}>
+                              <Badge className={`shrink-0 ${event.status === 'upcoming' ? 'bg-[#ff6600]' : 'bg-blue-500'} text-white`}>
                                 {event.status === 'upcoming' ? 'Bientôt' : 'Annoncé'}
                               </Badge>
                             </div>
 
-                            <p className="text-gray-600 mb-4">{event.description}</p>
+                            <p className="text-gray-600 mb-4 break-words">{event.description}</p>
 
-                            <div className="flex items-center justify-between">
-                              <div className="flex items-center space-x-4 text-sm text-gray-500">
+                            <div className="flex flex-wrap items-center justify-between gap-2">
+                              <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-sm text-gray-500">
                                 <div className="flex items-center space-x-1">
                                   <Calendar className="h-4 w-4" />
                                   <span>{formatDate(eventDate, { dateStyle: 'medium' })}</span>

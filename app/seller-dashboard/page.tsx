@@ -1911,17 +1911,17 @@ function SellerDashboardPageInner() {
   }
 
   return (
-    <div className="dashboard-container">
+    <div className="dashboard-container overflow-x-hidden">
       {/* Header */}
-      <header className="bg-white border-b border-gray-200 px-6 py-4 shadow-sm">
-        <div className="flex items-center justify-between">
-          <div className="flex items-center space-x-4">
-            <h1 className="text-2xl font-bold text-gray-900">Tableau de Bord Vendeur</h1>
+      <header className="bg-white border-b border-gray-200 px-4 sm:px-6 py-4 shadow-sm">
+        <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+          <div className="flex flex-wrap items-center gap-2">
+            <h1 className="text-xl sm:text-2xl font-bold text-gray-900 leading-tight">Tableau de Bord Vendeur</h1>
             <Badge className="bg-orange-100 text-orange-800 border-orange-200">
               Vendeur Pro
             </Badge>
           </div>
-          <div className="flex items-center space-x-4">
+          <div className="flex flex-wrap items-center gap-2 sm:gap-3">
             <Button 
               variant="outline" 
               size="sm" 
@@ -1958,9 +1958,9 @@ function SellerDashboardPageInner() {
         </div>
       </header>
 
-      <div className="flex">
+      <div className="flex flex-col md:flex-row">
         {/* Sidebar */}
-        <aside className="w-64 bg-white border-r border-gray-200 min-h-screen p-4 shadow-sm">
+        <aside className="w-full md:w-64 bg-white border-b md:border-b-0 md:border-r border-gray-200 md:min-h-screen p-4 shadow-sm">
           <div className="space-y-4">
             {/* Profil vendeur */}
             <div className="p-4 bg-gradient-to-br from-orange-50 to-orange-100 rounded-lg border border-orange-200">
@@ -1987,21 +1987,21 @@ function SellerDashboardPageInner() {
             </div>
 
             {/* Navigation */}
-            <nav className="space-y-2">
+            <nav className="flex gap-2 overflow-x-auto pb-1 md:block md:space-y-2 md:overflow-visible md:pb-0">
               {sellerDashboardSections.map((section) => {
                 const IconComponent = section.icon
                 return (
                   <button
                     key={section.id}
                     onClick={() => navigateToTab(section.id)}
-                    className={`w-full flex items-center space-x-3 px-3 py-2 rounded-lg text-left transition-colors ${
+                    className={`flex shrink-0 items-center space-x-2 px-3 py-2 rounded-lg text-left transition-colors md:w-full md:space-x-3 ${
                       activeTab === section.id
                         ? 'bg-orange-50 text-orange-700 border border-orange-200 shadow-sm'
                         : 'text-gray-700 hover:bg-gray-50 hover:text-orange-600'
                     }`}
                   >
-                    <IconComponent className="w-5 h-5" />
-                    <div className="flex-1">
+                    <IconComponent className="w-5 h-5 shrink-0" />
+                    <div className="flex-1 whitespace-nowrap md:whitespace-normal">
                       <div className="font-medium flex items-center justify-between gap-2">
                         <span>{section.label}</span>
                         {section.id === 'notifications' && vendorUnreadNotifications > 0 && (
@@ -2010,7 +2010,7 @@ function SellerDashboardPageInner() {
                           </span>
                         )}
                       </div>
-                      <div className="text-xs text-gray-500">{section.description}</div>
+                      <div className="hidden text-xs text-gray-500 md:block">{section.description}</div>
                     </div>
                   </button>
                 )
@@ -2023,7 +2023,7 @@ function SellerDashboardPageInner() {
         </aside>
 
         {/* Main content */}
-        <main className="flex-1 p-6">
+        <main className="flex-1 min-w-0 p-4 sm:p-6">
           <div className="mb-4">
             <EditableMessagesBanner location="dashboard_vendeur" />
           </div>
@@ -2214,7 +2214,7 @@ function SellerDashboardPageInner() {
                         </Select>
                       </div>
 
-                      <div className="flex items-center gap-2">
+                      <div className="flex flex-wrap items-center gap-2">
                         <Button
                           variant="outline"
                           size="sm"
@@ -2912,7 +2912,7 @@ function SellerDashboardPageInner() {
                   </Select>
                 </div>
 
-                <div className="flex items-center gap-2">
+                <div className="flex flex-wrap items-center gap-2">
                   <Button
                     variant="outline"
                     size="sm"

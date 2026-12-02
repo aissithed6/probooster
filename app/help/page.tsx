@@ -283,7 +283,7 @@ export default function HelpCenterPage() {
              <span className="font-semibold group-hover:text-shimmer">CENTRE D'AIDE</span>
              <HelpCircle className="h-5 w-5 animate-pulse animate-float" style={{ animationDelay: '0.5s' }} />
            </div>
-          <h1 className="text-5xl font-bold text-gray-900 mb-4 animate-fade-in-up animation-delay-200 hover:text-shimmer transition-all duration-300">
+          <h1 className="text-3xl sm:text-4xl md:text-5xl font-bold text-gray-900 mb-4 animate-fade-in-up animation-delay-200 hover:text-shimmer transition-all duration-300">
             Comment pouvons-nous <span className="text-[#ff6600] animate-pulse">vous aider</span> ?
           </h1>
           <p className="text-xl text-gray-600 max-w-2xl mx-auto animate-fade-in-up animation-delay-400 hover:text-gray-800 transition-colors duration-300">
@@ -292,7 +292,7 @@ export default function HelpCenterPage() {
         </div>
 
         {/* Search Bar */}
-        <div className="max-w-2xl mx-auto mb-12 animate-fade-in-up animation-delay-600">
+        <div className="relative max-w-2xl mx-auto mb-12 animate-fade-in-up animation-delay-600">
           <div className="relative group">
             {isSearching ? (
               <Loader2 className="absolute left-4 top-1/2 transform -translate-y-1/2 text-[#ff6600] h-5 w-5 animate-spin" />
@@ -319,7 +319,7 @@ export default function HelpCenterPage() {
                     <div className="w-8 h-8 bg-orange-100 rounded flex items-center justify-center">
                       <FileText className="h-4 w-4 text-[#ff6600]" />
                     </div>
-                    <span className="font-medium text-gray-700 group-hover:text-[#ff6600] transition-colors">{result.title}</span>
+                    <span className="flex-1 min-w-0 break-words font-medium text-gray-700 group-hover:text-[#ff6600] transition-colors">{result.title}</span>
                   </div>
                 ))}
               </CardContent>
@@ -461,8 +461,8 @@ export default function HelpCenterPage() {
                   className="cursor-pointer"
                   onClick={() => toggleFaq(`faq-${index}`)}
                 >
-                  <div className="flex items-center justify-between">
-                    <CardTitle className="text-lg group-hover:text-[#ff6600] transition-colors duration-300">{faq.question}</CardTitle>
+                  <div className="flex items-center justify-between gap-2">
+                    <CardTitle className="text-lg min-w-0 break-words group-hover:text-[#ff6600] transition-colors duration-300">{faq.question}</CardTitle>
                     {expandedFaq === `faq-${index}` ? (
                       <ChevronUp className="h-5 w-5 text-[#ff6600] animate-bounce" />
                     ) : (
@@ -486,7 +486,7 @@ export default function HelpCenterPage() {
           <p className="text-xl mb-6 opacity-90 hover:opacity-100 transition-opacity duration-300">
             Notre équipe d'experts est là pour vous aider 24h/24
           </p>
-          <div className="flex flex-col sm:flex-row gap-4 justify-center">
+          <div className="flex flex-col sm:flex-row flex-wrap gap-4 justify-center">
             <Button 
               variant="secondary" 
               size="lg"

@@ -328,7 +328,7 @@ export function EditDeliveryAddressModal({
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="max-h-[90vh] max-w-lg overflow-y-auto">
+      <DialogContent className="w-[calc(100vw-1rem)] max-h-[90vh] max-w-lg overflow-y-auto sm:w-full">
         <DialogHeader>
           <DialogTitle>Modifier l&apos;adresse de livraison</DialogTitle>
           <DialogDescription>
@@ -415,7 +415,7 @@ export function EditDeliveryAddressModal({
             </div>
 
             {zone === 'national' && (
-              <div className="grid grid-cols-2 gap-3">
+              <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
                 <div className="space-y-2">
                   <Label htmlFor="edit-city">Ville</Label>
                   <Input id="edit-city" value={city} onChange={(e) => setCity(e.target.value)} />

@@ -1607,10 +1607,10 @@ export default function ProductsPageClient({
               <span className="font-semibold">PROBOOSTER</span>
               <TrendingUp className="h-5 w-5 animate-bounce" />
             </div>
-            <h1 className="text-5xl font-bold text-gray-900 mb-4 bg-gradient-to-r from-gray-900 via-[#ff6600] to-gray-900 bg-clip-text text-transparent">
+            <h1 className="text-3xl sm:text-4xl md:text-5xl font-bold text-gray-900 mb-4 break-words bg-gradient-to-r from-gray-900 via-[#ff6600] to-gray-900 bg-clip-text text-transparent">
               Découvrez Nos Produits
             </h1>
-            <p className="text-xl text-gray-600 max-w-2xl mx-auto">
+            <p className="text-base sm:text-xl text-gray-600 max-w-2xl mx-auto">
               Explorez notre collection exclusive de produits innovants avec des points et des récompenses uniques
             </p>
           </div>
@@ -1618,12 +1618,12 @@ export default function ProductsPageClient({
                   {/* Triggers d'incitation à l'achat */}
         {isClient && showUrgency && (
           <div className="bg-gradient-to-r from-red-500 via-orange-500 to-red-600 text-white p-4 rounded-2xl shadow-xl mb-6 animate-pulse border-2 border-red-400">
-            <div className="flex items-center justify-between">
-              <div className="flex items-center space-x-3">
-                <Flame className="h-6 w-6 animate-bounce" />
-                <div>
-                  <h3 className="font-bold text-lg">🔥 OFFRE FLASH ! 🔥</h3>
-                  <p className="text-sm opacity-90">Profitez de nos réductions exceptionnelles !</p>
+            <div className="flex items-center justify-between gap-3">
+              <div className="flex items-center space-x-3 min-w-0">
+                <Flame className="h-6 w-6 shrink-0 animate-bounce" />
+                <div className="min-w-0">
+                  <h3 className="font-bold text-lg break-words">🔥 OFFRE FLASH ! 🔥</h3>
+                  <p className="text-sm opacity-90 break-words">Profitez de nos réductions exceptionnelles !</p>
                 </div>
               </div>
               <button
@@ -1674,8 +1674,8 @@ export default function ProductsPageClient({
 
         {/* Enhanced Search and Filters */}
         <div className="bg-white rounded-2xl shadow-xl p-6 mb-8 border border-gray-100">
-            <div className="flex flex-col lg:flex-row gap-6 items-center justify-between">
-              <div className="flex-1 max-w-lg">
+            <div className="flex flex-col lg:flex-row gap-6 lg:items-center lg:justify-between">
+              <div className="flex-1 w-full max-w-lg">
                 <div className="relative group">
                   <Search className="absolute left-4 top-1/2 transform -translate-y-1/2 text-gray-400 h-5 w-5 group-hover:text-[#ff6600] transition-colors duration-300" />
                 <Input
@@ -1688,9 +1688,9 @@ export default function ProductsPageClient({
               </div>
             </div>
 
-            <div className="flex items-center space-x-4">
+            <div className="flex flex-wrap items-center gap-3 w-full lg:w-auto">
               <Select value={sortBy} onValueChange={(v) => setSortBy(v as any)}>
-                  <SelectTrigger className="w-48 border-2 border-gray-200 focus:border-[#ff6600] rounded-xl">
+                  <SelectTrigger className="w-full sm:w-48 min-w-0 border-2 border-gray-200 focus:border-[#ff6600] rounded-xl">
                   <SelectValue placeholder="Trier par" />
                 </SelectTrigger>
                 <SelectContent>
@@ -1706,12 +1706,12 @@ export default function ProductsPageClient({
                   variant="outline"
                   size="icon"
                   onClick={() => setShowOnlySpecialOffers((prev) => !prev)}
-                  className="border-2 border-gray-200 hover:border-[#ff6600] hover:bg-[#ff6600] hover:text-white rounded-xl transition-all duration-300 group"
+                  className="shrink-0 border-2 border-gray-200 hover:border-[#ff6600] hover:bg-[#ff6600] hover:text-white rounded-xl transition-all duration-300 group"
                 >
                   <Filter className="h-5 w-5 group-hover:scale-110 transition-transform duration-300" />
               </Button>
 
-                <div className="flex border-2 border-gray-200 rounded-xl overflow-hidden">
+                <div className="flex shrink-0 border-2 border-gray-200 rounded-xl overflow-hidden">
                 <Button
                   variant={viewMode === "grid" ? "default" : "ghost"}
                   size="icon"

@@ -1188,36 +1188,54 @@
   animation: iconShake 0.3s ease-in-out;
 }
 
+/* ============================================================
+   APP SHELL — En-tête fixe + barre de navigation basse (natif)
+   Hauteurs synchronisées via variables CSS pour éviter tout
+   chevauchement avec le contenu (<main class="main-content">).
+   ============================================================ */
+:root {
+  --app-header-h: 80px;
+  --app-bottom-nav-h: 0px;
+}
+
+@media (max-width: 767px) {
+  :root {
+    --app-header-h: 56px;
+    --app-bottom-nav-h: 64px;
+  }
+}
+
 /* Styles pour l'en-tête fixe */
 .fixed-header {
   position: fixed;
   top: 0;
   left: 0;
   right: 0;
-  z-index: 50 !important; /* Réduit pour laisser la place aux modals (z-100) */
+  z-index: 50; /* Cohérent : les modals (portail Radix) passent au-dessus */
+  width: 100%;
+  max-width: 100vw;
+  background-color: #535455;
+  padding-top: env(safe-area-inset-top);
   box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
-  pointer-events: auto !important;
+  pointer-events: auto;
 }
 
 /* Styles pour le pied de page */
 .fixed-footer-bottom {
   position: relative;
-  z-index: 50 !important; /* Cohérent avec le header */
-  pointer-events: auto !important;
+  z-index: 10;
+  pointer-events: auto;
+  /* Dégage la barre de navigation basse mobile */
+  padding-bottom: calc(var(--app-bottom-nav-h) + env(safe-area-inset-bottom));
 }
 
 /* Ajustement du contenu principal pour compenser l'en-tête fixe */
 .main-content {
-  padding-top: 12rem; /* 192px - ajustez selon la hauteur de votre en-tête */
+  padding-top: calc(var(--app-header-h) + env(safe-area-inset-top));
+  padding-bottom: calc(var(--app-bottom-nav-h) + env(safe-area-inset-bottom));
   position: relative;
-  z-index: 1; /* Reste sous le header et le footer */
-}
-
-/* Responsive pour l'en-tête fixe */
-@media (max-width: 768px) {
-  .main-content {
-    padding-top: 10rem; /* 160px pour les écrans mobiles */
-  }
+  z-index: 1; /* Reste sous le header */
+  overflow-x: hidden;
 }
 
 /* Styles pour le chat support client */
@@ -2274,4 +2292,76 @@ button, a, input, select, textarea {
 }
 .mobile-drawer-item:hover {
   background: hsl(var(--accent));
+}
+
+/* ============================================================
+   GARDE-FOUS ANTI-DÉBORDEMENT (globaux)
+   ============================================================ */
+
+/* Les médias ne dépassent jamais leur conteneur */
+img, video, canvas, iframe, svg {
+  max-width: 100%;
+}
+
+/* Les tableaux larges deviennent scrollables au lieu de casser la page */
+table {
+  max-width: 100%;
+}
+
+/* Les mots/URLs très longs ne doivent pas élargir la page */
+.break-anywhere {
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+/* Empêche un enfant flex/grid de forcer un débordement horizontal */
+.min-w-0 {
+  min-width: 0;
+}
+.min-h-0 {
+  min-height: 0;
+}
+
+/* Zone de défilement horizontal sans scrollbar visible (rails, onglets) */
+.scroll-x {
+  display: flex;
+  overflow-x: auto;
+  overflow-y: hidden;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  scroll-snap-type: x mandatory;
+}
+.scroll-x::-webkit-scrollbar {
+  display: none;
+}
+.scroll-x > * {
+  flex: 0 0 auto;
+  scroll-snap-align: start;
+}
+
+/* Le drawer mobile tient compte des encoches */
+.mobile-drawer {
+  padding-top: env(safe-area-inset-top);
+  padding-bottom: env(safe-area-inset-bottom);
+}
+
+/* Sur mobile, les sections ne sont jamais plus larges que l'écran */
+@media (max-width: 767px) {
+  .container {
+    width: 100%;
+  }
+  section, .section {
+    max-width: 100vw;
+  }
+}
+
+/* Respect de la préférence système de réduction des animations */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
 }

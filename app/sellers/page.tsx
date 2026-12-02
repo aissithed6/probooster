@@ -100,8 +100,8 @@ function FeaturedSellerCard({
       <div className="absolute bottom-0 left-0 w-16 h-16 bg-gradient-to-br from-purple-200 to-pink-200 rounded-full opacity-0 group-hover:opacity-20 transition-opacity duration-500 transform -translate-x-8 translate-y-8"></div>
 
       <CardHeader className="pb-6 relative z-10">
-        <div className="flex items-center space-x-4">
-          <div className="relative">
+        <div className="flex items-center gap-4 min-w-0">
+          <div className="relative shrink-0">
             <Avatar className="h-20 w-20 group-hover:scale-110 transition-transform duration-300 ring-4 ring-white shadow-lg">
               <AvatarImage src={seller.avatar} alt={seller.name} />
               <AvatarFallback className={`text-white font-bold text-xl ${seller.avatarColor} shadow-lg`}>
@@ -113,20 +113,20 @@ function FeaturedSellerCard({
             )}
           </div>
 
-          <div className="flex-1">
-            <div className="flex items-center space-x-2 mb-2">
+          <div className="flex-1 min-w-0">
+            <div className="flex flex-wrap items-center gap-2 mb-2">
               <h3
-                className="font-bold text-xl group-hover:text-[#ff6600] transition-colors duration-300 cursor-pointer hover:scale-105 transform transition-transform duration-300"
+                className="font-bold text-xl min-w-0 break-words group-hover:text-[#ff6600] transition-colors duration-300 cursor-pointer hover:scale-105 transform transition-transform duration-300"
                 onClick={() => onViewProducts(seller)}
               >
                 {seller.name}
               </h3>
-              <Badge className={`text-white text-xs font-semibold ${seller.badgeColor} animate-pulse shadow-lg px-2 py-1`}>
+              <Badge className={`shrink-0 text-white text-xs font-semibold ${seller.badgeColor} animate-pulse shadow-lg px-2 py-1`}>
                 {seller.badge}
               </Badge>
             </div>
-            <p className="text-sm text-gray-600 font-medium">{seller.category}</p>
-            <p className="text-xs text-gray-500 mt-1">{seller.description}</p>
+            <p className="text-sm text-gray-600 font-medium break-words">{seller.category}</p>
+            <p className="text-xs text-gray-500 mt-1 break-words">{seller.description}</p>
             <p className={`text-xs font-semibold mt-1 ${isSellerOnline ? 'text-green-700' : 'text-gray-500'}`}>
               {isSellerOnline ? 'En ligne' : 'Hors ligne'}
             </p>
@@ -476,10 +476,10 @@ export default function SellersPage() {
             <span className="font-semibold text-lg">Probooster</span>
             <ShoppingBag className="h-5 w-5 animate-pulse delay-300" />
           </div>
-          <h1 className="text-5xl font-bold text-gray-900 mb-4 animate-fade-in-up animation-delay-200">
+          <h1 className="text-3xl sm:text-4xl md:text-5xl font-bold text-gray-900 mb-4 animate-fade-in-up animation-delay-200 break-words">
             Nos <span className="text-[#ff6600] animate-pulse">Vendeurs Partenaires</span>
           </h1>
-          <p className="text-xl text-gray-600 max-w-2xl mx-auto animate-fade-in-up animation-delay-400">
+          <p className="text-base sm:text-xl text-gray-600 max-w-2xl mx-auto animate-fade-in-up animation-delay-400">
             Découvrez notre communauté de vendeurs de confiance et leurs produits exceptionnels
           </p>
         </div>
@@ -508,8 +508,8 @@ export default function SellersPage() {
         </div>
 
         {/* Search and Filters */}
-        <div className="flex flex-col md:flex-row gap-4 items-center justify-between mb-8 animate-fade-in-up animation-delay-800">
-          <div className="flex-1 max-w-md">
+        <div className="flex flex-col md:flex-row gap-4 md:items-center md:justify-between mb-8 animate-fade-in-up animation-delay-800">
+          <div className="flex-1 w-full max-w-md">
             <div className="relative group">
               <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400 h-4 w-4 group-hover:text-[#ff6600] transition-colors duration-300" />
               <Input
@@ -522,9 +522,9 @@ export default function SellersPage() {
             </div>
           </div>
 
-          <div className="flex items-center space-x-4">
+          <div className="flex flex-wrap items-center gap-3 w-full sm:w-auto sm:justify-end">
             <Select value={selectedCategory} onValueChange={setSelectedCategory}>
-              <SelectTrigger className="w-48 border-2 hover:border-[#ff6600] transition-all duration-300">
+              <SelectTrigger className="w-full sm:w-48 min-w-0 border-2 hover:border-[#ff6600] transition-all duration-300">
                 <SelectValue placeholder="Catégorie" />
               </SelectTrigger>
               <SelectContent>

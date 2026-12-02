@@ -1287,9 +1287,9 @@ export default function DriverDashboardPage(): JSX.Element {
     <div className="min-h-screen bg-gray-50 text-gray-900 dark:bg-[#0b0f19] dark:text-gray-100">
       <div className="mx-auto w-full max-w-3xl px-4 pb-24 pt-4">
         <header className="mb-4">
-          <div className="flex items-center justify-between">
-            <div>
-              <h1 className="text-lg font-bold">Tableau de bord Livreur</h1>
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <div className="min-w-0">
+              <h1 className="break-anywhere text-lg font-bold">Tableau de bord Livreur</h1>
               <p className="text-xs text-gray-500 dark:text-gray-400">Suivi mobile — rapide, clair, opérationnel</p>
             </div>
             <div className="flex items-center gap-3">

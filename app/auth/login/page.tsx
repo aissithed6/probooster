@@ -115,11 +115,11 @@ export default function LoginPage() {
         <Sparkles className="absolute bottom-20 right-20 h-3 w-3 text-yellow-400 animate-ping opacity-60" style={{ animationDelay: '1.5s' }} />
       </div>
 
-      <div className="relative z-10 flex items-center justify-center min-h-screen p-4">
+      <div className="relative z-10 flex items-center justify-center min-h-screen p-4 pt-[max(1rem,env(safe-area-inset-top))] pb-[max(1rem,env(safe-area-inset-bottom))]">
         <div className="w-full max-w-6xl grid grid-cols-1 lg:grid-cols-2 gap-8 items-center">
           
           {/* Left Side - Branding & Features */}
-          <div className="text-white space-y-8 animate-fade-in-up">
+          <div className="hidden text-white space-y-8 animate-fade-in-up lg:block">
             {/* Logo Section */}
             <div className="text-center lg:text-left">
               <div className="inline-flex items-center space-x-2 bg-gradient-to-r from-[#ff6600] to-[#ff8533] text-white px-6 py-3 rounded-full mb-6 animate-pulse">
@@ -229,7 +229,7 @@ export default function LoginPage() {
                 <form onSubmit={handleLogin} className="space-y-6">
                   {/* Error Message */}
                   {error && (
-                    <div className="bg-red-500/20 border border-red-500/30 rounded-lg p-3 text-red-300 text-sm">
+                    <div className="bg-red-500/20 border border-red-500/30 rounded-lg p-3 text-red-300 text-sm break-words">
                       {error}
                     </div>
                   )}
@@ -247,7 +247,7 @@ export default function LoginPage() {
                         placeholder="votre@email.com"
                         value={email}
                         onChange={(e) => setEmail(e.target.value)}
-                        className="pl-10 pr-4 py-3 bg-white/20 border-white/30 text-white placeholder-gray-400 focus:bg-white/30 focus:border-[#ff6600] focus:ring-[#ff6600] transition-all duration-300"
+                        className="h-11 pl-10 pr-4 py-3 bg-white/20 border-white/30 text-white placeholder-gray-400 focus:bg-white/30 focus:border-[#ff6600] focus:ring-[#ff6600] transition-all duration-300"
                         required
                       />
                     </div>
@@ -266,7 +266,7 @@ export default function LoginPage() {
                         placeholder="Votre mot de passe"
                         value={password}
                         onChange={(e) => setPassword(e.target.value)}
-                        className="pl-10 pr-12 py-3 bg-white/20 border-white/30 text-white placeholder-gray-400 focus:bg-white/30 focus:border-[#ff6600] focus:ring-[#ff6600] transition-all duration-300"
+                        className="h-11 pl-10 pr-12 py-3 bg-white/20 border-white/30 text-white placeholder-gray-400 focus:bg-white/30 focus:border-[#ff6600] focus:ring-[#ff6600] transition-all duration-300"
                         required
                       />
                       <Button
@@ -282,7 +282,7 @@ export default function LoginPage() {
                   </div>
 
                   {/* Remember Me & Forgot Password */}
-                  <div className="flex items-center justify-between">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
                     <div className="flex items-center space-x-2">
                       <Checkbox
                         id="remember"
@@ -334,7 +334,7 @@ export default function LoginPage() {
                         <Button
                           type="button"
                           variant="outline"
-                          className="bg-white/10 border-white/30 text-white hover:bg-white/20"
+                          className="h-11 bg-white/10 border-white/30 text-white hover:bg-white/20"
                           disabled={isOauthLoading}
                           onClick={() => startOAuth('google')}
                         >
@@ -351,7 +351,7 @@ export default function LoginPage() {
                         <Button
                           type="button"
                           variant="outline"
-                          className="bg-white/10 border-white/30 text-white hover:bg-white/20"
+                          className="h-11 bg-white/10 border-white/30 text-white hover:bg-white/20"
                           disabled={isOauthLoading}
                           onClick={() => startOAuth('facebook')}
                         >
@@ -365,7 +365,7 @@ export default function LoginPage() {
                         <Button
                           type="button"
                           variant="outline"
-                          className="bg-white/10 border-white/30 text-white hover:bg-white/20"
+                          className="h-11 bg-white/10 border-white/30 text-white hover:bg-white/20"
                           disabled={isOauthLoading}
                           onClick={() => startOAuth('apple')}
                         >
@@ -376,7 +376,7 @@ export default function LoginPage() {
                         <Button
                           type="button"
                           variant="outline"
-                          className="bg-white/10 border-white/30 text-white hover:bg-white/20"
+                          className="h-11 bg-white/10 border-white/30 text-white hover:bg-white/20"
                           disabled={isOauthLoading}
                           onClick={() => startOAuth('twitter')}
                         >

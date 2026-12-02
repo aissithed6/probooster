@@ -3084,15 +3084,15 @@ export default function HeaderCart() {
 
   return (
     <>
-      <div className="p-6 max-h-[90vh] overflow-y-auto bg-gradient-to-br from-gray-50 to-white">
+      <div className="p-4 sm:p-6 max-h-[90vh] overflow-y-auto overflow-x-hidden bg-gradient-to-br from-gray-50 to-white">
         {/* En-tête moderne avec gradient orange */}
         <DialogHeader className="mb-8">
           <div className="relative">
             {/* Fond avec effet de brillance */}
             <div className="absolute inset-0 bg-gradient-to-r from-orange-500 via-orange-400 to-yellow-500 rounded-2xl opacity-10"></div>
             <div className="relative bg-gradient-to-r from-orange-50 via-yellow-50 to-orange-100 rounded-2xl p-6 border border-orange-200 shadow-lg">
-              <div className="flex items-center justify-between">
-                <div className="flex items-center space-x-4">
+              <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+                <div className="flex flex-wrap items-center gap-4 min-w-0">
                   <div className="relative">
                     <div className="w-16 h-16 bg-gradient-to-br from-orange-500 to-yellow-500 rounded-full flex items-center justify-center shadow-lg">
                       <ShoppingCart className="h-8 w-8 text-white animate-pulse" />
@@ -3186,7 +3186,7 @@ export default function HeaderCart() {
                   {cartItemsData.map((item, index) => (
                     <Card key={`cart-item-${item.id}-${index}`} className="group hover:shadow-xl transition-all duration-300 border-gray-200 hover:border-orange-200 overflow-hidden transform hover:scale-[1.02] active:scale-[0.98] hover:-translate-y-1">
                       <CardContent className="p-4">
-                        <div className="flex items-center space-x-4">
+                        <div className="flex items-start gap-3 sm:items-center sm:gap-4">
                           {/* Image du produit */}
                           <div className="relative">
                             <div className="w-20 h-20 rounded-xl overflow-hidden bg-gray-100 group-hover:shadow-lg transition-all duration-300">
@@ -3205,9 +3205,9 @@ export default function HeaderCart() {
                           </div>
                           
                           {/* Informations du produit */}
-                          <div className="flex-1 space-y-2">
+                          <div className="flex-1 min-w-0 space-y-2">
                             <div>
-                              <h4 className="font-semibold text-gray-900 group-hover:text-orange-600 transition-colors duration-300">
+                              <h4 className="font-semibold text-gray-900 break-words group-hover:text-orange-600 transition-colors duration-300">
                                 {item.name}
                               </h4>
                               <p className="text-sm text-gray-500">
@@ -3792,7 +3792,7 @@ export default function HeaderCart() {
                     ) : null}
                     
                     {/* Boutons d'action */}
-                    <div className="grid grid-cols-2 gap-3">
+                    <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
                       {allowInstallmentPayment ? (
                         <Button
                           variant="outline"
@@ -3853,7 +3853,7 @@ export default function HeaderCart() {
                       )}
                     </Button>
                     
-                    <div className="grid grid-cols-2 gap-3">
+                    <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
                       <Button
                         variant="outline"
                         onClick={() => {
@@ -4080,7 +4080,7 @@ export default function HeaderCart() {
       {/* Modal Paiement Fractionné */}
       {showInstallmentModal && installmentDetails && (
         <Dialog open={showInstallmentModal} onOpenChange={setShowInstallmentModal}>
-          <DialogContent className="max-w-2xl max-h-[90vh] overflow-y-auto">
+          <DialogContent className="w-[calc(100vw-1rem)] max-w-2xl max-h-[90vh] overflow-y-auto sm:w-full">
             <DialogHeader>
               <DialogTitle className="flex items-center space-x-2 text-2xl font-bold text-blue-600">
                 <CreditCard className="h-6 w-6" />
@@ -4235,7 +4235,7 @@ export default function HeaderCart() {
           }
         }}
       >
-        <DialogContent className="max-w-lg max-h-[90vh] overflow-y-auto">
+        <DialogContent className="w-[calc(100vw-1rem)] max-w-lg max-h-[90vh] overflow-y-auto sm:w-full">
           <DialogHeader>
             <DialogTitle className="flex items-center space-x-2 text-2xl font-bold text-orange-600">
               <CreditCard className="h-6 w-6" />
@@ -4336,7 +4336,7 @@ export default function HeaderCart() {
       </Dialog>
 
       <Dialog open={showCardPaymentModal} onOpenChange={setShowCardPaymentModal}>
-        <DialogContent className="max-w-lg max-h-[90vh] overflow-y-auto">
+        <DialogContent className="w-[calc(100vw-1rem)] max-w-lg max-h-[90vh] overflow-y-auto sm:w-full">
           <DialogHeader>
             <DialogTitle className="flex items-center space-x-2 text-2xl font-bold text-orange-600">
               <CreditCard className="h-6 w-6" />
@@ -4420,7 +4420,7 @@ export default function HeaderCart() {
       {/* Modal Paiement Différé */}
       {showDeferredModal && deferredDetails && (
         <Dialog open={showDeferredModal} onOpenChange={setShowDeferredModal}>
-          <DialogContent className="max-w-2xl max-h-[90vh] overflow-y-auto">
+          <DialogContent className="w-[calc(100vw-1rem)] max-w-2xl max-h-[90vh] overflow-y-auto sm:w-full">
             <DialogHeader>
               <DialogTitle className="flex items-center space-x-2 text-2xl font-bold text-purple-600">
                 <Clock className="h-6 w-6" />
@@ -4585,7 +4585,7 @@ export default function HeaderCart() {
       {/* Modal de Commande */}
       {showOrderModal && (
         <Dialog open={showOrderModal} onOpenChange={setShowOrderModal}>
-          <DialogContent className="max-w-4xl max-h-[90vh] overflow-y-auto">
+          <DialogContent className="w-[calc(100vw-1rem)] max-w-4xl max-h-[90vh] overflow-y-auto sm:w-full">
             <DialogHeader>
               <DialogTitle className="flex items-center space-x-2 text-3xl font-bold text-orange-600">
                 <ShoppingCart className="h-8 w-8" />
@@ -5338,7 +5338,7 @@ export default function HeaderCart() {
                           <div className="space-y-3">
                             <Label className="text-sm font-medium text-gray-700">Réseau Mobile Money *</Label>
                             <RadioGroup value={mobileMoneyNetwork} onValueChange={(v) => setMobileMoneyNetwork(v as any)}>
-                              <div className="grid grid-cols-2 gap-3">
+                              <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
                                 <div className="flex items-center space-x-2 p-3 border border-gray-200 rounded-lg hover:border-orange-300 hover:bg-orange-50 transition-all duration-300 cursor-pointer">
                                   <RadioGroupItem value="mtn" id="mm_mtn" />
                                   <Label htmlFor="mm_mtn" className="cursor-pointer">
@@ -5899,7 +5899,7 @@ export default function HeaderCart() {
 
       {/* Modal des Codes Promo */}
       <Dialog open={showPromoModal} onOpenChange={setShowPromoModal}>
-        <DialogContent className="max-w-md max-h-[98vh] bg-gradient-to-br from-purple-50 to-pink-50 border-0 shadow-2xl overflow-hidden">
+        <DialogContent className="w-[calc(100vw-1rem)] max-w-md max-h-[90vh] sm:w-full bg-gradient-to-br from-purple-50 to-pink-50 border-0 shadow-2xl overflow-hidden">
           {/* En-tête fixe */}
           <DialogHeader className="text-center pb-3 border-b border-purple-200 bg-gradient-to-br from-purple-50 to-pink-50">
             <div className="relative mb-3">
@@ -5918,7 +5918,7 @@ export default function HeaderCart() {
           </DialogHeader>
 
           {/* Contenu scrollable */}
-          <div className="flex-1 overflow-y-auto px-6 py-3 space-y-4 max-h-[calc(98vh-140px)]">
+          <div className="flex-1 overflow-y-auto px-4 sm:px-6 py-3 space-y-4 max-h-[calc(90vh-140px)]">
             {/* Saisie du code promo */}
             <div className="space-y-3">
               <Label htmlFor="promoCode" className="text-sm font-medium text-gray-700">
@@ -6018,7 +6018,7 @@ export default function HeaderCart() {
           </div>
 
           {/* Pied de page fixe avec bouton fermer */}
-          <div className="border-t border-purple-200 bg-gradient-to-br from-purple-50 to-pink-50 px-6 py-4">
+          <div className="border-t border-purple-200 bg-gradient-to-br from-purple-50 to-pink-50 px-4 sm:px-6 py-4">
             <Button
               onClick={() => setShowPromoModal(false)}
               className="w-full bg-gradient-to-r from-gray-500 to-gray-600 hover:from-gray-600 hover:to-gray-700 text-white transform hover:scale-105 active:scale-95 transition-all duration-300"
@@ -6031,7 +6031,7 @@ export default function HeaderCart() {
 
       {/* Modal de Gestion des Livraisons */}
       <Dialog open={showDeliveryModal} onOpenChange={setShowDeliveryModal}>
-        <DialogContent className="max-w-4xl max-h-[90vh] overflow-hidden flex flex-col">
+        <DialogContent className="w-[calc(100vw-1rem)] max-w-4xl max-h-[90vh] overflow-hidden flex flex-col sm:w-full">
           {/* En-tête du modal */}
           <DialogHeader className="text-center pb-4 border-b border-orange-200">
             <div className="flex items-center justify-center space-x-3 mb-4">

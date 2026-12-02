@@ -507,15 +507,15 @@ export default function HeaderWishlist() {
 
   return (
     <>
-      <div className="p-6 max-h-[90vh] overflow-y-auto bg-gradient-to-br from-gray-50 to-white">
+      <div className="p-4 sm:p-6 max-h-[90vh] overflow-y-auto bg-gradient-to-br from-gray-50 to-white">
         {/* En-tête moderne avec gradient */}
         <DialogHeader className="mb-8">
           <div className="relative">
             {/* Fond avec effet de brillance */}
             <div className="absolute inset-0 bg-gradient-to-r from-orange-500 via-orange-400 to-yellow-500 rounded-2xl opacity-10"></div>
             <div className="relative bg-gradient-to-r from-orange-50 via-yellow-50 to-orange-100 rounded-2xl p-6 border border-orange-200 shadow-lg">
-              <div className="flex items-center justify-between">
-                <div className="flex items-center space-x-4">
+              <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+                <div className="flex items-center gap-4 min-w-0">
                   <div className="relative">
                     <div className="w-16 h-16 bg-gradient-to-br from-orange-500 to-yellow-500 rounded-full flex items-center justify-center shadow-lg">
                       <Heart className="h-8 w-8 text-white animate-pulse" />
@@ -613,7 +613,7 @@ export default function HeaderWishlist() {
               </div>
               
               {/* Filtres et tri */}
-              <div className="flex gap-2">
+              <div className="flex flex-wrap gap-2">
                 <DropdownMenu>
                   <DropdownMenuTrigger asChild>
                     <Button variant="outline" className="border-gray-200 hover:border-orange-300 hover:bg-orange-50 transform hover:scale-105 active:scale-95 transition-all duration-300 ease-out group">
@@ -914,8 +914,8 @@ export default function HeaderWishlist() {
             <div className="space-y-4">
               {filteredItems.map((item) => (
                 <Card key={item.id} className="group hover:shadow-lg hover:-translate-y-1 transition-all duration-300 border-gray-200 hover:border-orange-200 transform hover:scale-[1.01] active:scale-[0.99]">
-                  <CardContent className="p-6">
-                    <div className="flex items-center space-x-6">
+                  <CardContent className="p-4 sm:p-6">
+                    <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:space-x-6">
                       {/* Image du produit */}
                       <div className="relative">
                         <div className="w-24 h-24 rounded-xl overflow-hidden bg-gray-100">

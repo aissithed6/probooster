@@ -392,7 +392,7 @@ function HomePageClientInner({ initialProducts }: { initialProducts: any[] }) {
                   lineHeight: '1.2',
                   animation: 'fadeInUp 1s ease-out 0.2s both'
                 }}
-                className="title-main sparkle-effect"
+                className="title-main sparkle-effect break-words"
               >
                 La Marketplace du <span className="future-word">Futur</span>
               </h1>
@@ -421,6 +421,7 @@ function HomePageClientInner({ initialProducts }: { initialProducts: any[] }) {
                   alignItems: 'center',
                   animation: 'fadeInUp 1s ease-out 0.6s both'
                 }}
+                className="w-full flex-col sm:flex-row sm:flex-wrap"
               >
                 <Button
                   size="lg"
@@ -537,7 +538,7 @@ function HomePageClientInner({ initialProducts }: { initialProducts: any[] }) {
                 fontWeight: 'bold',
                 color: '#000000',
                 marginBottom: '16px'
-              }}>
+              }} className="break-words">
                 🏆 Produits Populaires
               </h2>
               <p style={{
@@ -647,7 +648,7 @@ function HomePageClientInner({ initialProducts }: { initialProducts: any[] }) {
                 fontWeight: 'bold',
                 color: '#000000',
                 marginBottom: '16px'
-              }}>
+              }} className="break-words">
                 Fonctionnalités Exclusives
               </h2>
               <p style={{
@@ -967,7 +968,7 @@ function HomePageClientInner({ initialProducts }: { initialProducts: any[] }) {
             fontWeight: 'bold',
             marginBottom: '24px',
               animation: 'bounce 3s ease-in-out infinite'
-          }}>
+          }} className="break-words">
             Prêt à Révolutionner Votre Commerce ?
           </h2>
           <p style={{

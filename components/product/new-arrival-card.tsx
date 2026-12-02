@@ -465,7 +465,7 @@ export default function NewArrivalCard({
       <CardContent className="p-6">
         <div className="space-y-4">
           {/* Indicateurs de nouveauté - placés au-dessus du nom */}
-          <div className="flex items-center justify-between">
+          <div className="flex flex-wrap items-center justify-between gap-2">
             {/* Indicateur de nouveauté avec animation */}
             <div className="bg-gradient-to-r from-blue-500 to-purple-600 text-white px-3 py-1 rounded-full text-sm font-semibold animate-bounce shadow-lg border-2 border-white">
               <div className="flex items-center space-x-1">
@@ -559,7 +559,7 @@ export default function NewArrivalCard({
 
           {/* Enhanced Share Info */}
           <div className="bg-gradient-to-r from-[#ff6600]/10 to-[#ff8533]/10 p-3 rounded-xl border border-[#ff6600]/20">
-            <div className="flex items-center justify-between text-sm">
+            <div className="flex flex-wrap items-center justify-between gap-2 text-sm">
               <span className="text-[#ff6600] font-semibold flex items-center">
                 <Gift className="h-4 w-4 mr-1 animate-bounce" />
                 +{sharePointsGlobal} points par partage
@@ -574,7 +574,7 @@ export default function NewArrivalCard({
           {/* Triggers d'incitation supplémentaires */}
           {effectiveDiscount > 10 && (
             <div className="bg-gradient-to-r from-green-500/10 to-blue-500/10 p-3 rounded-xl border border-green-500/20">
-              <div className="flex items-center justify-between text-sm">
+              <div className="flex flex-wrap items-center justify-between gap-2 text-sm">
                 <span className="text-green-600 font-semibold flex items-center">
                   <Award className="h-4 w-4 mr-1 animate-pulse" />
                   Économisez {effectiveDiscount}% aujourd'hui !
@@ -589,7 +589,7 @@ export default function NewArrivalCard({
           
           {/* Indicateur de confiance */}
           <div className="bg-gradient-to-r from-blue-500/10 to-purple-500/10 p-3 rounded-xl border border-blue-500/20">
-            <div className="flex items-center justify-between text-sm">
+            <div className="flex flex-wrap items-center justify-between gap-2 text-sm">
               <span className="text-blue-600 font-semibold flex items-center">
                 <Star className="h-4 w-4 mr-1 text-yellow-500" />
                 {Number(ratingForUi ?? 0).toFixed(1)}/5 ({Number(reviewsForUi ?? 0)} avis)

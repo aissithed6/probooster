@@ -882,7 +882,7 @@ Action requise immédiatement !`
 
   return (
     <>
-      <div className="p-6 max-h-[90vh] overflow-y-auto bg-gradient-to-br from-orange-50 to-yellow-50">
+      <div className="p-4 sm:p-6 max-h-[90vh] overflow-y-auto bg-gradient-to-br from-orange-50 to-yellow-50">
         {/* En-tête moderne */}
         <div className="text-center mb-8">
           <div className="relative inline-block mb-4">
@@ -975,8 +975,8 @@ Action requise immédiatement !`
                   const deliveryLocation = delivery.currentLocation ?? 'Localisation indisponible'
 
                   return (
-                    <Card key={delivery.id} className="p-6 border-0 shadow-lg bg-gradient-to-r from-white to-gray-50 hover:from-orange-50 hover:to-yellow-50 transform hover:scale-105 transition-all duration-300 group">
-                      <div className="flex items-start justify-between">
+                    <Card key={delivery.id} className="p-4 sm:p-6 border-0 shadow-lg bg-gradient-to-r from-white to-gray-50 hover:from-orange-50 hover:to-yellow-50 transform hover:scale-105 transition-all duration-300 group">
+                      <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
                         <div className="flex-1 space-y-3">
                           <div className="flex items-center space-x-3">
                             <div className={`w-3 h-3 rounded-full ${deliveryStatus.dotClass}`}></div>
@@ -1174,7 +1174,7 @@ Action requise immédiatement !`
       {/* Modal Suivi Live en Temps Réel */}
       {showLiveTrackingModal && (
         <Dialog open={showLiveTrackingModal} onOpenChange={setShowLiveTrackingModal}>
-          <DialogContent className="max-w-4xl max-h-[90vh] overflow-hidden flex flex-col">
+          <DialogContent className="w-[calc(100vw-1rem)] max-w-4xl max-h-[90vh] overflow-hidden flex flex-col sm:w-full">
             <DialogHeader>
               <DialogTitle className="flex items-center space-x-3 text-2xl font-bold text-gray-900">
                 <Navigation className="h-8 w-8 text-orange-600 animate-pulse" />
@@ -1328,7 +1328,7 @@ Action requise immédiatement !`
       {/* Modal Détails de la Livraison */}
       {showDeliveryDetailsModal && (
         <Dialog open={showDeliveryDetailsModal} onOpenChange={setShowDeliveryDetailsModal}>
-          <DialogContent className="max-w-2xl">
+          <DialogContent className="w-[calc(100vw-1rem)] max-w-2xl max-h-[90vh] overflow-y-auto sm:w-full">
             {selectedDelivery ? (
               <>
                 <DialogHeader>
@@ -1446,7 +1446,7 @@ Action requise immédiatement !`
       {/* Modal Contacter le Livreur */}
       {showContactDriverModal && (
         <Dialog open={showContactDriverModal} onOpenChange={setShowContactDriverModal}>
-          <DialogContent className="max-w-lg">
+          <DialogContent className="w-[calc(100vw-1rem)] max-w-lg max-h-[90vh] overflow-y-auto sm:w-full">
             {selectedDelivery ? (
               <>
                 <DialogHeader>
@@ -1532,7 +1532,7 @@ Action requise immédiatement !`
       {/* Modal Contacter le Support */}
       {showContactModal && (
         <Dialog open={showContactModal} onOpenChange={setShowContactModal}>
-          <DialogContent className="max-w-lg">
+          <DialogContent className="w-[calc(100vw-1rem)] max-w-lg max-h-[90vh] overflow-y-auto sm:w-full">
             <DialogHeader>
               <DialogTitle className="flex items-center space-x-3 text-xl font-bold text-gray-900">
                 <HelpCircle className="h-6 w-6 text-orange-600" />
@@ -1598,7 +1598,7 @@ Action requise immédiatement !`
       {/* Modal Signaler un Problème */}
       {showReportModal && (
         <Dialog open={showReportModal} onOpenChange={setShowReportModal}>
-          <DialogContent className="max-w-lg">
+          <DialogContent className="w-[calc(100vw-1rem)] max-w-lg max-h-[90vh] overflow-y-auto sm:w-full">
             <DialogHeader className="text-center">
               <div className="flex items-center justify-center space-x-3 mb-4">
                 <div className="w-12 h-12 bg-gradient-to-br from-red-500 to-pink-500 rounded-full flex items-center justify-center shadow-lg">
@@ -1704,7 +1704,7 @@ Action requise immédiatement !`
       {/* Modal Chat Administrateur */}
       {showAdminChat && (
         <Dialog open={showAdminChat} onOpenChange={setShowAdminChat}>
-          <DialogContent className="max-w-6xl h-[95vh] p-0 overflow-hidden flex flex-col">
+          <DialogContent className="w-[calc(100vw-1rem)] max-w-6xl h-[95vh] max-h-[90vh] p-0 overflow-hidden flex flex-col sm:w-full">
             <DialogHeader className="sr-only">
               <DialogTitle>Chat avec l'Administrateur</DialogTitle>
               <DialogDescription>

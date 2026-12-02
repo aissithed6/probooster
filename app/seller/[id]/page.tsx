@@ -899,11 +899,11 @@ export default function SellerPage({ params }: { params: Promise<{ id: string }>
 
       <div className="container mx-auto px-4 py-8">
         {/* En-tête du vendeur */}
-        <div className="bg-gradient-to-br from-orange-50 via-yellow-50 to-pink-50 rounded-3xl p-8 mb-8 shadow-xl border border-orange-100 animate-fade-in-up">
+        <div className="bg-gradient-to-br from-orange-50 via-yellow-50 to-pink-50 rounded-3xl p-5 sm:p-8 mb-8 shadow-xl border border-orange-100 animate-fade-in-up">
           <div className="flex flex-col lg:flex-row items-start lg:items-center space-y-6 lg:space-y-0 lg:space-x-8">
             {/* Avatar et informations principales */}
-            <div className="flex items-center space-x-6">
-              <div className="relative">
+            <div className="flex items-center gap-4 sm:gap-6 min-w-0 w-full lg:w-auto">
+              <div className="relative shrink-0">
                 <Avatar className="h-24 w-24 ring-4 ring-white shadow-2xl hover:scale-110 transition-transform duration-500">
                   <AvatarImage src={seller.avatar} alt={seller.name} />
                   <AvatarFallback className={`text-white font-bold text-2xl ${seller.avatarColor} shadow-lg`}>
@@ -915,19 +915,19 @@ export default function SellerPage({ params }: { params: Promise<{ id: string }>
                 )}
               </div>
               
-              <div className="space-y-3">
-                <div className="flex items-center space-x-3">
-                  <h1 className="text-4xl font-bold text-gray-900 hover:text-orange-600 transition-colors duration-300">
+              <div className="space-y-3 min-w-0 flex-1">
+                <div className="flex flex-wrap items-center gap-2 sm:gap-3">
+                  <h1 className="text-2xl sm:text-3xl lg:text-4xl font-bold text-gray-900 min-w-0 break-words hover:text-orange-600 transition-colors duration-300">
                     {seller.name}
                   </h1>
-                  <Badge className={`text-white text-sm font-semibold ${seller.badgeColor} animate-pulse shadow-lg px-3 py-1`}>
+                  <Badge className={`shrink-0 text-white text-sm font-semibold ${seller.badgeColor} animate-pulse shadow-lg px-3 py-1`}>
                     {seller.badge}
                   </Badge>
                 </div>
                 
-                <p className="text-lg text-gray-600 max-w-2xl">{seller.description}</p>
+                <p className="text-lg text-gray-600 max-w-2xl break-words">{seller.description}</p>
                 
-                <div className="flex items-center space-x-6">
+                <div className="flex flex-wrap items-center gap-x-6 gap-y-2">
                   <div className="flex items-center space-x-2">
                     <div className="flex items-center">
                       {[...Array(5)].map((_, i) => (
@@ -1035,7 +1035,7 @@ export default function SellerPage({ params }: { params: Promise<{ id: string }>
               </div>
               
               {/* Boutons d'action rapide */}
-              <div className="flex space-x-2 pt-2">
+              <div className="flex flex-wrap gap-2 pt-2">
                 <Button 
                   variant="outline" 
                   size="sm"
@@ -1111,14 +1111,14 @@ export default function SellerPage({ params }: { params: Promise<{ id: string }>
               </p>
             </div>
             
-            <div className="flex items-center space-x-4">
+            <div className="flex flex-wrap items-center gap-3 w-full lg:w-auto">
               {/* Recherche */}
-              <div className="relative">
+              <div className="relative w-full sm:w-auto">
                 <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400 h-4 w-4" />
                 <Input
                   type="search"
                   placeholder="Rechercher un produit..."
-                  className="pl-10 w-64 border-2 focus:border-orange-500 transition-all duration-300"
+                  className="pl-10 w-full sm:w-64 border-2 focus:border-orange-500 transition-all duration-300"
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
                 />
@@ -1126,7 +1126,7 @@ export default function SellerPage({ params }: { params: Promise<{ id: string }>
               
               {/* Filtres */}
               <Select value={selectedCategory} onValueChange={setSelectedCategory}>
-                <SelectTrigger className="w-48 border-2 hover:border-orange-500 transition-all duration-300">
+                <SelectTrigger className="w-full sm:w-48 min-w-0 border-2 hover:border-orange-500 transition-all duration-300">
                   <SelectValue placeholder="Catégorie" />
                 </SelectTrigger>
                 <SelectContent>
@@ -1139,7 +1139,7 @@ export default function SellerPage({ params }: { params: Promise<{ id: string }>
               
               {/* Tri */}
               <Select value={sortBy} onValueChange={setSortBy}>
-                <SelectTrigger className="w-40 border-2 hover:border-orange-500 transition-all duration-300">
+                <SelectTrigger className="w-full sm:w-40 min-w-0 border-2 hover:border-orange-500 transition-all duration-300">
                   <SelectValue placeholder="Trier par" />
                 </SelectTrigger>
                 <SelectContent>
@@ -1152,7 +1152,7 @@ export default function SellerPage({ params }: { params: Promise<{ id: string }>
               </Select>
               
               {/* Mode d'affichage */}
-              <div className="flex border-2 border-gray-200 rounded-lg overflow-hidden">
+              <div className="flex shrink-0 border-2 border-gray-200 rounded-lg overflow-hidden">
                 <Button
                   variant={viewMode === "grid" ? "default" : "ghost"}
                   size="sm"
@@ -1662,9 +1662,9 @@ export default function SellerPage({ params }: { params: Promise<{ id: string }>
                     </div>
 
                     {/* Informations du produit */}
-                    <div className="flex-1 space-y-3">
-                      <div>
-                        <h3 className="font-bold text-lg text-gray-900 group-hover:text-orange-600 transition-colors duration-300 mb-2">
+                    <div className="flex-1 min-w-0 space-y-3">
+                      <div className="min-w-0">
+                        <h3 className="font-bold text-lg text-gray-900 group-hover:text-orange-600 transition-colors duration-300 mb-2 break-words">
                           {product.name}
                         </h3>
                         <p className="text-gray-600 text-sm line-clamp-2 mb-2">
@@ -1675,7 +1675,7 @@ export default function SellerPage({ params }: { params: Promise<{ id: string }>
                         </Badge>
                       </div>
 
-                      <div className="flex items-center justify-between">
+                      <div className="flex flex-wrap items-center justify-between gap-2">
                         <div className="space-y-1">
                           <div className="text-2xl font-bold text-orange-600">
                             {product.price.toLocaleString()} F CFA
@@ -1703,7 +1703,7 @@ export default function SellerPage({ params }: { params: Promise<{ id: string }>
                       </div>
 
                       {/* Actions */}
-                      <div className="flex space-x-2">
+                      <div className="flex flex-wrap gap-2">
                         <Button
                           onClick={() => handleAddToCart(product)}
                           className="bg-gradient-to-r from-orange-500 to-yellow-500 hover:from-orange-600 hover:to-yellow-600 text-white shadow-lg hover:shadow-xl transform hover:scale-105 transition-all duration-300 group"

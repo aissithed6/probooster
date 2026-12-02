@@ -404,7 +404,7 @@ export default function BestSellerCard({
       <CardContent className="p-6">
         <div className="space-y-4">
           {/* Indicateurs de vente - placés au-dessus du nom */}
-          <div className="flex items-center justify-between">
+          <div className="flex flex-wrap items-center justify-between gap-2">
             {/* Indicateur de vente rapide */}
             {isClient && product.inStock && Number.isFinite(Number((product as any)?.sales)) && Number((product as any).sales) > 0 && (
               <div className="bg-gradient-to-r from-green-500 to-blue-500 text-white px-2 py-1 rounded-full text-xs font-medium animate-bounce shadow-md inline-flex items-center space-x-1">
@@ -497,7 +497,7 @@ export default function BestSellerCard({
 
           {/* Enhanced Share Info */}
           <div className="bg-gradient-to-r from-[#ff6600]/10 to-[#ff8533]/10 p-3 rounded-xl border border-[#ff6600]/20">
-            <div className="flex items-center justify-between text-sm">
+            <div className="flex flex-wrap items-center justify-between gap-2 text-sm">
               <span className="text-[#ff6600] font-semibold flex items-center">
                 <Gift className="h-4 w-4 mr-1 animate-bounce" />
                 +{sharePointsGlobal} points par partage
@@ -512,7 +512,7 @@ export default function BestSellerCard({
           {/* Triggers d'incitation supplémentaires */}
           {effectiveDiscount > 10 && (
             <div className="bg-gradient-to-r from-green-500/10 to-blue-500/10 p-3 rounded-xl border border-green-500/20">
-              <div className="flex items-center justify-between text-sm">
+              <div className="flex flex-wrap items-center justify-between gap-2 text-sm">
                 <span className="text-green-600 font-semibold flex items-center">
                   <Award className="h-4 w-4 mr-1 animate-pulse" />
                   Économisez {effectiveDiscount}% aujourd'hui !
@@ -527,7 +527,7 @@ export default function BestSellerCard({
           
           {/* Indicateur de confiance */}
           <div className="bg-gradient-to-r from-blue-500/10 to-purple-500/10 p-3 rounded-xl border border-blue-500/20">
-            <div className="flex items-center justify-between text-sm">
+            <div className="flex flex-wrap items-center justify-between gap-2 text-sm">
               <span className="text-blue-600 font-semibold flex items-center">
                 <Star className="h-4 w-4 mr-1 text-yellow-500" />
                 {Number(ratingForUi ?? 0).toFixed(1)}/5 ({Number(reviewsForUi ?? 0)} avis)

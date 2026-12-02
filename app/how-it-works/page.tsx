@@ -55,7 +55,7 @@ export default function HowItWorksPage() {
   return (
     <div className="min-h-screen bg-gradient-to-b from-white to-gray-50">
       {/* Enhanced Hero Section */}
-      <section className="py-20 bg-gradient-to-br from-orange-50 via-white to-yellow-50 relative overflow-hidden">
+      <section className="py-12 sm:py-20 bg-gradient-to-br from-orange-50 via-white to-yellow-50 relative overflow-hidden">
         {/* Animated Background Elements */}
         <div className="absolute inset-0">
           <div className="absolute top-20 left-20 w-32 h-32 bg-orange-200 rounded-full opacity-20 animate-pulse"></div>
@@ -70,7 +70,7 @@ export default function HowItWorksPage() {
             <Sparkles className="h-5 w-5 animate-pulse animate-float delay-300" />
           </div>
           
-          <h1 className="text-6xl font-bold text-gray-900 mb-6 animate-fade-in-up animation-delay-200 hover:text-shimmer transition-all duration-300">
+          <h1 className="text-3xl sm:text-4xl md:text-6xl font-bold text-gray-900 mb-6 animate-fade-in-up animation-delay-200 hover:text-shimmer transition-all duration-300">
             Comment ça <span className="text-[#ff6600] animate-pulse">marche</span> ?
           </h1>
           <p className="text-2xl text-gray-600 max-w-4xl mx-auto mb-8 animate-fade-in-up animation-delay-400 leading-relaxed hover:text-gray-800 transition-colors duration-300">
@@ -107,7 +107,7 @@ export default function HowItWorksPage() {
       </section>
 
       {/* Enhanced Steps Section */}
-      <section id="steps" className="py-20 bg-gradient-to-b from-gray-50 to-white relative">
+      <section id="steps" className="py-12 sm:py-20 bg-gradient-to-b from-gray-50 to-white relative">
         <div className="container mx-auto px-4">
           <div className="text-center mb-16 animate-fade-in-up">
             <div className="inline-flex items-center space-x-2 bg-gradient-to-r from-purple-500 to-blue-500 text-white px-6 py-3 rounded-full mb-6">
@@ -115,7 +115,7 @@ export default function HowItWorksPage() {
               <span className="font-semibold text-lg group-hover:text-shimmer">Processus Simple</span>
               <Rocket className="h-5 w-5 animate-pulse animate-float delay-300" />
             </div>
-            <h2 className="text-5xl font-bold text-gray-900 mb-6 hover:text-[#ff6600] transition-colors duration-300">
+            <h2 className="text-2xl sm:text-3xl md:text-5xl font-bold text-gray-900 mb-6 hover:text-[#ff6600] transition-colors duration-300">
               En <span className="text-[#ff6600] animate-pulse">4 étapes</span> simples
             </h2>
             <p className="text-xl text-gray-600 max-w-2xl mx-auto hover:text-gray-800 transition-colors duration-300">
@@ -207,7 +207,7 @@ export default function HowItWorksPage() {
       </section>
 
       {/* Enhanced Features Detail Section */}
-      <section className="py-20 bg-gradient-to-b from-white to-gray-50">
+      <section className="py-12 sm:py-20 bg-gradient-to-b from-white to-gray-50">
         <div className="container mx-auto px-4">
           <div className="text-center mb-16 animate-fade-in-up">
             <div className="inline-flex items-center space-x-2 bg-gradient-to-r from-green-500 to-emerald-500 text-white px-6 py-3 rounded-full mb-6">
@@ -215,7 +215,7 @@ export default function HowItWorksPage() {
               <span className="font-semibold text-lg group-hover:text-shimmer">Fonctionnalités Avancées</span>
               <Award className="h-5 w-5 animate-pulse animate-float delay-300" />
             </div>
-            <h2 className="text-5xl font-bold text-gray-900 mb-6 hover:text-[#ff6600] transition-colors duration-300">
+            <h2 className="text-2xl sm:text-3xl md:text-5xl font-bold text-gray-900 mb-6 hover:text-[#ff6600] transition-colors duration-300">
               Fonctionnalités <span className="text-[#ff6600] animate-pulse">Détaillées</span>
             </h2>
             <p className="text-xl text-gray-600 max-w-3xl mx-auto hover:text-gray-800 transition-colors duration-300">
@@ -227,7 +227,7 @@ export default function HowItWorksPage() {
             {/* Points System */}
             <div className="space-y-8">
               <div className="text-center lg:text-left">
-                <h3 className="text-4xl font-bold text-gray-900 mb-6 flex items-center justify-center lg:justify-start hover:text-[#ff6600] transition-colors duration-300">
+                <h3 className="text-2xl sm:text-3xl md:text-4xl font-bold text-gray-900 mb-6 flex flex-wrap items-center justify-center gap-2 lg:justify-start hover:text-[#ff6600] transition-colors duration-300">
                   <GiftIcon className="h-8 w-8 text-[#ff6600] mr-3 animate-float" />
                   Système de Points Innovant
                 </h3>
@@ -330,7 +330,7 @@ export default function HowItWorksPage() {
       </section>
 
       {/* Enhanced Chat System Section */}
-      <section className="py-20 bg-gradient-to-b from-gray-50 to-white">
+      <section className="py-12 sm:py-20 bg-gradient-to-b from-gray-50 to-white">
         <div className="container mx-auto px-4">
           <div className="grid lg:grid-cols-2 gap-12 items-center animate-fade-in-up animation-delay-1200">
             <div className="bg-white rounded-2xl p-8 shadow-2xl border border-gray-200">
@@ -338,7 +338,7 @@ export default function HowItWorksPage() {
                 <div className="w-16 h-16 bg-gradient-to-r from-blue-500 to-purple-600 rounded-full flex items-center justify-center shadow-lg animate-float">
                   <MessageCircle className="h-8 w-8 text-white group-hover:animate-bounce" />
                 </div>
-                <div>
+                <div className="min-w-0">
                   <h4 className="text-3xl font-bold text-gray-900 group-hover:text-[#ff6600] transition-colors duration-300">Chat en temps réel</h4>
                   <p className="text-gray-600 group-hover:text-gray-800 transition-colors duration-300">Communication directe avec les vendeurs</p>
                 </div>
@@ -364,7 +364,7 @@ export default function HowItWorksPage() {
 
             <div className="space-y-8">
             <div>
-                <h3 className="text-4xl font-bold text-gray-900 mb-6 flex items-center hover:text-[#ff6600] transition-colors duration-300">
+                <h3 className="text-2xl sm:text-3xl md:text-4xl font-bold text-gray-900 mb-6 flex flex-wrap items-center gap-2 hover:text-[#ff6600] transition-colors duration-300">
                   <MessageSquare className="h-8 w-8 text-[#ff6600] mr-3 animate-float" />
                   Communication Directe
                 </h3>
@@ -412,7 +412,7 @@ export default function HowItWorksPage() {
       </section>
 
       {/* Enhanced Security Section */}
-      <section className="py-20 bg-gradient-to-b from-white to-gray-50">
+      <section className="py-12 sm:py-20 bg-gradient-to-b from-white to-gray-50">
         <div className="container mx-auto px-4">
           <div className="text-center mb-16 animate-fade-in-up">
             <div className="inline-flex items-center space-x-2 bg-gradient-to-r from-red-500 to-pink-500 text-white px-6 py-3 rounded-full mb-6">
@@ -420,7 +420,7 @@ export default function HowItWorksPage() {
               <span className="font-semibold text-lg group-hover:text-shimmer">Sécurité Maximale</span>
               <ShieldCheck className="h-5 w-5 animate-pulse animate-float delay-300" />
             </div>
-            <h2 className="text-5xl font-bold text-gray-900 mb-6 hover:text-[#ff6600] transition-colors duration-300">
+            <h2 className="text-2xl sm:text-3xl md:text-5xl font-bold text-gray-900 mb-6 hover:text-[#ff6600] transition-colors duration-300">
               Sécurité & <span className="text-[#ff6600] animate-pulse">Confiance</span>
             </h2>
             <p className="text-xl text-gray-600 max-w-3xl mx-auto hover:text-gray-800 transition-colors duration-300">
@@ -478,7 +478,7 @@ export default function HowItWorksPage() {
       </section>
 
       {/* Enhanced CTA Section */}
-      <section className="py-20 bg-gradient-to-r from-[#ff6600] to-orange-500 relative overflow-hidden">
+      <section className="py-12 sm:py-20 bg-gradient-to-r from-[#ff6600] to-orange-500 relative overflow-hidden">
         {/* Animated Background Elements */}
         <div className="absolute inset-0">
           <div className="absolute top-10 left-10 w-20 h-20 bg-white/10 rounded-full animate-pulse"></div>
@@ -487,7 +487,7 @@ export default function HowItWorksPage() {
         </div>
         
         <div className="container mx-auto px-4 text-center relative z-10">
-          <h2 className="text-5xl font-bold text-white mb-6 animate-fade-in-up hover:text-shimmer transition-all duration-300">
+          <h2 className="text-2xl sm:text-3xl md:text-5xl font-bold text-white mb-6 animate-fade-in-up hover:text-shimmer transition-all duration-300">
             Prêt à <span className="animate-pulse">commencer</span> ?
           </h2>
           <p className="text-xl text-orange-100 mb-8 max-w-3xl mx-auto animate-fade-in-up animation-delay-200 leading-relaxed hover:text-white transition-colors duration-300">

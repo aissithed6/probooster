@@ -209,14 +209,14 @@ export default function OffresPromotionnellesPage() {
   }, [offers])
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-gray-50 to-white py-10">
+    <div className="min-h-screen bg-gradient-to-br from-gray-50 to-white py-6 sm:py-10">
       <div className="container mx-auto px-4">
-        <div className="flex items-center justify-between mb-8">
-          <div>
-            <h1 className="text-3xl md:text-4xl font-extrabold tracking-tight text-gray-900">Offres promotionnelles</h1>
+        <div className="flex flex-wrap items-center justify-between gap-3 mb-8">
+          <div className="min-w-0">
+            <h1 className="text-2xl sm:text-3xl md:text-4xl font-extrabold tracking-tight text-gray-900">Offres promotionnelles</h1>
             <p className="text-gray-600 mt-2">Découvrez nos meilleures promotions en cours</p>
           </div>
-          <Badge className="bg-gradient-to-r from-[#ff6600] to-[#ff8533] text-white border-0 flex items-center gap-1">
+          <Badge className="bg-gradient-to-r from-[#ff6600] to-[#ff8533] text-white border-0 flex items-center gap-1 flex-shrink-0">
             <Gift className="h-4 w-4" /> Offres actives
           </Badge>
         </div>
@@ -224,13 +224,13 @@ export default function OffresPromotionnellesPage() {
         <Tabs value={activeTab} onValueChange={(v) => setActiveTab(v as any)}>
           <TabsList className="grid w-full grid-cols-2 bg-white border border-gray-200">
             <TabsTrigger value="offers">
-              <span className="inline-flex items-center gap-2">
+              <span className="inline-flex flex-wrap items-center justify-center gap-2 text-center">
                 <Badge className="bg-gray-100 text-gray-700 border border-gray-200">{offersCount}</Badge>
                 <span>Offres promotionnelles</span>
               </span>
             </TabsTrigger>
             <TabsTrigger value="specials">
-              <span className="inline-flex items-center gap-2">
+              <span className="inline-flex flex-wrap items-center justify-center gap-2 text-center">
                 <Badge className="bg-gray-100 text-gray-700 border border-gray-200">{specialsCount}</Badge>
                 <span>Promotions spéciales</span>
               </span>
@@ -296,7 +296,7 @@ export default function OffresPromotionnellesPage() {
                   </CardTitle>
                 </CardHeader>
                 <CardContent className="pt-0">
-                  <div className="flex items-baseline gap-3">
+                  <div className="flex flex-wrap items-baseline gap-3">
                     <span className="text-2xl font-extrabold text-[#ff6600]">{formatMoney(o.discountedPrice)}</span>
                     {o.originalPrice > o.discountedPrice && (
                       <span className="text-sm text-gray-500 line-through">{formatMoney(o.originalPrice)}</span>

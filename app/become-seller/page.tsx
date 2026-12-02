@@ -389,15 +389,15 @@ export default function BecomeSellerPage() {
           <div className="absolute bottom-20 left-1/3 w-40 h-40 bg-white/10 rounded-full animate-ping" style={{ animationDelay: '2s' }}></div>
         </div>
 
-        <div className="container mx-auto px-4 py-20 relative z-10">
+        <div className="container mx-auto px-4 py-12 sm:py-20 relative z-10">
           <div className="text-center max-w-4xl mx-auto">
-            <div className="inline-flex items-center space-x-2 bg-white/20 backdrop-blur-sm text-white px-6 py-3 rounded-full mb-6 animate-fade-in-up">
+            <div className="inline-flex flex-wrap items-center justify-center gap-2 max-w-full bg-white/20 backdrop-blur-sm text-white px-6 py-3 rounded-full mb-6 animate-fade-in-up">
               <Store className="h-5 w-5 animate-pulse animate-float" />
               <span className="font-semibold group-hover:text-shimmer">DEVENIR VENDEUR</span>
               <Sparkles className="h-5 w-5 animate-pulse animate-float" style={{ animationDelay: '0.5s' }} />
             </div>
 
-            <h1 className="text-5xl md:text-6xl font-bold text-white mb-6 animate-fade-in-up animation-delay-200 hover:text-shimmer transition-all duration-300">
+            <h1 className="text-3xl sm:text-4xl md:text-6xl font-bold text-white mb-6 animate-fade-in-up animation-delay-200 hover:text-shimmer transition-all duration-300">
               Transformez votre <span className="text-yellow-300 animate-pulse">Passion</span> en <span className="text-yellow-300 animate-pulse">Business</span>
             </h1>
             
@@ -436,7 +436,7 @@ export default function BecomeSellerPage() {
       </section>
 
       {/* Stats Section */}
-      <section className="py-20">
+      <section className="py-12 sm:py-20">
         <div className="container mx-auto px-4">
           <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
             <div className="text-center group">
@@ -475,10 +475,10 @@ export default function BecomeSellerPage() {
       </section>
 
       {/* Benefits Section */}
-      <section id="benefits" className="py-20 bg-white">
+      <section id="benefits" className="py-12 sm:py-20 bg-white">
         <div className="container mx-auto px-4">
           <div className="text-center mb-16">
-            <h2 className="text-4xl font-bold text-gray-900 mb-4 hover:text-[#ff6600] transition-colors duration-300">Pourquoi Choisir Probooster ?</h2>
+            <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-gray-900 mb-4 hover:text-[#ff6600] transition-colors duration-300">Pourquoi Choisir Probooster ?</h2>
             <p className="text-xl text-gray-600 max-w-2xl mx-auto hover:text-gray-800 transition-colors duration-300">
               Découvrez les avantages exclusifs qui font de Probooster la plateforme de choix pour les vendeurs
             </p>
@@ -503,10 +503,10 @@ export default function BecomeSellerPage() {
       </section>
 
       {/* Features Section */}
-      <section className="py-20 bg-gray-50">
+      <section className="py-12 sm:py-20 bg-gray-50">
         <div className="container mx-auto px-4">
           <div className="text-center mb-16">
-            <h2 className="text-4xl font-bold text-gray-900 mb-4 hover:text-[#ff6600] transition-colors duration-300">Outils Professionnels</h2>
+            <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-gray-900 mb-4 hover:text-[#ff6600] transition-colors duration-300">Outils Professionnels</h2>
             <p className="text-xl text-gray-600 max-w-2xl mx-auto hover:text-gray-800 transition-colors duration-300">
               Tout ce dont vous avez besoin pour réussir votre business en ligne
             </p>
@@ -516,12 +516,12 @@ export default function BecomeSellerPage() {
             {features.map((feature, index) => (
               <Card key={index} className="border-0 shadow-lg hover:shadow-xl transition-all duration-300 transform hover:-translate-y-1 group">
                 <CardHeader>
-                  <div className="flex items-center space-x-4">
-                    <div className="w-12 h-12 bg-gradient-to-r from-[#ff6600] to-orange-500 rounded-lg flex items-center justify-center group-hover:scale-110 transition-transform duration-300 animate-float" style={{ animationDelay: `${index * 0.2}s` }}>
+                  <div className="flex items-center space-x-4 min-w-0">
+                    <div className="w-12 h-12 flex-shrink-0 bg-gradient-to-r from-[#ff6600] to-orange-500 rounded-lg flex items-center justify-center group-hover:scale-110 transition-transform duration-300 animate-float" style={{ animationDelay: `${index * 0.2}s` }}>
                       <feature.icon className="h-6 w-6 text-white group-hover:animate-bounce" />
                     </div>
-                    <div>
-                      <CardTitle className="text-xl group-hover:text-[#ff6600] transition-colors duration-300">{feature.title}</CardTitle>
+                    <div className="min-w-0">
+                      <CardTitle className="text-xl group-hover:text-[#ff6600] transition-colors duration-300 break-words">{feature.title}</CardTitle>
                       <p className="text-gray-600 group-hover:text-gray-800 transition-colors duration-300">{feature.description}</p>
                     </div>
                   </div>
@@ -543,10 +543,10 @@ export default function BecomeSellerPage() {
       </section>
 
       {/* Testimonials Section */}
-      <section className="py-20 bg-white">
+      <section className="py-12 sm:py-20 bg-white">
         <div className="container mx-auto px-4">
           <div className="text-center mb-16">
-            <h2 className="text-4xl font-bold text-gray-900 mb-4 hover:text-[#ff6600] transition-colors duration-300">Ils Ont Réussi</h2>
+            <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-gray-900 mb-4 hover:text-[#ff6600] transition-colors duration-300">Ils Ont Réussi</h2>
             <p className="text-xl text-gray-600 max-w-2xl mx-auto hover:text-gray-800 transition-colors duration-300">
               Découvrez les témoignages de nos vendeurs qui ont transformé leur activité
             </p>
@@ -556,16 +556,16 @@ export default function BecomeSellerPage() {
             {testimonials.map((testimonial, index) => (
               <Card key={index} className="border-0 shadow-lg hover:shadow-xl transition-all duration-300 transform hover:-translate-y-2 group">
                 <CardHeader>
-                  <div className="flex items-center space-x-4">
+                  <div className="flex items-center space-x-4 min-w-0">
                     <Image
                       src={testimonial.image}
                       alt={testimonial.name}
                       width={60}
                       height={60}
-                      className="w-15 h-15 rounded-full object-cover group-hover:scale-110 transition-transform duration-300"
+                      className="w-14 h-14 flex-shrink-0 rounded-full object-cover group-hover:scale-110 transition-transform duration-300"
                     />
-                    <div>
-                      <CardTitle className="text-lg group-hover:text-[#ff6600] transition-colors duration-300">{testimonial.name}</CardTitle>
+                    <div className="min-w-0">
+                      <CardTitle className="text-lg group-hover:text-[#ff6600] transition-colors duration-300 break-words">{testimonial.name}</CardTitle>
                       <p className="text-[#ff6600] font-medium group-hover:text-orange-600 transition-colors duration-300">{testimonial.business}</p>
                       <div className="flex items-center space-x-1">
                         {[...Array(testimonial.rating)].map((_, i) => (
@@ -577,7 +577,7 @@ export default function BecomeSellerPage() {
                 </CardHeader>
                 <CardContent>
                   <p className="text-gray-600 mb-4 italic group-hover:text-gray-800 transition-colors duration-300">"{testimonial.text}"</p>
-                  <div className="flex justify-between items-center">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
                     <Badge className="bg-green-500 text-white group-hover:scale-110 transition-transform duration-300">
                       {testimonial.sales} de croissance
                     </Badge>
@@ -591,11 +591,11 @@ export default function BecomeSellerPage() {
       </section>
 
       {/* Registration Form */}
-      <section id="register" className="py-20 bg-gray-50">
+      <section id="register" className="py-12 sm:py-20 bg-gray-50">
         <div className="container mx-auto px-4">
           <div className="max-w-4xl mx-auto">
             <div className="text-center mb-16">
-              <h2 className="text-4xl font-bold text-gray-900 mb-4 hover:text-[#ff6600] transition-colors duration-300">Rejoignez Probooster</h2>
+              <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-gray-900 mb-4 hover:text-[#ff6600] transition-colors duration-300">Rejoignez Probooster</h2>
               <p className="text-xl text-gray-600 max-w-2xl mx-auto hover:text-gray-800 transition-colors duration-300">
                 Créez votre compte vendeur en quelques minutes et commencez à vendre dès aujourd&apos;hui
               </p>
@@ -851,10 +851,10 @@ export default function BecomeSellerPage() {
       </section>
 
       {/* Resources Section */}
-      <section className="py-20 bg-white">
+      <section className="py-12 sm:py-20 bg-white">
         <div className="container mx-auto px-4">
           <div className="text-center mb-16">
-            <h2 className="text-4xl font-bold text-gray-900 mb-4 hover:text-[#ff6600] transition-colors duration-300">Ressources pour Vendeurs</h2>
+            <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-gray-900 mb-4 hover:text-[#ff6600] transition-colors duration-300">Ressources pour Vendeurs</h2>
             <p className="text-xl text-gray-600 max-w-2xl mx-auto hover:text-gray-800 transition-colors duration-300">
               Tout ce dont vous avez besoin pour réussir sur Probooster
             </p>
@@ -871,7 +871,7 @@ export default function BecomeSellerPage() {
                 </CardHeader>
                 <CardContent>
                   <p className="text-gray-600 text-sm mb-4 group-hover:text-gray-800 transition-colors duration-300">{resource.description}</p>
-                  <div className="flex items-center justify-between">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
                     <Badge variant="outline" className="text-xs group-hover:scale-110 transition-transform duration-300">
                       {resource.type} • {resource.duration}
                     </Badge>
@@ -888,9 +888,9 @@ export default function BecomeSellerPage() {
       </section>
 
       {/* CTA Section */}
-      <section className="py-20 bg-gradient-to-r from-[#ff6600] to-orange-500">
+      <section className="py-12 sm:py-20 bg-gradient-to-r from-[#ff6600] to-orange-500">
         <div className="container mx-auto px-4 text-center">
-          <h2 className="text-4xl font-bold text-white mb-6 hover:text-shimmer transition-all duration-300">Prêt à Transformer Votre Business ?</h2>
+          <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-white mb-6 hover:text-shimmer transition-all duration-300">Prêt à Transformer Votre Business ?</h2>
           <p className="text-xl text-white/90 mb-8 max-w-2xl mx-auto hover:text-white transition-colors duration-300">
             Rejoignez des milliers de vendeurs qui ont déjà multiplié leurs revenus avec Probooster
           </p>

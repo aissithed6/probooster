@@ -51,7 +51,7 @@ export default function TermsPage() {
   return (
     <div className="min-h-screen bg-gradient-to-br from-gray-50 to-gray-100">
       {/* Hero Section */}
-      <section className="relative bg-gradient-to-br from-[#535455] via-gray-800 to-[#ff6600] text-white py-20 overflow-hidden">
+      <section className="relative bg-gradient-to-br from-[#535455] via-gray-800 to-[#ff6600] text-white py-12 sm:py-20 overflow-hidden">
         <div className="absolute inset-0 bg-black/20"></div>
         <div className="container mx-auto px-4 relative z-10">
           <div className="text-center max-w-4xl mx-auto">
@@ -60,7 +60,7 @@ export default function TermsPage() {
                 <FileText className="h-12 w-12 text-[#ff6600] animate-pulse" />
               </div>
             </div>
-            <h1 className="text-4xl md:text-6xl font-bold mb-6 animate-fade-in-up">
+            <h1 className="text-3xl sm:text-4xl md:text-6xl font-bold mb-6 animate-fade-in-up">
               Conditions d'Utilisation
             </h1>
             <p className="text-xl text-gray-200 mb-8 animate-fade-in-up animation-delay-200">
@@ -103,7 +103,7 @@ export default function TermsPage() {
               <Button
                 key={section.id}
                 variant={activeSection === section.id ? "default" : "outline"}
-                className={`h-auto p-4 flex flex-col items-center space-y-2 transition-all duration-300 ${
+                className={`h-auto p-4 flex flex-col items-center space-y-2 whitespace-normal transition-all duration-300 ${
                   activeSection === section.id 
                     ? "bg-[#ff6600] text-white shadow-lg scale-105" 
                     : "hover:bg-gray-50"
@@ -517,7 +517,7 @@ export default function TermsPage() {
                   </div>
                 </div>
                 <h3 className="text-xl font-semibold mb-2">Email juridique</h3>
-                <p className="text-gray-600">support@probooster.online</p>
+                <p className="text-gray-600 break-anywhere">support@probooster.online</p>
               </CardContent>
             </Card>
             
@@ -619,14 +619,14 @@ export default function TermsPage() {
                {/* Email */}
                <Card className="hover:shadow-lg transition-all duration-300 border-l-4 border-l-[#ff6600]">
                  <CardContent className="p-4">
-                   <div className="flex items-center justify-between">
+                   <div className="flex flex-wrap items-center justify-between gap-2">
                      <div className="flex items-center gap-3">
                        <div className="p-2 bg-[#ff6600]/10 rounded-full">
                          <Mail className="h-5 w-5 text-[#ff6600]" />
                        </div>
                        <div>
                          <h4 className="font-semibold text-gray-900">Email</h4>
-                         <p className="text-sm text-gray-600">support@probooster.online</p>
+                         <p className="text-sm text-gray-600 break-anywhere">support@probooster.online</p>
                        </div>
                      </div>
                      <div className="flex gap-2">
@@ -659,14 +659,14 @@ export default function TermsPage() {
                {/* Téléphone */}
                <Card className="hover:shadow-lg transition-all duration-300 border-l-4 border-l-green-500">
                  <CardContent className="p-4">
-                   <div className="flex items-center justify-between">
+                   <div className="flex flex-wrap items-center justify-between gap-2">
                      <div className="flex items-center gap-3">
                        <div className="p-2 bg-green-500/10 rounded-full">
                          <Phone className="h-5 w-5 text-green-500" />
                        </div>
                        <div>
                          <h4 className="font-semibold text-gray-900">Téléphone</h4>
-                         <p className="text-sm text-gray-600">+229 91 50 57 57</p>
+                         <p className="text-sm text-gray-600 break-anywhere">+229 91 50 57 57</p>
                        </div>
                      </div>
                      <div className="flex gap-2">
@@ -699,14 +699,14 @@ export default function TermsPage() {
                {/* Site Web */}
                <Card className="hover:shadow-lg transition-all duration-300 border-l-4 border-l-blue-500">
                  <CardContent className="p-4">
-                   <div className="flex items-center justify-between">
+                   <div className="flex flex-wrap items-center justify-between gap-2">
                      <div className="flex items-center gap-3">
                        <div className="p-2 bg-blue-500/10 rounded-full">
                          <GlobeIcon className="h-5 w-5 text-blue-500" />
                        </div>
                        <div>
                          <h4 className="font-semibold text-gray-900">Site Web</h4>
-                         <p className="text-sm text-gray-600">https://probooster.online</p>
+                         <p className="text-sm text-gray-600 break-anywhere">https://probooster.online</p>
                        </div>
                      </div>
                      <div className="flex gap-2">
@@ -806,7 +806,7 @@ export default function TermsPage() {
            </div>
 
            {/* Boutons d'action */}
-           <div className="flex justify-center gap-4 mt-6 pt-6 border-t">
+           <div className="flex flex-wrap justify-center gap-4 mt-6 pt-6 border-t">
              <Button
                variant="outline"
                onClick={() => setContactModalOpen(false)}

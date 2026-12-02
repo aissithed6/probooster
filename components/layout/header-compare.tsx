@@ -322,11 +322,11 @@ export default function HeaderCompare() {
   }
 
   return (
-    <div className="p-6 max-h-[90vh] overflow-y-auto bg-gradient-to-br from-orange-50 to-yellow-50">
+    <div className="p-4 sm:p-6 max-h-[90vh] overflow-y-auto bg-gradient-to-br from-orange-50 to-yellow-50">
       {/* En-tête optimisé avec titre et description sur la même ligne */}
       <DialogHeader className="mb-6 animate-fade-in">
-        <div className="flex items-center justify-between">
-          <div className="flex items-center space-x-4">
+        <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+          <div className="flex items-center space-x-4 min-w-0">
             <div className="w-12 h-12 bg-gradient-to-br from-orange-500 to-yellow-500 rounded-xl flex items-center justify-center shadow-lg animate-bounce-slow hover:scale-110 transition-transform duration-300">
               <BarChart3 className="h-6 w-6 text-white animate-pulse" />
             </div>
@@ -366,7 +366,7 @@ export default function HeaderCompare() {
         <div className="space-y-6 animate-fade-in">
           {/* Actions principales avec design amélioré */}
           <div className="flex flex-col sm:flex-row justify-between items-center space-y-4 sm:space-y-0 animate-slide-in-up">
-            <div className="flex space-x-3">
+            <div className="flex flex-wrap gap-3">
               <Button
                 variant="outline"
                 onClick={clearCompareList}

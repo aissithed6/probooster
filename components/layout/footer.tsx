@@ -315,7 +315,7 @@ export default function Footer() {
                 Genuis Box
               </a>
             </div>
-            <div className="flex space-x-6 text-sm">
+            <div className="flex flex-wrap justify-center gap-x-6 gap-y-2 text-sm">
               <Link href="/privacy" className="text-gray-300 hover:text-[#ff6600] transition-all duration-300 hover:translate-y-[-2px] inline-block">
                 Confidentialité
               </Link>

@@ -315,15 +315,15 @@ export default function PointsSystemPage() {
           <div className="absolute bottom-20 left-1/3 w-40 h-40 bg-white/10 rounded-full animate-ping" style={{ animationDelay: '2s' }}></div>
         </div>
 
-        <div className="container mx-auto px-4 py-20 relative z-10">
+        <div className="container mx-auto px-4 py-12 sm:py-20 relative z-10">
           <div className="text-center max-w-4xl mx-auto">
-            <div className="inline-flex items-center space-x-2 bg-white/20 backdrop-blur-sm text-white px-6 py-3 rounded-full mb-6 animate-fade-in-up">
+            <div className="inline-flex flex-wrap items-center justify-center gap-2 max-w-full bg-white/20 backdrop-blur-sm text-white px-6 py-3 rounded-full mb-6 animate-fade-in-up">
               <Coins className="h-5 w-5 animate-pulse animate-float" />
               <span className="font-semibold group-hover:text-shimmer">SYSTÈME DE POINTS</span>
               <Sparkles className="h-5 w-5 animate-pulse animate-float" style={{ animationDelay: '0.5s' }} />
             </div>
 
-            <h1 className="text-5xl md:text-6xl font-bold text-white mb-6 animate-fade-in-up animation-delay-200 hover:text-shimmer transition-all duration-300">
+            <h1 className="text-3xl sm:text-4xl md:text-6xl font-bold text-white mb-6 animate-fade-in-up animation-delay-200 hover:text-shimmer transition-all duration-300">
               Gagnez, <span className="text-yellow-300 animate-pulse">Échangez</span>, <span className="text-yellow-300 animate-pulse">Profitez</span>
             </h1>
             
@@ -395,10 +395,10 @@ export default function PointsSystemPage() {
       </section>
 
       {/* How It Works Section */}
-      <section id="how-it-works" className="py-20">
+      <section id="how-it-works" className="py-12 sm:py-20">
         <div className="container mx-auto px-4">
           <div className="text-center mb-16">
-            <h2 className="text-4xl font-bold text-gray-900 mb-4 hover:text-[#ff6600] transition-colors duration-300">Comment Gagner des Points</h2>
+            <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-gray-900 mb-4 hover:text-[#ff6600] transition-colors duration-300">Comment Gagner des Points</h2>
             <p className="text-xl text-gray-600 max-w-2xl mx-auto hover:text-gray-800 transition-colors duration-300">
               Découvrez toutes les façons de gagner des points et d'optimiser vos gains
             </p>
@@ -424,10 +424,10 @@ export default function PointsSystemPage() {
       </section>
 
       {/* Levels Section */}
-      <section className="py-20 bg-white">
+      <section className="py-12 sm:py-20 bg-white">
         <div className="container mx-auto px-4">
           <div className="text-center mb-16">
-            <h2 className="text-4xl font-bold text-gray-900 mb-4 hover:text-[#ff6600] transition-colors duration-300">Niveaux et Avantages</h2>
+            <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-gray-900 mb-4 hover:text-[#ff6600] transition-colors duration-300">Niveaux et Avantages</h2>
             <p className="text-xl text-gray-600 max-w-2xl mx-auto hover:text-gray-800 transition-colors duration-300">
               Plus vous gagnez de points, plus vous accédez à des avantages exclusifs
             </p>
@@ -443,8 +443,8 @@ export default function PointsSystemPage() {
                 onClick={() => setSelectedLevel(level.name.toLowerCase())}
               >
                 <CardHeader>
-                  <div className="flex items-center justify-between mb-4">
-                    <div className={`w-16 h-16 bg-gradient-to-r ${level.color} rounded-full flex items-center justify-center group-hover:scale-110 transition-transform duration-300 animate-float`} style={{ animationDelay: `${index * 0.2}s` }}>
+                  <div className="flex flex-wrap items-center justify-between gap-2 mb-4">
+                    <div className={`w-16 h-16 flex-shrink-0 bg-gradient-to-r ${level.color} rounded-full flex items-center justify-center group-hover:scale-110 transition-transform duration-300 animate-float`} style={{ animationDelay: `${index * 0.2}s` }}>
                       <span className="text-2xl group-hover:animate-bounce">{level.icon}</span>
                     </div>
                     <Badge className={`bg-gradient-to-r ${level.color} text-white group-hover:scale-110 transition-transform duration-300`}>
@@ -470,10 +470,10 @@ export default function PointsSystemPage() {
       </section>
 
       {/* Rewards Section */}
-      <section id="rewards" className="py-20 bg-gray-50">
+      <section id="rewards" className="py-12 sm:py-20 bg-gray-50">
         <div className="container mx-auto px-4">
           <div className="text-center mb-16">
-            <h2 className="text-4xl font-bold text-gray-900 mb-4 hover:text-[#ff6600] transition-colors duration-300">Échangez Vos Points</h2>
+            <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-gray-900 mb-4 hover:text-[#ff6600] transition-colors duration-300">Échangez Vos Points</h2>
             <p className="text-xl text-gray-600 max-w-2xl mx-auto hover:text-gray-800 transition-colors duration-300">
               Utilisez vos points pour obtenir des récompenses exclusives
             </p>
@@ -483,12 +483,12 @@ export default function PointsSystemPage() {
             {rewards.map((reward, index) => (
               <Card key={index} className="border-0 shadow-lg hover:shadow-xl transition-all duration-300 transform hover:-translate-y-1 group">
                 <CardHeader>
-                  <div className="flex items-center space-x-4">
-                    <div className="w-12 h-12 bg-gradient-to-r from-[#ff6600] to-orange-500 rounded-lg flex items-center justify-center group-hover:scale-110 transition-transform duration-300 animate-float" style={{ animationDelay: `${index * 0.2}s` }}>
+                  <div className="flex items-center space-x-4 min-w-0">
+                    <div className="w-12 h-12 flex-shrink-0 bg-gradient-to-r from-[#ff6600] to-orange-500 rounded-lg flex items-center justify-center group-hover:scale-110 transition-transform duration-300 animate-float" style={{ animationDelay: `${index * 0.2}s` }}>
                       <reward.icon className="h-6 w-6 text-white group-hover:animate-bounce" />
                     </div>
-                    <div>
-                      <CardTitle className="text-xl group-hover:text-[#ff6600] transition-colors duration-300">{reward.title}</CardTitle>
+                    <div className="min-w-0">
+                      <CardTitle className="text-xl group-hover:text-[#ff6600] transition-colors duration-300 break-words">{reward.title}</CardTitle>
                       <p className="text-gray-600 group-hover:text-gray-800 transition-colors duration-300">{reward.description}</p>
                     </div>
                   </div>
@@ -510,10 +510,10 @@ export default function PointsSystemPage() {
       </section>
 
       {/* Leaderboard Section */}
-      <section className="py-20 bg-white">
+      <section className="py-12 sm:py-20 bg-white">
         <div className="container mx-auto px-4">
           <div className="text-center mb-16">
-            <h2 className="text-4xl font-bold text-gray-900 mb-4 hover:text-[#ff6600] transition-colors duration-300">Classement des Points</h2>
+            <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-gray-900 mb-4 hover:text-[#ff6600] transition-colors duration-300">Classement des Points</h2>
             <p className="text-xl text-gray-600 max-w-2xl mx-auto hover:text-gray-800 transition-colors duration-300">
               Découvrez les utilisateurs avec le plus de points
             </p>
@@ -524,9 +524,9 @@ export default function PointsSystemPage() {
               <CardContent className="p-6">
                 <div className="space-y-4">
                   {leaderboardToDisplay.map((user, index) => (
-                    <div key={index} className="flex items-center space-x-4 p-4 rounded-lg hover:bg-gray-50 transition-colors group">
-                      <div className="flex items-center space-x-4">
-                        <div className="relative">
+                    <div key={index} className="flex items-center gap-4 p-4 rounded-lg hover:bg-gray-50 transition-colors group">
+                      <div className="flex items-center space-x-4 min-w-0">
+                        <div className="relative flex-shrink-0">
                           <Image
                             src={user.avatar}
                             alt={user.name}
@@ -538,12 +538,12 @@ export default function PointsSystemPage() {
                             {user.rank}
                           </div>
                         </div>
-                        <div>
-                          <div className="font-semibold text-gray-900 group-hover:text-[#ff6600] transition-colors duration-300">{user.name}</div>
+                        <div className="min-w-0">
+                          <div className="font-semibold text-gray-900 group-hover:text-[#ff6600] transition-colors duration-300 break-words">{user.name}</div>
                           <div className="text-sm text-gray-600 group-hover:text-gray-800 transition-colors duration-300">{user.level}</div>
                         </div>
                       </div>
-                      <div className="ml-auto text-right">
+                      <div className="ml-auto text-right flex-shrink-0">
                         <div className="font-bold text-[#ff6600] group-hover:scale-110 transition-transform duration-300">{user.points.toLocaleString()} pts</div>
                         <div className="text-sm text-gray-500 group-hover:text-gray-700 transition-colors duration-300">
                           {formatMoney(Math.floor(user.points * withdrawalValue))}
@@ -559,10 +559,10 @@ export default function PointsSystemPage() {
       </section>
 
       {/* Tips Section */}
-      <section className="py-20 bg-gray-50">
+      <section className="py-12 sm:py-20 bg-gray-50">
         <div className="container mx-auto px-4">
           <div className="text-center mb-16">
-            <h2 className="text-4xl font-bold text-gray-900 mb-4 hover:text-[#ff6600] transition-colors duration-300">Conseils pour Optimiser</h2>
+            <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-gray-900 mb-4 hover:text-[#ff6600] transition-colors duration-300">Conseils pour Optimiser</h2>
             <p className="text-xl text-gray-600 max-w-2xl mx-auto hover:text-gray-800 transition-colors duration-300">
               Maximisez vos gains de points avec ces astuces
             </p>
@@ -587,9 +587,9 @@ export default function PointsSystemPage() {
       </section>
 
       {/* CTA Section */}
-      <section className="py-20 bg-gradient-to-r from-[#ff6600] to-orange-500">
+      <section className="py-12 sm:py-20 bg-gradient-to-r from-[#ff6600] to-orange-500">
         <div className="container mx-auto px-4 text-center">
-          <h2 className="text-4xl font-bold text-white mb-6 hover:text-shimmer transition-all duration-300">Commencez à Gagner des Points</h2>
+          <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-white mb-6 hover:text-shimmer transition-all duration-300">Commencez à Gagner des Points</h2>
           <p className="text-xl text-white/90 mb-8 max-w-2xl mx-auto hover:text-white transition-colors duration-300">
             Rejoignez des milliers d'utilisateurs qui gagnent déjà des points et accèdent à des avantages exclusifs
           </p>

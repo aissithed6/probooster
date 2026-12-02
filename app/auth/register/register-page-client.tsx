@@ -288,10 +288,10 @@ export default function RegisterPageClient() {
         />
       </div>
 
-      <div className="relative z-10 flex items-center justify-center min-h-screen p-4">
+      <div className="relative z-10 flex items-center justify-center min-h-screen p-4 pt-[max(1rem,env(safe-area-inset-top))] pb-[max(1rem,env(safe-area-inset-bottom))]">
         <div className="w-full max-w-6xl grid grid-cols-1 lg:grid-cols-2 gap-8 items-center">
           {/* Left Side - Branding & Features */}
-          <div className="text-white space-y-8 animate-fade-in-up">
+          <div className="hidden text-white space-y-8 animate-fade-in-up lg:block">
             {/* Logo Section */}
             <div className="text-center lg:text-left">
               <div className="inline-flex items-center space-x-2 bg-gradient-to-r from-[#ff6600] to-[#ff8533] text-white px-6 py-3 rounded-full mb-6 animate-pulse">
@@ -398,7 +398,7 @@ export default function RegisterPageClient() {
               <CardContent className="space-y-6">
                 {/* Error Message */}
                 {error && (
-                  <div className="bg-red-500/20 border border-red-500/30 rounded-lg p-3 text-red-300 text-sm">
+                  <div className="bg-red-500/20 border border-red-500/30 rounded-lg p-3 text-red-300 text-sm break-words">
                     {error}
                   </div>
                 )}
@@ -406,7 +406,7 @@ export default function RegisterPageClient() {
                 <form onSubmit={handleRegister} className="space-y-6">
                   {/* User Type Selection */}
                   <div className="space-y-4">
-                    <div className="flex items-center justify-between">
+                    <div className="flex flex-wrap items-center justify-between gap-2">
                       <Label className="text-white font-medium text-lg">Type de compte</Label>
                       {userType === "seller" && (
                         <Badge className="bg-[#ff6600] text-white animate-pulse">
@@ -422,7 +422,7 @@ export default function RegisterPageClient() {
                       )}
                     </div>
 
-                    <RadioGroup value={userType} onValueChange={setUserType} className="grid grid-cols-2 gap-4">
+                    <RadioGroup value={userType} onValueChange={setUserType} className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                       <div
                         className={`flex items-center space-x-3 border-2 rounded-lg p-4 cursor-pointer transition-all duration-300 ${
                           userType === "buyer"
@@ -472,7 +472,7 @@ export default function RegisterPageClient() {
                   </div>
 
                   {/* Personal Information */}
-                  <div className="grid grid-cols-2 gap-4">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div className="space-y-2">
                       <Label htmlFor="firstName" className="text-white font-medium">
                         Prénom
@@ -483,7 +483,7 @@ export default function RegisterPageClient() {
                         placeholder="John"
                         value={formData.firstName}
                         onChange={(e) => setFormData({ ...formData, firstName: e.target.value })}
-                        className="bg-white/20 border-white/30 text-white placeholder-gray-400 focus:bg-white/30 focus:border-[#ff6600] focus:ring-[#ff6600] transition-all duration-300"
+                        className="h-11 bg-white/20 border-white/30 text-white placeholder-gray-400 focus:bg-white/30 focus:border-[#ff6600] focus:ring-[#ff6600] transition-all duration-300"
                         required
                       />
                     </div>
@@ -497,7 +497,7 @@ export default function RegisterPageClient() {
                         placeholder="Doe"
                         value={formData.lastName}
                         onChange={(e) => setFormData({ ...formData, lastName: e.target.value })}
-                        className="bg-white/20 border-white/30 text-white placeholder-gray-400 focus:bg-white/30 focus:border-[#ff6600] focus:ring-[#ff6600] transition-all duration-300"
+                        className="h-11 bg-white/20 border-white/30 text-white placeholder-gray-400 focus:bg-white/30 focus:border-[#ff6600] focus:ring-[#ff6600] transition-all duration-300"
                         required
                       />
                     </div>
@@ -517,7 +517,7 @@ export default function RegisterPageClient() {
                           placeholder="john@example.com"
                           value={formData.email}
                           onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                          className="pl-10 pr-4 py-3 bg-white/20 border-white/30 text-white placeholder-gray-400 focus:bg-white/30 focus:border-[#ff6600] focus:ring-[#ff6600] transition-all duration-300"
+                          className="h-11 pl-10 pr-4 py-3 bg-white/20 border-white/30 text-white placeholder-gray-400 focus:bg-white/30 focus:border-[#ff6600] focus:ring-[#ff6600] transition-all duration-300"
                           required
                         />
                       </div>
@@ -535,7 +535,7 @@ export default function RegisterPageClient() {
                           placeholder="+229 91 50 57 57"
                           value={formData.phone}
                           onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
-                          className="pl-10 pr-4 py-3 bg-white/20 border-white/30 text-white placeholder-gray-400 focus:bg-white/30 focus:border-[#ff6600] focus:ring-[#ff6600] transition-all duration-300"
+                          className="h-11 pl-10 pr-4 py-3 bg-white/20 border-white/30 text-white placeholder-gray-400 focus:bg-white/30 focus:border-[#ff6600] focus:ring-[#ff6600] transition-all duration-300"
                         />
                       </div>
                     </div>
@@ -555,7 +555,7 @@ export default function RegisterPageClient() {
                           placeholder="••••••••"
                           value={formData.password}
                           onChange={(e) => setFormData({ ...formData, password: e.target.value })}
-                          className="pl-10 pr-12 py-3 bg-white/20 border-white/30 text-white placeholder-gray-400 focus:bg-white/30 focus:border-[#ff6600] focus:ring-[#ff6600] transition-all duration-300"
+                          className="h-11 pl-10 pr-12 py-3 bg-white/20 border-white/30 text-white placeholder-gray-400 focus:bg-white/30 focus:border-[#ff6600] focus:ring-[#ff6600] transition-all duration-300"
                           required
                         />
                         <Button
@@ -588,7 +588,7 @@ export default function RegisterPageClient() {
                           placeholder="••••••••"
                           value={formData.confirmPassword}
                           onChange={(e) => setFormData({ ...formData, confirmPassword: e.target.value })}
-                          className="pl-10 pr-12 py-3 bg-white/20 border-white/30 text-white placeholder-gray-400 focus:bg-white/30 focus:border-[#ff6600] focus:ring-[#ff6600] transition-all duration-300"
+                          className="h-11 pl-10 pr-12 py-3 bg-white/20 border-white/30 text-white placeholder-gray-400 focus:bg-white/30 focus:border-[#ff6600] focus:ring-[#ff6600] transition-all duration-300"
                           required
                         />
                         <Button
@@ -667,7 +667,7 @@ export default function RegisterPageClient() {
                           <Button
                             type="button"
                             variant="outline"
-                            className="bg-white/10 border-white/30 text-white hover:bg-white/20"
+                            className="h-11 bg-white/10 border-white/30 text-white hover:bg-white/20"
                             disabled={isOauthLoading || isLoading}
                             onClick={() => startOAuth('google')}
                           >
@@ -684,7 +684,7 @@ export default function RegisterPageClient() {
                           <Button
                             type="button"
                             variant="outline"
-                            className="bg-white/10 border-white/30 text-white hover:bg-white/20"
+                            className="h-11 bg-white/10 border-white/30 text-white hover:bg-white/20"
                             disabled={isOauthLoading || isLoading}
                             onClick={() => startOAuth('facebook')}
                           >
@@ -698,7 +698,7 @@ export default function RegisterPageClient() {
                           <Button
                             type="button"
                             variant="outline"
-                            className="bg-white/10 border-white/30 text-white hover:bg-white/20"
+                            className="h-11 bg-white/10 border-white/30 text-white hover:bg-white/20"
                             disabled={isOauthLoading || isLoading}
                             onClick={() => startOAuth('apple')}
                           >
@@ -709,7 +709,7 @@ export default function RegisterPageClient() {
                           <Button
                             type="button"
                             variant="outline"
-                            className="bg-white/10 border-white/30 text-white hover:bg-white/20"
+                            className="h-11 bg-white/10 border-white/30 text-white hover:bg-white/20"
                             disabled={isOauthLoading || isLoading}
                             onClick={() => startOAuth('twitter')}
                           >
@@ -758,7 +758,7 @@ export default function RegisterPageClient() {
 
       {/* Notification locale */}
       {showNotification && (
-        <div className="fixed top-4 right-4 z-50 max-w-sm w-full border rounded-lg shadow-lg bg-blue-50 border-blue-200 animate-fadeIn">
+        <div className="fixed top-4 left-4 right-4 sm:left-auto z-50 max-w-sm sm:w-96 border rounded-lg shadow-lg bg-blue-50 border-blue-200 animate-fadeIn">
           <div className="p-4">
             <div className="flex items-start">
               <div className="flex-shrink-0">

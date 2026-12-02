@@ -199,7 +199,7 @@ function PointsPurchaseModalContent({
 
   if (showConfirmation) {
     return (
-      <div className="relative w-full max-w-md bg-white rounded-3xl shadow-2xl p-8 text-center animate-in zoom-in-95 duration-300">
+      <div className="relative w-full max-w-md bg-white rounded-3xl shadow-2xl p-6 sm:p-8 text-center animate-in zoom-in-95 duration-300">
         <div className="w-20 h-20 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-6">
           <CheckCircle className="w-12 h-12 text-green-600" />
         </div>
@@ -232,7 +232,7 @@ function PointsPurchaseModalContent({
     <div className="relative w-full max-w-4xl max-h-[90vh] overflow-y-auto bg-white rounded-3xl shadow-2xl animate-in zoom-in-95 duration-300">
         
         {/* Header avec bouton fermer */}
-        <div className="sticky top-0 bg-white rounded-t-3xl p-6 border-b border-gray-200">
+        <div className="sticky top-0 bg-white rounded-t-3xl p-4 sm:p-6 border-b border-gray-200">
           <div className="flex items-center justify-between">
             <div className="flex items-center space-x-4">
               <div className="w-16 h-16 bg-gradient-to-br from-orange-400 to-yellow-500 rounded-2xl flex items-center justify-center">
@@ -254,7 +254,7 @@ function PointsPurchaseModalContent({
           </div>
         </div>
 
-        <div className="p-6 space-y-6">
+        <div className="p-4 sm:p-6 space-y-6">
           {/* Informations du produit */}
           <Card className="border-2 border-orange-200 bg-gradient-to-r from-orange-50 to-yellow-50">
             <CardContent className="p-6">
@@ -264,7 +264,7 @@ function PointsPurchaseModalContent({
                 </div>
                 <div className="flex-1">
                   <h3 className="text-xl font-bold text-gray-900 mb-2">{product.name}</h3>
-                  <div className="flex items-center space-x-4 mb-3">
+                  <div className="flex flex-wrap items-center gap-2 mb-3">
                     <div className="flex items-center space-x-1">
                       {[...Array(5)].map((_, i) => (
                         <Star key={i} className={`w-4 h-4 ${i < product.rating ? 'text-yellow-400' : 'text-gray-300'}`} />
@@ -290,7 +290,7 @@ function PointsPurchaseModalContent({
                       </Badge>
                     )}
                   </div>
-                  <div className="flex items-center space-x-4">
+                  <div className="flex flex-wrap items-center gap-3">
                     <div className="text-3xl font-bold text-orange-600">
                       {product.price.toLocaleString()} F CFA
                     </div>
@@ -579,7 +579,7 @@ export default function PointsPurchaseModal({
         if (!open) onClose()
       }}
     >
-      <DialogContent className="max-w-4xl h-[90vh] overflow-hidden p-0">
+      <DialogContent className="w-[calc(100vw-1rem)] max-w-4xl h-[90vh] max-h-[90vh] overflow-hidden p-0 sm:w-full">
         <div className="h-full overflow-y-auto overscroll-contain touch-pan-y [-webkit-overflow-scrolling:touch]">
           <DialogHeader className="sr-only">
             <DialogTitle>Achat avec points</DialogTitle>

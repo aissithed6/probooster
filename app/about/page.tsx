@@ -118,7 +118,7 @@ export default function AboutPage() {
           <div className="absolute bottom-20 left-1/3 w-40 h-40 bg-white/10 rounded-full animate-ping" style={{ animationDelay: '2s' }}></div>
         </div>
 
-        <div className="container mx-auto px-4 py-20 relative z-10">
+        <div className="container mx-auto px-4 py-12 sm:py-20 relative z-10">
           <div className="text-center max-w-4xl mx-auto">
             <div className="inline-flex items-center space-x-2 bg-white/20 backdrop-blur-sm text-white px-6 py-3 rounded-full mb-6 animate-fade-in-up">
               <Sparkles className="h-5 w-5 animate-spin animate-float" />
@@ -126,7 +126,7 @@ export default function AboutPage() {
               <Sparkles className="h-5 w-5 animate-spin animate-float" style={{ animationDelay: '0.5s' }} />
             </div>
 
-            <h1 className="text-5xl md:text-6xl font-bold text-white mb-6 animate-fade-in-up animation-delay-200 hover:text-shimmer transition-all duration-300">
+            <h1 className="text-3xl sm:text-4xl md:text-6xl font-bold text-white mb-6 animate-fade-in-up animation-delay-200 hover:text-shimmer transition-all duration-300">
               Révolutionner le <span className="text-yellow-300 animate-pulse">Commerce</span>
             </h1>
             
@@ -165,7 +165,7 @@ export default function AboutPage() {
       </section>
 
       {/* Stats Section */}
-      <section className="py-20">
+      <section className="py-12 sm:py-20">
         <div className="container mx-auto px-4">
           <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
             {stats.map((stat, index) => (
@@ -182,7 +182,7 @@ export default function AboutPage() {
       </section>
 
       {/* Mission & Vision Section */}
-      <section id="mission" className="py-20 bg-white">
+      <section id="mission" className="py-12 sm:py-20 bg-white">
         <div className="container mx-auto px-4">
           <div className="text-center mb-16">
             <h2 className="text-4xl font-bold text-gray-900 mb-4 hover:text-[#ff6600] transition-colors duration-300">Notre Mission & Vision</h2>
@@ -228,7 +228,7 @@ export default function AboutPage() {
       </section>
 
       {/* Values Section */}
-      <section className="py-20 bg-gray-50">
+      <section className="py-12 sm:py-20 bg-gray-50">
         <div className="container mx-auto px-4">
           <div className="text-center mb-16">
             <h2 className="text-4xl font-bold text-gray-900 mb-4 hover:text-[#ff6600] transition-colors duration-300">Nos Valeurs</h2>
@@ -256,7 +256,7 @@ export default function AboutPage() {
       </section>
 
       {/* Timeline Section */}
-      <section className="py-20 bg-white">
+      <section className="py-12 sm:py-20 bg-white">
         <div className="container mx-auto px-4">
           <div className="text-center mb-16">
             <h2 className="text-4xl font-bold text-gray-900 mb-4 hover:text-[#ff6600] transition-colors duration-300">Notre Histoire</h2>
@@ -272,7 +272,7 @@ export default function AboutPage() {
             <div className="space-y-12">
               {milestones.map((milestone, index) => (
                 <div key={index} className={`flex items-center ${index % 2 === 0 ? 'flex-row' : 'flex-row-reverse'}`}>
-                  <div className="w-1/2 px-8">
+                  <div className="w-1/2 px-4 sm:px-8">
                     <div className={`${index % 2 === 0 ? 'text-right' : 'text-left'}`}>
                       <Badge className="bg-[#ff6600] text-white mb-2 animate-pulse group-hover:scale-110 transition-transform duration-300">{milestone.year}</Badge>
                       <h3 className="text-xl font-bold text-gray-900 mb-2 group-hover:text-[#ff6600] transition-colors duration-300">{milestone.title}</h3>
@@ -282,7 +282,7 @@ export default function AboutPage() {
                   
                   <div className="w-4 h-4 bg-[#ff6600] rounded-full border-4 border-white shadow-lg relative z-10 animate-pulse group-hover:scale-150 transition-transform duration-300"></div>
                   
-                  <div className="w-1/2 px-8"></div>
+                  <div className="w-1/2 px-4 sm:px-8"></div>
                 </div>
               ))}
             </div>
@@ -291,7 +291,7 @@ export default function AboutPage() {
       </section>
 
       {/* Team Section */}
-      <section id="team" className="py-20 bg-gray-50">
+      <section id="team" className="py-12 sm:py-20 bg-gray-50">
         <div className="container mx-auto px-4">
           <div className="text-center mb-16">
             <h2 className="text-4xl font-bold text-gray-900 mb-4 hover:text-[#ff6600] transition-colors duration-300">Notre Équipe</h2>
@@ -329,7 +329,7 @@ export default function AboutPage() {
       </section>
 
       {/* CTA Section */}
-      <section className="py-20 bg-gradient-to-r from-[#ff6600] to-orange-500">
+      <section className="py-12 sm:py-20 bg-gradient-to-r from-[#ff6600] to-orange-500">
         <div className="container mx-auto px-4 text-center">
           <h2 className="text-4xl font-bold text-white mb-6 hover:text-shimmer transition-all duration-300">Rejoignez Notre Aventure</h2>
           <p className="text-xl text-white/90 mb-8 max-w-2xl mx-auto hover:text-white transition-colors duration-300">
@@ -365,7 +365,7 @@ export default function AboutPage() {
       </section>
 
       {/* Contact Info */}
-      <section className="py-20 bg-white">
+      <section className="py-12 sm:py-20 bg-white">
         <div className="container mx-auto px-4">
           <div className="grid md:grid-cols-3 gap-8">
             <div className="text-center group">
@@ -389,7 +389,7 @@ export default function AboutPage() {
                 <Mail className="h-8 w-8 text-white group-hover:animate-bounce" />
               </div>
               <h3 className="text-xl font-bold text-gray-900 mb-2 group-hover:text-[#ff6600] transition-colors duration-300">Email</h3>
-              <p className="text-gray-600 group-hover:text-gray-800 transition-colors duration-300">contact@probooster.online<br />support@probooster.online</p>
+              <p className="text-gray-600 group-hover:text-gray-800 transition-colors duration-300 break-anywhere">contact@probooster.online<br />support@probooster.online</p>
             </div>
           </div>
         </div>

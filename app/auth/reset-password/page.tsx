@@ -91,7 +91,7 @@ export default function ResetPasswordPage() {
   const showForm = Boolean(user)
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-gray-900 via-gray-800 to-black flex items-center justify-center px-4">
+    <div className="min-h-screen bg-gradient-to-br from-gray-900 via-gray-800 to-black flex items-center justify-center px-4 py-6 pt-[max(1.5rem,env(safe-area-inset-top))] pb-[max(1.5rem,env(safe-area-inset-bottom))]">
       <Card className="w-full max-w-lg bg-white/10 backdrop-blur-md border-white/20 text-white shadow-2xl">
         <CardHeader className="space-y-2 text-center">
           <CardTitle className="text-2xl font-bold">Réinitialiser le mot de passe</CardTitle>
@@ -115,7 +115,7 @@ export default function ResetPasswordPage() {
                     onChange={(event) => setNewPassword(event.target.value)}
                     placeholder="********"
                     required
-                    className="pl-10 bg-white/20 border-white/30 text-white placeholder-gray-400 focus:bg-white/30 focus:border-[#ff6600] focus:ring-[#ff6600]"
+                    className="h-11 pl-10 bg-white/20 border-white/30 text-white placeholder-gray-400 focus:bg-white/30 focus:border-[#ff6600] focus:ring-[#ff6600]"
                   />
                 </div>
               </div>
@@ -131,7 +131,7 @@ export default function ResetPasswordPage() {
                     onChange={(event) => setConfirmPassword(event.target.value)}
                     placeholder="********"
                     required
-                    className="pl-10 bg-white/20 border-white/30 text-white placeholder-gray-400 focus:bg-white/30 focus:border-[#ff6600] focus:ring-[#ff6600]"
+                    className="h-11 pl-10 bg-white/20 border-white/30 text-white placeholder-gray-400 focus:bg-white/30 focus:border-[#ff6600] focus:ring-[#ff6600]"
                   />
                 </div>
               </div>
@@ -152,13 +152,13 @@ export default function ResetPasswordPage() {
 
               <Button
                 type="submit"
-                className="w-full bg-gradient-to-r from-[#ff6600] to-[#ff8533] hover:from-[#e55a00] hover:to-[#ff6600]"
+                className="h-11 w-full bg-gradient-to-r from-[#ff6600] to-[#ff8533] hover:from-[#e55a00] hover:to-[#ff6600]"
                 disabled={isSubmitting}
               >
                 {isSubmitting ? "Mise à jour en cours..." : "Mettre à jour"}
               </Button>
 
-              <div className="flex items-center justify-between text-sm text-gray-300">
+              <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 text-sm text-gray-300">
                 <Link href="/auth/login" className="inline-flex items-center space-x-2 hover:text-white">
                   <ArrowLeft className="h-4 w-4" />
                   <span>Retour à la connexion</span>
@@ -179,7 +179,7 @@ export default function ResetPasswordPage() {
               </p>
               <div className="flex justify-center">
                 <Link href="/auth/forgot-password">
-                  <Button variant="outline" className="border-[#ff6600] text-[#ff6600] hover:bg-[#ff6600]/10">
+                  <Button variant="outline" className="h-11 border-[#ff6600] text-[#ff6600] hover:bg-[#ff6600]/10">
                     Relancer la procédure
                   </Button>
                 </Link>

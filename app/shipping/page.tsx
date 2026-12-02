@@ -332,7 +332,7 @@ export default function ShippingPage() {
              <span className="font-semibold group-hover:text-shimmer">LIVRAISON</span>
              <Truck className="h-5 w-5 animate-pulse animate-float" style={{ animationDelay: '0.5s' }} />
            </div>
-                     <h1 className="text-5xl font-bold text-gray-900 mb-4 animate-fade-in-up animation-delay-200 hover:text-shimmer transition-all duration-300">
+                     <h1 className="text-3xl sm:text-4xl md:text-5xl font-bold text-gray-900 mb-4 animate-fade-in-up animation-delay-200 hover:text-shimmer transition-all duration-300">
              Livraison <span className="text-[#ff6600] animate-pulse">rapide et fiable</span>
            </h1>
            <p className="text-xl text-gray-600 max-w-2xl mx-auto animate-fade-in-up animation-delay-400 hover:text-gray-800 transition-colors duration-300">
@@ -445,7 +445,7 @@ export default function ShippingPage() {
                         <div className={`w-12 h-12 bg-gradient-to-r ${zone.color} rounded-lg flex items-center justify-center group-hover:scale-110 transition-transform duration-300 animate-float`} style={{ animationDelay: `${index * 0.2}s` }}>
                           <Icon className="h-6 w-6 text-white group-hover:animate-bounce" />
                         </div>
-                        <div>
+                        <div className="min-w-0">
                           <CardTitle className="text-lg group-hover:text-[#ff6600] transition-colors duration-300">{zone.name}</CardTitle>
                           <p className="text-gray-600 text-sm group-hover:text-gray-800 transition-colors duration-300">{zone.time}</p>
                         </div>
@@ -479,7 +479,7 @@ export default function ShippingPage() {
                       <div className={`w-12 h-12 bg-gradient-to-r ${point.color} rounded-lg flex items-center justify-center group-hover:scale-110 transition-transform duration-300 animate-float`} style={{ animationDelay: `${index * 0.2}s` }}>
                         <Warehouse className="h-6 w-6 text-white group-hover:animate-bounce" />
                       </div>
-                      <div>
+                      <div className="min-w-0">
                         <CardTitle className="text-lg group-hover:text-[#ff6600] transition-colors duration-300">{point.name}</CardTitle>
                         <p className="text-gray-600 text-sm group-hover:text-gray-800 transition-colors duration-300">{point.city}</p>
                       </div>
@@ -514,14 +514,14 @@ export default function ShippingPage() {
                  <p className="text-gray-600 group-hover:text-gray-800 transition-colors duration-300">Entrez votre numéro de suivi pour connaître le statut de votre livraison</p>
                </CardHeader>
                <CardContent>
-                 <div className="flex space-x-4">
+                 <div className="flex flex-col sm:flex-row gap-4">
                    <Input
                      type="text"
                      placeholder="Numéro de suivi..."
                      value={trackingNumber}
                      onChange={(e) => setTrackingNumber(e.target.value)}
                      onKeyDown={(e) => e.key === 'Enter' && handleTrackPackage()}
-                     className="flex-1 border-2 focus:border-[#ff6600] transition-all duration-300 hover:bg-gray-50"
+                     className="flex-1 min-w-0 border-2 focus:border-[#ff6600] transition-all duration-300 hover:bg-gray-50"
                    />
                    <Button 
                      onClick={handleTrackPackage}
@@ -542,7 +542,7 @@ export default function ShippingPage() {
                  {/* Tracking Results */}
                  {trackingResult && (
                    <div className="mt-8 space-y-6 animate-fade-in-up">
-                     <div className="flex justify-between items-center p-4 bg-gray-50 rounded-lg border">
+                     <div className="flex flex-wrap justify-between items-center gap-2 p-4 bg-gray-50 rounded-lg border">
                        <div>
                          <p className="text-sm text-gray-500">Statut actuel</p>
                          <div className="flex items-center gap-2 mt-1">
@@ -570,7 +570,7 @@ export default function ShippingPage() {
                              <div className="space-y-1">
                                <p className="text-sm font-bold text-gray-900">{event.status}</p>
                                <p className="text-sm text-gray-600">{event.description}</p>
-                               <div className="flex items-center gap-4 text-[10px] text-gray-400">
+                               <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-[10px] text-gray-400">
                                  <span className="flex items-center gap-1"><Calendar className="h-3 w-3" /> {new Date(event.occurredAt!).toLocaleDateString('fr-FR')}</span>
                                  <span className="flex items-center gap-1"><Clock className="h-3 w-3" /> {new Date(event.occurredAt!).toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' })}</span>
                                  {event.location && <span className="flex items-center gap-1"><MapPin className="h-3 w-3" /> {event.location}</span>}
@@ -675,7 +675,7 @@ export default function ShippingPage() {
           <p className="text-xl mb-6 opacity-90 hover:opacity-100 transition-opacity duration-300">
             Notre équipe logistique est là pour vous aider
           </p>
-          <div className="flex flex-col sm:flex-row gap-4 justify-center">
+          <div className="flex flex-col sm:flex-row flex-wrap gap-4 justify-center">
             <Button 
               variant="secondary" 
               size="lg"

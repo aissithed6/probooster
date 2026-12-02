@@ -50,7 +50,7 @@ export function ShareConfirmModal({
         hideCloseButton
         disableAnimations={disableAnimations}
         className={cn(
-          'max-w-md overflow-hidden border-0 p-0 shadow-2xl',
+          'w-[calc(100vw-1rem)] max-w-md max-h-[90vh] overflow-y-auto overflow-x-hidden border-0 p-0 shadow-2xl sm:w-full',
           !disableAnimations && 'data-[state=open]:animate-in data-[state=closed]:animate-out'
         )}
       >

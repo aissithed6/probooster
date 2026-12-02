@@ -1823,7 +1823,7 @@ export default function ProductModal({
     return (
       <>
         <Dialog open={isOpen} onOpenChange={onClose}>
-          <DialogContent className="max-w-6xl h-[90vh] overflow-hidden p-0">
+          <DialogContent className="w-[calc(100vw-1rem)] max-w-6xl h-[90vh] max-h-[90vh] overflow-hidden p-0 sm:w-full">
             <div className="h-full overflow-y-auto overscroll-contain touch-pan-y [-webkit-overflow-scrolling:touch]">
               <DialogHeader className="sr-only">
                 <DialogTitle>Détails du produit</DialogTitle>
@@ -1839,7 +1839,7 @@ export default function ProductModal({
   return (
     <>
     <Dialog open={isOpen} onOpenChange={onClose}>
-      <DialogContent className="max-w-6xl h-[90vh] overflow-hidden p-0">
+      <DialogContent className="w-[calc(100vw-1rem)] max-w-6xl h-[90vh] max-h-[90vh] overflow-hidden p-0 sm:w-full">
         <div className="h-full overflow-y-auto overscroll-contain touch-pan-y [-webkit-overflow-scrolling:touch]">
           <DialogHeader className="sr-only">
             <DialogTitle>Détails du produit - {productForModal.name}</DialogTitle>
@@ -2002,7 +2002,7 @@ export default function ProductModal({
 
                 {/* Price Section */}
                 <div className="space-y-2">
-                  <div className="flex items-center space-x-3">
+                  <div className="flex flex-wrap items-baseline gap-3">
                     <span className="text-3xl font-bold text-[#ff6600]">
                       {effectivePrice.toLocaleString()} FCFA
                     </span>
@@ -2079,7 +2079,7 @@ export default function ProductModal({
               </div>
 
               {/* Action Buttons */}
-              <div className="grid grid-cols-2 gap-3">
+              <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
                 <Button 
                   className="bg-[#ff6600] hover:bg-[#e55a00] text-white py-3 text-lg font-semibold transform hover:scale-105 transition-all duration-300 hover:shadow-lg active:scale-95"
                   onClick={handleAddToCart}
@@ -2423,7 +2423,7 @@ export default function ProductModal({
           {/* Bottom Section - Tabs */}
           <div className="border-t border-gray-200 p-6">
             <Tabs value={activeTab} onValueChange={setActiveTab} className="w-full">
-              <TabsList className="grid w-full grid-cols-4">
+              <TabsList className="flex w-full gap-1 overflow-x-auto scroll-x">
                 <TabsTrigger value="details" className="flex items-center space-x-2">
                   <Info className="h-4 w-4" />
                   <span>Détails</span>
@@ -2447,7 +2447,7 @@ export default function ProductModal({
                   <h3 className="text-xl font-semibold text-gray-900">Description</h3>
                   <p className="text-gray-600 leading-relaxed">{product.description}</p>
                   
-                  <div className="grid grid-cols-2 gap-4">
+                  <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                     <div>
                       <h4 className="font-semibold text-gray-900 mb-2">Caractéristiques</h4>
                       <ul className="space-y-1">
@@ -2751,7 +2751,7 @@ export default function ProductModal({
                     </Card>
                   </div>
 
-                  <div className="flex space-x-3">
+                  <div className="flex flex-wrap gap-3">
                     <Button 
                       className="flex-1 bg-[#ff6600] hover:bg-[#e55a00] transform hover:scale-105 transition-all duration-300 hover:shadow-lg active:scale-95"
                       onClick={() => {

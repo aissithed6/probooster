@@ -228,16 +228,16 @@ export default function MobileAppPage() {
           <div className="absolute bottom-20 left-1/3 w-40 h-40 bg-white/10 rounded-full animate-ping" style={{ animationDelay: '2s' }}></div>
         </div>
 
-        <div className="container mx-auto px-4 py-20 relative z-10">
+        <div className="container mx-auto px-4 py-12 sm:py-20 relative z-10">
           <div className="grid lg:grid-cols-2 gap-12 items-center">
             <div className="text-white">
-              <div className="inline-flex items-center space-x-2 bg-white/20 backdrop-blur-sm text-white px-6 py-3 rounded-full mb-6 animate-fade-in-up">
+              <div className="inline-flex flex-wrap items-center justify-center gap-2 max-w-full bg-white/20 backdrop-blur-sm text-white px-6 py-3 rounded-full mb-6 animate-fade-in-up">
                 <Smartphone className="h-5 w-5 animate-pulse animate-float" />
                 <span className="font-semibold group-hover:text-shimmer">APPLICATION MOBILE</span>
                 <Sparkles className="h-5 w-5 animate-pulse animate-float" style={{ animationDelay: '0.5s' }} />
               </div>
 
-              <h1 className="text-5xl md:text-6xl font-bold mb-6 animate-fade-in-up animation-delay-200 hover:text-shimmer transition-all duration-300">
+              <h1 className="text-3xl sm:text-4xl md:text-6xl font-bold mb-6 animate-fade-in-up animation-delay-200 hover:text-shimmer transition-all duration-300">
                 Probooster dans votre <span className="text-yellow-300 animate-pulse">Poche</span>
               </h1>
               
@@ -277,7 +277,7 @@ export default function MobileAppPage() {
 
             <div className="relative animate-fade-in-up animation-delay-800">
               <div className="relative">
-                <div className="w-80 h-96 bg-gradient-to-br from-gray-800 to-gray-900 rounded-3xl p-4 mx-auto shadow-2xl">
+                <div className="w-full max-w-xs h-80 sm:h-96 bg-gradient-to-br from-gray-800 to-gray-900 rounded-3xl p-4 mx-auto shadow-2xl">
                   <div className="w-full h-full bg-gradient-to-br from-[#ff6600] to-orange-500 rounded-2xl flex items-center justify-center group">
                     <div className="text-center text-white">
                       <Smartphone className="h-16 w-16 mx-auto mb-4 animate-bounce group-hover:animate-pulse" />
@@ -298,7 +298,7 @@ export default function MobileAppPage() {
       </section>
 
       {/* App Stats */}
-      <section className="py-20">
+      <section className="py-12 sm:py-20">
         <div className="container mx-auto px-4">
           <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
             {appStats.map((stat, index) => (
@@ -315,10 +315,10 @@ export default function MobileAppPage() {
       </section>
 
       {/* Features Section */}
-      <section className="py-20 bg-white">
+      <section className="py-12 sm:py-20 bg-white">
         <div className="container mx-auto px-4">
           <div className="text-center mb-16">
-            <h2 className="text-4xl font-bold text-gray-900 mb-4 hover:text-[#ff6600] transition-colors duration-300">Fonctionnalités Principales</h2>
+            <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-gray-900 mb-4 hover:text-[#ff6600] transition-colors duration-300">Fonctionnalités Principales</h2>
             <p className="text-xl text-gray-600 max-w-2xl mx-auto hover:text-gray-800 transition-colors duration-300">
               Découvrez toutes les fonctionnalités disponibles dans notre application mobile
             </p>
@@ -335,12 +335,12 @@ export default function MobileAppPage() {
                   onClick={() => setActiveFeature(feature.id)}
                 >
                   <CardHeader>
-                    <div className="flex items-center space-x-4">
-                      <div className={`w-12 h-12 bg-gradient-to-r ${feature.color} rounded-lg flex items-center justify-center group-hover:scale-110 transition-transform duration-300 animate-float`} style={{ animationDelay: `${index * 0.2}s` }}>
+                    <div className="flex items-center space-x-4 min-w-0">
+                      <div className={`w-12 h-12 flex-shrink-0 bg-gradient-to-r ${feature.color} rounded-lg flex items-center justify-center group-hover:scale-110 transition-transform duration-300 animate-float`} style={{ animationDelay: `${index * 0.2}s` }}>
                         <feature.icon className="h-6 w-6 text-white group-hover:animate-bounce" />
                       </div>
-                      <div>
-                        <CardTitle className="text-xl group-hover:text-[#ff6600] transition-colors duration-300">{feature.title}</CardTitle>
+                      <div className="min-w-0">
+                        <CardTitle className="text-xl group-hover:text-[#ff6600] transition-colors duration-300 break-words">{feature.title}</CardTitle>
                         <p className="text-gray-600 group-hover:text-gray-800 transition-colors duration-300">{feature.description}</p>
                       </div>
                     </div>
@@ -362,7 +362,7 @@ export default function MobileAppPage() {
             </div>
 
             <div className="relative">
-              <div className="w-80 h-96 bg-gradient-to-br from-gray-800 to-gray-900 rounded-3xl p-4 mx-auto shadow-2xl">
+              <div className="w-full max-w-xs h-80 sm:h-96 bg-gradient-to-br from-gray-800 to-gray-900 rounded-3xl p-4 mx-auto shadow-2xl">
                 <div className="w-full h-full bg-gradient-to-br from-[#ff6600] to-orange-500 rounded-2xl flex items-center justify-center group">
                   <div className="text-center text-white">
                     {activeFeature === "shopping" && (
@@ -402,10 +402,10 @@ export default function MobileAppPage() {
       </section>
 
       {/* Screenshots Section */}
-      <section className="py-20 bg-gray-50">
+      <section className="py-12 sm:py-20 bg-gray-50">
         <div className="container mx-auto px-4">
           <div className="text-center mb-16">
-            <h2 className="text-4xl font-bold text-gray-900 mb-4 hover:text-[#ff6600] transition-colors duration-300">Aperçu de l'Application</h2>
+            <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-gray-900 mb-4 hover:text-[#ff6600] transition-colors duration-300">Aperçu de l'Application</h2>
             <p className="text-xl text-gray-600 max-w-2xl mx-auto hover:text-gray-800 transition-colors duration-300">
               Découvrez l'interface intuitive et moderne de notre application mobile
             </p>
@@ -415,7 +415,7 @@ export default function MobileAppPage() {
             {screenshots.map((screenshot, index) => (
               <Card key={index} className="border-0 shadow-lg hover:shadow-xl transition-all duration-300 transform hover:-translate-y-2 group">
                 <CardHeader>
-                  <div className="w-64 h-96 bg-gradient-to-br from-gray-800 to-gray-900 rounded-2xl p-2 mx-auto">
+                  <div className="w-full max-w-[16rem] h-72 sm:h-96 bg-gradient-to-br from-gray-800 to-gray-900 rounded-2xl p-2 mx-auto">
                     <div className="w-full h-full bg-gradient-to-br from-[#ff6600] to-orange-500 rounded-xl flex items-center justify-center group">
                       <div className="text-center text-white">
                         <Smartphone className="h-12 w-12 mx-auto mb-2 group-hover:animate-bounce" />
@@ -443,10 +443,10 @@ export default function MobileAppPage() {
       </section>
 
       {/* Benefits Section */}
-      <section className="py-20 bg-white">
+      <section className="py-12 sm:py-20 bg-white">
         <div className="container mx-auto px-4">
           <div className="text-center mb-16">
-            <h2 className="text-4xl font-bold text-gray-900 mb-4 hover:text-[#ff6600] transition-colors duration-300">Avantages de l'App Mobile</h2>
+            <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-gray-900 mb-4 hover:text-[#ff6600] transition-colors duration-300">Avantages de l'App Mobile</h2>
             <p className="text-xl text-gray-600 max-w-2xl mx-auto hover:text-gray-800 transition-colors duration-300">
               Pourquoi choisir l'application mobile Probooster ?
             </p>
@@ -471,10 +471,10 @@ export default function MobileAppPage() {
       </section>
 
       {/* System Requirements */}
-      <section className="py-20 bg-gray-50">
+      <section className="py-12 sm:py-20 bg-gray-50">
         <div className="container mx-auto px-4">
           <div className="text-center mb-16">
-            <h2 className="text-4xl font-bold text-gray-900 mb-4 hover:text-[#ff6600] transition-colors duration-300">Configuration Requise</h2>
+            <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-gray-900 mb-4 hover:text-[#ff6600] transition-colors duration-300">Configuration Requise</h2>
             <p className="text-xl text-gray-600 max-w-2xl mx-auto hover:text-gray-800 transition-colors duration-300">
               Vérifiez que votre appareil est compatible avec notre application
             </p>
@@ -484,19 +484,19 @@ export default function MobileAppPage() {
             {systemRequirements.map((system, index) => (
               <Card key={index} className="border-0 shadow-lg hover:shadow-xl transition-all duration-300 transform hover:-translate-y-1 group">
                 <CardHeader>
-                  <div className="flex items-center space-x-4">
-                    <div className="w-12 h-12 bg-gradient-to-r from-[#ff6600] to-orange-500 rounded-lg flex items-center justify-center group-hover:scale-110 transition-transform duration-300 animate-float" style={{ animationDelay: `${index * 0.2}s` }}>
+                  <div className="flex items-center space-x-4 min-w-0">
+                    <div className="w-12 h-12 flex-shrink-0 bg-gradient-to-r from-[#ff6600] to-orange-500 rounded-lg flex items-center justify-center group-hover:scale-110 transition-transform duration-300 animate-float" style={{ animationDelay: `${index * 0.2}s` }}>
                       <Smartphone className="h-6 w-6 text-white group-hover:animate-bounce" />
                     </div>
-                    <div>
-                      <CardTitle className="text-xl group-hover:text-[#ff6600] transition-colors duration-300">{system.platform}</CardTitle>
+                    <div className="min-w-0">
+                      <CardTitle className="text-xl group-hover:text-[#ff6600] transition-colors duration-300 break-words">{system.platform}</CardTitle>
                       <p className="text-gray-600 group-hover:text-gray-800 transition-colors duration-300">{system.version}</p>
                     </div>
                   </div>
                 </CardHeader>
                 <CardContent>
                   <div className="space-y-4">
-                    <div className="flex justify-between">
+                    <div className="flex flex-wrap justify-between gap-2">
                       <span className="text-gray-600">Stockage requis:</span>
                       <span className="font-semibold">{system.storage}</span>
                     </div>
@@ -520,9 +520,9 @@ export default function MobileAppPage() {
       </section>
 
       {/* Download Section */}
-      <section className="py-20 bg-gradient-to-r from-[#ff6600] to-orange-500">
+      <section className="py-12 sm:py-20 bg-gradient-to-r from-[#ff6600] to-orange-500">
         <div className="container mx-auto px-4 text-center">
-          <h2 className="text-4xl font-bold text-white mb-6 hover:text-shimmer transition-all duration-300">Téléchargez Maintenant</h2>
+          <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-white mb-6 hover:text-shimmer transition-all duration-300">Téléchargez Maintenant</h2>
           <p className="text-xl text-white/90 mb-8 max-w-2xl mx-auto hover:text-white transition-colors duration-300">
             Rejoignez des milliers d'utilisateurs qui utilisent déjà l'application mobile Probooster
           </p>
@@ -591,7 +591,7 @@ export default function MobileAppPage() {
       </section>
 
       {/* QR Code Section */}
-      <section className="py-20 bg-white">
+      <section className="py-12 sm:py-20 bg-white">
         <div className="container mx-auto px-4">
           <div className="max-w-4xl mx-auto text-center">
             <h2 className="text-4xl font-bold text-gray-900 mb-6 hover:text-[#ff6600] transition-colors duration-300">Scannez pour Télécharger</h2>
@@ -601,7 +601,7 @@ export default function MobileAppPage() {
             
             <div className="grid md:grid-cols-2 gap-12 items-center">
               <div className="space-y-6">
-                <div className="w-48 h-48 bg-gradient-to-br from-[#ff6600] to-orange-500 rounded-2xl p-4 mx-auto flex items-center justify-center group">
+                <div className="w-full max-w-[12rem] aspect-square bg-gradient-to-br from-[#ff6600] to-orange-500 rounded-2xl p-4 mx-auto flex items-center justify-center group">
                   <QrCode className="h-32 w-32 text-white group-hover:animate-pulse" />
                 </div>
                 <p className="text-gray-600 group-hover:text-gray-800 transition-colors duration-300">Scannez avec votre appareil photo</p>
@@ -610,15 +610,15 @@ export default function MobileAppPage() {
               <div className="space-y-6">
                 <h3 className="text-2xl font-bold text-gray-900 group-hover:text-[#ff6600] transition-colors duration-300">Instructions</h3>
                 <ul className="space-y-3 text-left">
-                  <li className="flex items-center space-x-3 group">
+                  <li className="flex items-center space-x-3 group min-w-0">
                     <div className="w-6 h-6 bg-[#ff6600] rounded-full flex items-center justify-center text-white text-xs font-bold group-hover:animate-bounce">1</div>
                     <span className="text-gray-600 group-hover:text-gray-800 transition-colors duration-300">Ouvrez l'appareil photo de votre téléphone</span>
                   </li>
-                  <li className="flex items-center space-x-3 group">
+                  <li className="flex items-center space-x-3 group min-w-0">
                     <div className="w-6 h-6 bg-[#ff6600] rounded-full flex items-center justify-center text-white text-xs font-bold group-hover:animate-bounce">2</div>
                     <span className="text-gray-600 group-hover:text-gray-800 transition-colors duration-300">Pointez vers le QR code ci-dessus</span>
                   </li>
-                  <li className="flex items-center space-x-3 group">
+                  <li className="flex items-center space-x-3 group min-w-0">
                     <div className="w-6 h-6 bg-[#ff6600] rounded-full flex items-center justify-center text-white text-xs font-bold group-hover:animate-bounce">3</div>
                     <span className="text-gray-600 group-hover:text-gray-800 transition-colors duration-300">Suivez le lien pour télécharger l'app</span>
                   </li>

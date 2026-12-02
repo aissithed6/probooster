@@ -138,7 +138,7 @@ export default function ContactPage() {
             <span className="font-semibold group-hover:text-shimmer">NOUS CONTACTER</span>
             <MessageCircle className="h-5 w-5 animate-pulse animate-float" style={{ animationDelay: '0.5s' }} />
           </div>
-          <h1 className="text-5xl font-bold text-gray-900 mb-4 animate-fade-in-up animation-delay-200 hover:text-shimmer transition-all duration-300">
+          <h1 className="text-3xl sm:text-4xl md:text-5xl font-bold text-gray-900 mb-4 animate-fade-in-up animation-delay-200 hover:text-shimmer transition-all duration-300">
             Parlons de vos <span className="text-[#ff6600] animate-pulse">besoins</span>
           </h1>
           <p className="text-xl text-gray-600 max-w-2xl mx-auto animate-fade-in-up animation-delay-400 hover:text-gray-800 transition-colors duration-300">
@@ -224,7 +224,7 @@ export default function ContactPage() {
                             key={dept.id}
                             type="button"
                             variant={formData.department === dept.id ? "default" : "outline"}
-                            className={`justify-start group transition-all duration-300 hover:scale-105 ${
+                            className={`justify-start group transition-all duration-300 hover:scale-105 whitespace-normal h-auto text-left ${
                               formData.department === dept.id 
                                 ? "bg-[#ff6600] text-white" 
                                 : "border-gray-300 hover:border-[#ff6600]"
@@ -295,9 +295,9 @@ export default function ContactPage() {
                       <div className={`w-12 h-12 bg-gradient-to-r ${info.color} rounded-lg flex items-center justify-center group-hover:scale-110 transition-transform duration-300 animate-float`} style={{ animationDelay: `${index * 0.2}s` }}>
                         <info.icon className="h-6 w-6 text-white group-hover:animate-bounce" />
                       </div>
-                      <div className="flex-1">
+                      <div className="flex-1 min-w-0">
                         <h3 className="font-semibold text-gray-900 group-hover:text-[#ff6600] transition-colors duration-300">{info.title}</h3>
-                        <p className="text-lg font-medium text-[#ff6600] group-hover:scale-110 transition-transform duration-300">{info.value}</p>
+                        <p className="text-lg font-medium text-[#ff6600] group-hover:scale-110 transition-transform duration-300 break-anywhere">{info.value}</p>
                         <p className="text-sm text-gray-600 group-hover:text-gray-800 transition-colors duration-300">{info.description}</p>
                       </div>
                     </div>

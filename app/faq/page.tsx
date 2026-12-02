@@ -284,7 +284,7 @@ export default function FAQPage() {
              <span className="font-semibold group-hover:text-shimmer">FAQ</span>
              <HelpCircle className="h-5 w-5 animate-pulse animate-float" style={{ animationDelay: '0.5s' }} />
            </div>
-                     <h1 className="text-5xl font-bold text-gray-900 mb-4 animate-fade-in-up animation-delay-200 hover:text-shimmer transition-all duration-300">
+                     <h1 className="text-3xl sm:text-4xl md:text-5xl font-bold text-gray-900 mb-4 animate-fade-in-up animation-delay-200 hover:text-shimmer transition-all duration-300">
              Questions <span className="text-[#ff6600] animate-pulse">fréquentes</span>
            </h1>
            <p className="text-xl text-gray-600 max-w-2xl mx-auto animate-fade-in-up animation-delay-400 hover:text-gray-800 transition-colors duration-300">
@@ -348,8 +348,8 @@ export default function FAQPage() {
                    className="cursor-pointer"
                    onClick={() => toggleFaq(`faq-${index}`)}
                  >
-                   <div className="flex items-center justify-between">
-                     <CardTitle className="text-lg group-hover:text-[#ff6600] transition-colors duration-300">{faq.question}</CardTitle>
+                   <div className="flex items-center justify-between gap-2">
+                     <CardTitle className="text-lg min-w-0 break-words group-hover:text-[#ff6600] transition-colors duration-300">{faq.question}</CardTitle>
                      {expandedFaq === `faq-${index}` ? (
                        <ChevronUp className="h-5 w-5 text-[#ff6600] animate-bounce" />
                      ) : (
@@ -373,7 +373,7 @@ export default function FAQPage() {
            <p className="text-xl mb-6 opacity-90 hover:opacity-100 transition-opacity duration-300">
              Notre équipe support est là pour vous aider
            </p>
-                       <div className="flex flex-col sm:flex-row gap-4 justify-center">
+                       <div className="flex flex-col sm:flex-row flex-wrap gap-4 justify-center">
               <Button 
                 variant="secondary" 
                 size="lg"

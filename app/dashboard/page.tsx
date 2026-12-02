@@ -7428,15 +7428,15 @@ Pro Booster - Votre marketplace de confiance
     <div className="min-h-screen bg-gradient-to-br from-orange-50 via-white to-red-50">
       {/* Header */}
       <div className="bg-white shadow-sm border-b">
-        <div className="max-w-7xl mx-auto px-6 py-4">
-          <div className="flex items-center justify-between">
-            <div className="flex items-center space-x-4">
-              <div className="w-10 h-10 bg-gradient-to-r from-orange-500 to-red-500 rounded-lg flex items-center justify-center relative">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 py-4">
+          <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+            <div className="flex items-center space-x-4 min-w-0">
+              <div className="w-10 h-10 bg-gradient-to-r from-orange-500 to-red-500 rounded-lg flex items-center justify-center relative shrink-0">
                 <User className="w-6 h-6 text-white" />
                 <div className="absolute -bottom-1 -right-1 w-3 h-3 bg-green-500 border-2 border-white rounded-full"></div>
               </div>
-              <div>
-                <h1 className="text-2xl font-bold text-gray-900">Tableau de Bord</h1>
+              <div className="min-w-0">
+                <h1 className="text-xl sm:text-2xl font-bold text-gray-900">Tableau de Bord</h1>
                 <p className="text-sm text-gray-600">Gérez vos commandes, points et interactions</p>
                 <div className="flex items-center space-x-2 mt-1">
                   <div className="w-2 h-2 bg-green-500 rounded-full"></div>
@@ -7446,7 +7446,7 @@ Pro Booster - Votre marketplace de confiance
                     </div>
               </div>
             </div>
-            <div className="flex items-center space-x-4">
+            <div className="flex flex-wrap items-center gap-2 sm:gap-4">
               {/* Bouton Notifications avec indicateur et menu déroulant */}
               <div className="relative">
                 <Button 
@@ -7466,7 +7466,7 @@ Pro Booster - Votre marketplace de confiance
                 
                 {/* Menu déroulant des notifications */}
                 {showNotificationsDropdown && (
-                  <div className="absolute right-0 top-full mt-2 w-80 bg-white rounded-lg shadow-lg border border-gray-200 z-[9999] notifications-dropdown max-h-[70vh] flex flex-col">
+                  <div className="absolute left-0 right-auto top-full mt-2 w-80 max-w-[calc(100vw-2rem)] bg-white rounded-lg shadow-lg border border-gray-200 z-[9999] notifications-dropdown max-h-[70vh] flex flex-col sm:left-auto sm:right-0">
                     <div className="p-4 border-b border-gray-200">
                       <div className="flex items-center justify-between">
                         <h3 className="font-semibold text-gray-900">Notifications</h3>
@@ -7582,13 +7582,13 @@ Pro Booster - Votre marketplace de confiance
       </div>
 
       {/* Main Content */}
-      <div className="max-w-7xl mx-auto px-6 py-8">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 py-8">
         <div className="mb-4">
           <EditableMessagesBanner location="dashboard_client" />
         </div>
-        <div className="flex gap-8">
+        <div className="flex flex-col gap-6 lg:flex-row lg:gap-8">
           {/* Navigation Latérale */}
-          <div className="w-80 flex-shrink-0">
+          <div className="w-full lg:w-80 lg:flex-shrink-0">
             <div className="space-y-6">
               {/* Profil utilisateur */}
               <Card>
@@ -8007,7 +8007,7 @@ Pro Booster - Votre marketplace de confiance
                   {/* Commandes récentes */}
                   <Card>
                     <CardHeader>
-                      <CardTitle className="flex items-center justify-between">
+                      <CardTitle className="flex flex-wrap items-center justify-between gap-2">
                         <span className="flex items-center space-x-2">
                           <Package className="w-5 h-5 text-blue-600" />
                           <span>Commandes Récentes</span>
@@ -8063,7 +8063,7 @@ Pro Booster - Votre marketplace de confiance
                   {/* Vendeurs favoris */}
                   <Card>
                     <CardHeader>
-                      <CardTitle className="flex items-center justify-between">
+                      <CardTitle className="flex flex-wrap items-center justify-between gap-2">
                         <span className="flex items-center space-x-2">
                           <Heart className="w-5 h-5 text-red-600" />
                           <span>Vendeurs Favoris</span>
@@ -8189,7 +8189,7 @@ Pro Booster - Votre marketplace de confiance
                 {/* Filtres et recherche */}
                 <Card>
                   <CardHeader>
-                    <CardTitle className="flex items-center justify-between">
+                    <CardTitle className="flex flex-wrap items-center justify-between gap-2">
                       <span>Mes Commandes</span>
                       <div className="flex items-center space-x-2">
                         <Button 
@@ -8550,7 +8550,7 @@ Pro Booster - Votre marketplace de confiance
                 {/* Section CHAT - Interface moderne et stylée */}
                 <Card className="border-0 shadow-lg bg-white">
                   <CardHeader className="pb-4">
-                    <CardTitle className="flex items-center justify-between">
+                    <CardTitle className="flex flex-wrap items-center justify-between gap-2">
                       <div className="flex items-center space-x-3">
                         <MessageCircle className="w-6 h-6 text-orange-600" />
                         <span className="text-xl font-bold text-gray-900">Messages</span>
@@ -10117,7 +10117,7 @@ Pro Booster - Votre marketplace de confiance
                 {/* Solde principal des points */}
                 <Card className="bg-gradient-to-br from-green-50 to-green-100 border-green-200">
                   <CardHeader>
-                    <CardTitle className="flex items-center justify-between">
+                    <CardTitle className="flex flex-wrap items-center justify-between gap-2">
                       <span className="text-green-800">Solde des Points</span>
                       {isPointsFrozen && (
                         <Badge className="bg-gray-200 text-gray-800 border border-gray-300">
@@ -10249,7 +10249,7 @@ Pro Booster - Votre marketplace de confiance
                 {/* Historique des transactions */}
                 <Card>
                   <CardHeader>
-                    <CardTitle className="flex items-center justify-between">
+                    <CardTitle className="flex flex-wrap items-center justify-between gap-2">
                       <span>Historique des Transactions</span>
                       <Button 
                         variant="outline" 
@@ -10641,7 +10641,7 @@ Pro Booster - Votre marketplace de confiance
                 {/* Informations personnelles */}
                 <Card>
                   <CardHeader>
-                    <CardTitle className="flex items-center justify-between">
+                    <CardTitle className="flex flex-wrap items-center justify-between gap-2">
                       <span>Informations Personnelles</span>
                       <Button 
                         variant="outline" 
@@ -11096,7 +11096,7 @@ Pro Booster - Votre marketplace de confiance
                 {/* En-tête de la messagerie */}
                 <Card className="bg-gradient-to-br from-blue-50 to-blue-100 border-blue-200">
                   <CardHeader>
-                    <CardTitle className="flex items-center justify-between">
+                    <CardTitle className="flex flex-wrap items-center justify-between gap-2">
                       <div className="flex items-center space-x-2">
                         <Mail className="w-6 h-6 text-blue-600" />
                         <span className="text-blue-800">Messagerie Interne</span>
@@ -12017,7 +12017,7 @@ Pro Booster - Votre marketplace de confiance
                     {/* Filtres et contrôles */}
                     <Card>
                   <CardHeader>
-                    <CardTitle className="flex items-center justify-between">
+                    <CardTitle className="flex flex-wrap items-center justify-between gap-2">
                       <span className="flex items-center space-x-2">
                         <Sparkles className="w-5 h-5 text-purple-600" />
                         <span>Recommandations IA</span>
@@ -12061,7 +12061,7 @@ Pro Booster - Votre marketplace de confiance
                     {(aiRecommendationFilter === 'all' || aiRecommendationFilter === 'products') && (
                       <Card>
                     <CardHeader>
-                      <CardTitle className="flex items-center justify-between">
+                      <CardTitle className="flex flex-wrap items-center justify-between gap-2">
                         <div className="flex items-center space-x-2">
                           <Package className="w-5 h-5 text-blue-600" />
                           <span>Produits Recommandés pour Vous</span>
@@ -12129,7 +12129,7 @@ Pro Booster - Votre marketplace de confiance
                     {(aiRecommendationFilter === 'all' || aiRecommendationFilter === 'sellers') && (
                       <Card>
                     <CardHeader>
-                      <CardTitle className="flex items-center justify-between">
+                      <CardTitle className="flex flex-wrap items-center justify-between gap-2">
                         <div className="flex items-center space-x-2">
                           <Users className="w-5 h-5 text-green-600" />
                           <span>Vendeurs Recommandés</span>
@@ -12461,7 +12461,7 @@ Pro Booster - Votre marketplace de confiance
                     {/* Filtres et recherche */}
                     <Card>
                       <CardHeader>
-                        <CardTitle className="flex items-center justify-between">
+                        <CardTitle className="flex flex-wrap items-center justify-between gap-2">
                           <span className="flex items-center space-x-2">
                             <Tag className="w-5 h-5 text-orange-600" />
                             <span>Offres Promotionnelles</span>
@@ -12512,7 +12512,7 @@ Pro Booster - Votre marketplace de confiance
               <div className="space-y-6">
                 <Card className="shadow-sm">
                   <CardHeader>
-                    <CardTitle className="flex items-center justify-between">
+                    <CardTitle className="flex flex-wrap items-center justify-between gap-2">
                       <span className="flex items-center gap-2">
                         <Bell className="w-5 h-5 text-[#ff6600]" />
                         Notifications
@@ -12721,7 +12721,7 @@ Pro Booster - Votre marketplace de confiance
                 {/* Contrôles et filtres */}
                 <Card>
                   <CardHeader>
-                    <CardTitle className="flex items-center justify-between">
+                    <CardTitle className="flex flex-wrap items-center justify-between gap-2">
                       <span className="flex items-center space-x-2">
                         <Bell className="w-5 h-5 text-blue-600" />
                         <span>Gestion des Notifications</span>
@@ -13388,7 +13388,7 @@ Pro Booster - Votre marketplace de confiance
                         {/* Thème */}
                         <div className="space-y-2">
                           <Label htmlFor="theme">Thème</Label>
-                          <div className="grid grid-cols-3 gap-4">
+                          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
                             <div className="space-y-2">
                               <div className={`w-full h-20 bg-white dark:bg-slate-900/60 border-2 rounded-lg flex items-center justify-center cursor-pointer transition-all ${
                                 selectedTheme === 'light' ? 'border-orange-500 bg-orange-50' : 'border-gray-300'
@@ -15571,7 +15571,7 @@ Pro Booster - Votre marketplace de confiance
                     
                     {/* Menu de partage moderne */}
                     {showShareMenu && (
-                      <div className="absolute bottom-full left-0 mb-2 w-64 bg-white rounded-lg shadow-xl border border-gray-200 z-50">
+                      <div className="absolute bottom-full left-0 mb-2 w-64 max-w-[calc(100vw-2rem)] bg-white rounded-lg shadow-xl border border-gray-200 z-50">
                         <div className="p-3 border-b border-gray-100">
                           <h4 className="text-sm font-medium text-gray-900">Partager cette commande</h4>
                         </div>

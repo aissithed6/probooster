@@ -206,7 +206,7 @@ export default function SupportPage() {
     <div className="min-h-screen bg-gradient-to-br from-gray-50 via-white to-gray-100">
 
       {/* Enhanced Hero Section */}
-      <section className="py-20 bg-gradient-to-br from-orange-50 via-white to-yellow-50 relative overflow-hidden">
+      <section className="py-12 sm:py-20 bg-gradient-to-br from-orange-50 via-white to-yellow-50 relative overflow-hidden">
         {/* Animated Background Elements */}
         <div className="absolute inset-0">
           <div className="absolute top-20 left-20 w-32 h-32 bg-orange-200 rounded-full opacity-20 animate-pulse"></div>
@@ -215,16 +215,16 @@ export default function SupportPage() {
         </div>
         
         <div className="container mx-auto px-4 text-center relative z-10">
-          <div className="inline-flex items-center space-x-2 bg-gradient-to-r from-[#ff6600] to-orange-500 text-white px-6 py-3 rounded-full mb-6 animate-fade-in-up">
+          <div className="inline-flex flex-wrap items-center justify-center gap-2 max-w-full bg-gradient-to-r from-[#ff6600] to-orange-500 text-white px-6 py-3 rounded-full mb-6 animate-fade-in-up">
             <Headphones className="h-5 w-5 animate-pulse" />
             <span className="font-semibold text-lg">Support Probooster</span>
             <Headphones className="h-5 w-5 animate-pulse delay-300" />
           </div>
           
-          <h1 className="text-6xl font-bold text-gray-900 mb-6 animate-fade-in-up animation-delay-200">
+          <h1 className="text-3xl sm:text-4xl md:text-6xl font-bold text-gray-900 mb-6 animate-fade-in-up animation-delay-200">
             Nous sommes là pour <span className="text-[#ff6600] animate-pulse">vous aider</span>
           </h1>
-          <p className="text-2xl text-gray-600 max-w-4xl mx-auto mb-8 animate-fade-in-up animation-delay-400 leading-relaxed">
+          <p className="text-lg sm:text-2xl text-gray-600 max-w-4xl mx-auto mb-8 animate-fade-in-up animation-delay-400 leading-relaxed">
             Notre équipe de support est disponible 24h/24 et 7j/7 pour répondre à toutes vos questions 
             et vous accompagner dans votre expérience Probooster
           </p>
@@ -258,15 +258,15 @@ export default function SupportPage() {
       </section>
 
       {/* Contact Methods Section */}
-      <section id="contact" className="py-20 bg-gradient-to-b from-gray-50 to-white">
+      <section id="contact" className="py-12 sm:py-20 bg-gradient-to-b from-gray-50 to-white">
         <div className="container mx-auto px-4">
           <div className="text-center mb-16 animate-fade-in-up">
-            <div className="inline-flex items-center space-x-2 bg-gradient-to-r from-[#ff6600] to-orange-500 text-white px-6 py-3 rounded-full mb-6">
+            <div className="inline-flex flex-wrap items-center justify-center gap-2 max-w-full bg-gradient-to-r from-[#ff6600] to-orange-500 text-white px-6 py-3 rounded-full mb-6">
               <MessageSquare className="h-5 w-5 animate-pulse" />
               <span className="font-semibold text-lg">Moyens de Contact</span>
               <MessageSquare className="h-5 w-5 animate-pulse delay-300" />
             </div>
-            <h2 className="text-5xl font-bold text-gray-900 mb-6">
+            <h2 className="text-2xl sm:text-3xl md:text-5xl font-bold text-gray-900 mb-6">
               Contactez-nous <span className="text-[#ff6600] animate-pulse">facilement</span>
             </h2>
             <p className="text-xl text-gray-600 max-w-3xl mx-auto">
@@ -359,15 +359,15 @@ export default function SupportPage() {
       </section>
 
       {/* FAQ Section */}
-      <section id="faq" className="py-20 bg-gradient-to-b from-white to-gray-50">
+      <section id="faq" className="py-12 sm:py-20 bg-gradient-to-b from-white to-gray-50">
         <div className="container mx-auto px-4">
           <div className="text-center mb-16 animate-fade-in-up">
-            <div className="inline-flex items-center space-x-2 bg-gradient-to-r from-[#ff6600] to-orange-500 text-white px-6 py-3 rounded-full mb-6">
+            <div className="inline-flex flex-wrap items-center justify-center gap-2 max-w-full bg-gradient-to-r from-[#ff6600] to-orange-500 text-white px-6 py-3 rounded-full mb-6">
               <HelpCircle className="h-5 w-5 animate-pulse" />
               <span className="font-semibold text-lg">Questions Fréquentes</span>
               <HelpCircle className="h-5 w-5 animate-pulse delay-300" />
             </div>
-            <h2 className="text-5xl font-bold text-gray-900 mb-6">
+            <h2 className="text-2xl sm:text-3xl md:text-5xl font-bold text-gray-900 mb-6">
               FAQ <span className="text-[#ff6600] animate-pulse">Probooster</span>
             </h2>
             <p className="text-xl text-gray-600 max-w-3xl mx-auto">
@@ -419,11 +419,11 @@ export default function SupportPage() {
               ].map((category, catIndex) => (
                 <Card key={catIndex} className="border-0 shadow-lg hover:shadow-xl transition-all duration-300 bg-white">
                   <CardHeader>
-                    <div className="flex items-center space-x-3">
-                      <div className={`w-12 h-12 bg-gradient-to-r ${category.color} rounded-full flex items-center justify-center`}>
+                    <div className="flex items-center space-x-3 min-w-0">
+                      <div className={`w-12 h-12 flex-shrink-0 bg-gradient-to-r ${category.color} rounded-full flex items-center justify-center`}>
                         <category.icon className="h-6 w-6 text-white" />
                       </div>
-                      <CardTitle className="text-xl font-bold">{category.category}</CardTitle>
+                      <CardTitle className="text-xl font-bold min-w-0 break-words">{category.category}</CardTitle>
                     </div>
                   </CardHeader>
                   <CardContent>
@@ -483,11 +483,11 @@ export default function SupportPage() {
               ].map((category, catIndex) => (
                 <Card key={catIndex} className="border-0 shadow-lg hover:shadow-xl transition-all duration-300 bg-white">
                   <CardHeader>
-                    <div className="flex items-center space-x-3">
-                      <div className={`w-12 h-12 bg-gradient-to-r ${category.color} rounded-full flex items-center justify-center`}>
+                    <div className="flex items-center space-x-3 min-w-0">
+                      <div className={`w-12 h-12 flex-shrink-0 bg-gradient-to-r ${category.color} rounded-full flex items-center justify-center`}>
                         <category.icon className="h-6 w-6 text-white" />
                       </div>
-                      <CardTitle className="text-xl font-bold">{category.category}</CardTitle>
+                      <CardTitle className="text-xl font-bold min-w-0 break-words">{category.category}</CardTitle>
                     </div>
                   </CardHeader>
                   <CardContent>
@@ -508,16 +508,16 @@ export default function SupportPage() {
       </section>
 
       {/* Contact Form Section */}
-      <section className="py-20 bg-gradient-to-b from-gray-50 to-white">
+      <section className="py-12 sm:py-20 bg-gradient-to-b from-gray-50 to-white">
         <div className="container mx-auto px-4">
           <div className="max-w-4xl mx-auto">
             <div className="text-center mb-16 animate-fade-in-up">
-              <div className="inline-flex items-center space-x-2 bg-gradient-to-r from-[#ff6600] to-orange-500 text-white px-6 py-3 rounded-full mb-6">
+              <div className="inline-flex flex-wrap items-center justify-center gap-2 max-w-full bg-gradient-to-r from-[#ff6600] to-orange-500 text-white px-6 py-3 rounded-full mb-6">
                 <MessageSquare className="h-5 w-5 animate-pulse" />
                 <span className="font-semibold text-lg">Formulaire de Contact</span>
                 <MessageSquare className="h-5 w-5 animate-pulse delay-300" />
               </div>
-              <h2 className="text-5xl font-bold text-gray-900 mb-6">
+              <h2 className="text-2xl sm:text-3xl md:text-5xl font-bold text-gray-900 mb-6">
                 Envoyez-nous un <span className="text-[#ff6600] animate-pulse">message</span>
               </h2>
               <p className="text-xl text-gray-600 max-w-2xl mx-auto">
@@ -528,8 +528,8 @@ export default function SupportPage() {
             <div className="grid lg:grid-cols-2 gap-12 animate-fade-in-up animation-delay-800">
               <div className="space-y-8">
                 <div>
-                  <h3 className="text-3xl font-bold text-gray-900 mb-6 flex items-center">
-                    <LifeBuoy className="h-8 w-8 text-[#ff6600] mr-3" />
+                  <h3 className="text-2xl sm:text-3xl font-bold text-gray-900 mb-6 flex flex-wrap items-center gap-3">
+                    <LifeBuoy className="h-8 w-8 text-[#ff6600] flex-shrink-0" />
                     Informations de Contact
                   </h3>
                   <p className="text-lg text-gray-600 mb-8">
@@ -538,39 +538,39 @@ export default function SupportPage() {
                 </div>
                 
                 <div className="space-y-6">
-                  <div className="flex items-start space-x-4 p-4 bg-gradient-to-r from-orange-50 to-yellow-50 rounded-xl border border-orange-200 hover:shadow-lg transition-all duration-300 cursor-pointer group">
-                    <div className="w-12 h-12 bg-gradient-to-r from-[#ff6600] to-orange-500 rounded-full flex items-center justify-center group-hover:scale-110 transition-transform duration-300">
+                  <div className="flex items-start gap-4 p-4 bg-gradient-to-r from-orange-50 to-yellow-50 rounded-xl border border-orange-200 hover:shadow-lg transition-all duration-300 cursor-pointer group">
+                    <div className="w-12 h-12 flex-shrink-0 bg-gradient-to-r from-[#ff6600] to-orange-500 rounded-full flex items-center justify-center group-hover:scale-110 transition-transform duration-300">
                       <Phone className="h-6 w-6 text-white" />
                     </div>
-                    <div>
+                    <div className="min-w-0">
                       <h4 className="font-semibold text-lg text-gray-900 mb-2">Téléphone</h4>
-                      <Link href="tel:+22991505757" className="text-gray-600 hover:text-[#ff6600] transition-colors duration-300">
+                      <Link href="tel:+22991505757" className="text-gray-600 hover:text-[#ff6600] transition-colors duration-300 break-anywhere">
                         +229 91 50 57 57
                       </Link>
                       <p className="text-sm text-gray-500">24h/24, 7j/7</p>
                     </div>
                   </div>
                   
-                  <div className="flex items-start space-x-4 p-4 bg-gradient-to-r from-blue-50 to-purple-50 rounded-xl border border-blue-200 hover:shadow-lg transition-all duration-300 cursor-pointer group">
-                    <div className="w-12 h-12 bg-gradient-to-r from-blue-500 to-purple-600 rounded-full flex items-center justify-center group-hover:scale-110 transition-transform duration-300">
+                  <div className="flex items-start gap-4 p-4 bg-gradient-to-r from-blue-50 to-purple-50 rounded-xl border border-blue-200 hover:shadow-lg transition-all duration-300 cursor-pointer group">
+                    <div className="w-12 h-12 flex-shrink-0 bg-gradient-to-r from-blue-500 to-purple-600 rounded-full flex items-center justify-center group-hover:scale-110 transition-transform duration-300">
                       <Mail className="h-6 w-6 text-white" />
                     </div>
-                    <div>
+                    <div className="min-w-0">
                       <h4 className="font-semibold text-lg text-gray-900 mb-2">Email</h4>
-                      <Link href="mailto:support@probooster.online" className="text-gray-600 hover:text-blue-600 transition-colors duration-300">
+                      <Link href="mailto:support@probooster.online" className="text-gray-600 hover:text-blue-600 transition-colors duration-300 break-anywhere">
                         support@probooster.online
                       </Link>
                       <p className="text-sm text-gray-500">Réponse sous 2h</p>
                     </div>
                   </div>
                   
-                  <div className="flex items-start space-x-4 p-4 bg-gradient-to-r from-green-50 to-emerald-50 rounded-xl border border-green-200 hover:shadow-lg transition-all duration-300 cursor-pointer group">
-                    <div className="w-12 h-12 bg-gradient-to-r from-green-500 to-emerald-600 rounded-full flex items-center justify-center group-hover:scale-110 transition-transform duration-300">
+                  <div className="flex items-start gap-4 p-4 bg-gradient-to-r from-green-50 to-emerald-50 rounded-xl border border-green-200 hover:shadow-lg transition-all duration-300 cursor-pointer group">
+                    <div className="w-12 h-12 flex-shrink-0 bg-gradient-to-r from-green-500 to-emerald-600 rounded-full flex items-center justify-center group-hover:scale-110 transition-transform duration-300">
                       <Globe className="h-6 w-6 text-white" />
                     </div>
-                    <div>
+                    <div className="min-w-0">
                       <h4 className="font-semibold text-lg text-gray-900 mb-2">Site Web</h4>
-                      <Link href="https://probooster.online" target="_blank" rel="noopener noreferrer" className="text-gray-600 hover:text-green-600 transition-colors duration-300">
+                      <Link href="https://probooster.online" target="_blank" rel="noopener noreferrer" className="text-gray-600 hover:text-green-600 transition-colors duration-300 break-anywhere">
                         https://probooster.online
                       </Link>
                       <p className="text-sm text-gray-500">Support 24h/24</p>
@@ -642,15 +642,15 @@ export default function SupportPage() {
       </section>
 
       {/* Resources Section */}
-      <section className="py-20 bg-gradient-to-b from-white to-gray-50">
+      <section className="py-12 sm:py-20 bg-gradient-to-b from-white to-gray-50">
         <div className="container mx-auto px-4">
           <div className="text-center mb-16 animate-fade-in-up">
-            <div className="inline-flex items-center space-x-2 bg-gradient-to-r from-[#ff6600] to-orange-500 text-white px-6 py-3 rounded-full mb-6">
+            <div className="inline-flex flex-wrap items-center justify-center gap-2 max-w-full bg-gradient-to-r from-[#ff6600] to-orange-500 text-white px-6 py-3 rounded-full mb-6">
               <BookOpen className="h-5 w-5 animate-pulse" />
               <span className="font-semibold text-lg">Ressources Utiles</span>
               <BookOpen className="h-5 w-5 animate-pulse delay-300" />
             </div>
-            <h2 className="text-5xl font-bold text-gray-900 mb-6">
+            <h2 className="text-2xl sm:text-3xl md:text-5xl font-bold text-gray-900 mb-6">
               Centre de <span className="text-[#ff6600] animate-pulse">Ressources</span>
             </h2>
             <p className="text-xl text-gray-600 max-w-3xl mx-auto">
@@ -741,7 +741,7 @@ export default function SupportPage() {
       </section>
 
             {/* CTA Section */}
-      <section className="py-20 bg-gradient-to-r from-[#ff6600] to-orange-500 relative overflow-hidden">
+      <section className="py-12 sm:py-20 bg-gradient-to-r from-[#ff6600] to-orange-500 relative overflow-hidden">
         {/* Animated Background Elements */}
         <div className="absolute inset-0">
           <div className="absolute top-10 left-10 w-20 h-20 bg-white/10 rounded-full animate-pulse"></div>
@@ -750,7 +750,7 @@ export default function SupportPage() {
         </div>
         
         <div className="container mx-auto px-4 text-center relative z-10">
-          <h2 className="text-5xl font-bold text-white mb-6 animate-fade-in-up">
+          <h2 className="text-2xl sm:text-3xl md:text-5xl font-bold text-white mb-6 animate-fade-in-up">
             Besoin d'aide <span className="animate-pulse">immédiate</span> ?
           </h2>
           <p className="text-xl text-orange-100 mb-8 max-w-3xl mx-auto animate-fade-in-up animation-delay-200 leading-relaxed">

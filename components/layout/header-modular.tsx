@@ -36,7 +36,7 @@ import MobileMenu from "./mobile-menu"
 import MobileBottomNav from "./mobile-bottom-nav"
 
 const renderGuestActions = () => (
-  <div className="flex items-center space-x-3">
+  <div className="hidden items-center space-x-2 md:flex md:space-x-3">
     <Link
       href="/auth/login"
       className="px-4 py-2 rounded-full text-sm font-semibold bg-white text-[#ff6600] shadow-sm hover:bg-orange-50 transition-colors"
@@ -1144,30 +1144,28 @@ export default function HeaderModular({
 
   return (
     <header className="bg-[#535455] text-white fixed-header">
-      <div className="container mx-auto px-4">
-        <div className="flex items-center justify-between py-4">
-          <Link href="/" className="flex items-center space-x-2">
+      <div className="container mx-auto px-3 sm:px-4">
+        <div className="flex min-h-[40px] items-center justify-between gap-2 py-2 md:min-h-[50px] md:py-3">
+          <Link href="/" className="flex min-w-0 items-center space-x-2">
             {canUseNextImageForLogo ? (
               <Image
                 src={resolvedLogoSrc}
                 alt={`${resolvedSiteName} Logo`}
                 width={120}
                 height={40}
-                className="w-[120px] h-[40px]"
-                style={{ width: "120px", height: "40px" }}
+                className="h-8 w-auto max-w-[40vw] object-contain md:h-10 md:max-w-[220px]"
                 priority
               />
             ) : (
               <img
                 src={resolvedLogoSrc || '/images/logo.png'}
                 alt={`${resolvedSiteName} Logo`}
-                className="w-[120px] h-[40px] object-contain"
-                style={{ width: "120px", height: "40px" }}
+                className="h-8 w-auto max-w-[40vw] object-contain md:h-10 md:max-w-[220px]"
               />
             )}
           </Link>
 
-          <div className="mx-6 flex-1 max-w-xl">
+          <div className="mx-2 hidden min-w-0 max-w-xl flex-1 md:block lg:mx-6">
             <div className="relative">
               <Input
                 type="search"
@@ -1187,12 +1185,21 @@ export default function HeaderModular({
             </div>
           </div>
 
-          <div className="flex items-center space-x-3 md:space-x-4">
+          <div className="flex shrink-0 items-center space-x-1 sm:space-x-2 md:space-x-4">
+            {/* Recherche mobile : ouvre la boutique */}
+            <Link
+              href="/products"
+              className="md:hidden flex h-9 w-9 items-center justify-center rounded-full text-white transition-colors hover:bg-white/10"
+              aria-label="Rechercher"
+            >
+              <Search className="h-5 w-5" />
+            </Link>
+
             {/* Bouton hamburger mobile */}
             <button
               type="button"
               onClick={() => setIsMobileMenuOpen((prev) => !prev)}
-              className="md:hidden p-2 text-white hover:text-orange-200 transition-colors"
+              className="md:hidden flex h-9 w-9 items-center justify-center rounded-full text-white transition-colors hover:bg-white/10"
               aria-label="Ouvrir le menu"
             >
               <Menu className="w-6 h-6" />
@@ -1203,7 +1210,7 @@ export default function HeaderModular({
             ) : resolvedLoggedIn ? (
               <>
                 <Select value={selectedCurrency} onValueChange={setSelectedCurrency}>
-                  <SelectTrigger className="w-24 rounded-full border-gray-500 bg-gray-600 px-3 py-2 text-white">
+                  <SelectTrigger className="hidden w-24 rounded-full border-gray-500 bg-gray-600 px-3 py-2 text-white md:flex">
                     <SelectValue />
                     <ChevronDown className="ml-1 h-4 w-4" />
                   </SelectTrigger>
@@ -1216,7 +1223,7 @@ export default function HeaderModular({
 
                 <Dialog>
                   <DialogTrigger asChild>
-                    <div className="flex cursor-pointer items-center space-x-2 rounded-lg bg-gray-600 px-3 py-2 text-sm hover:bg-gray-500 transition-colors duration-300">
+                    <div className="hidden cursor-pointer items-center space-x-2 rounded-lg bg-gray-600 px-3 py-2 text-sm hover:bg-gray-500 transition-colors duration-300 lg:flex">
                       <div className="relative flex h-7 w-7 items-center justify-center">
                         <div className="absolute left-0 flex h-5 w-5 items-center justify-center rounded-full bg-gradient-to-br from-yellow-400 to-yellow-600 text-xs font-bold text-yellow-900 shadow-lg">
                           1
@@ -1472,7 +1479,7 @@ export default function HeaderModular({
                   }}
                 >
                   <DialogTrigger asChild>
-                    <Button variant="ghost" size="icon" className="group relative rounded-full text-white transition-all duration-300 hover:scale-110 hover:bg-[#ff6600] hover:text-white hover:shadow-lg">
+                    <Button variant="ghost" size="icon" className="hidden md:inline-flex group relative rounded-full text-white transition-all duration-300 hover:scale-110 hover:bg-[#ff6600] hover:text-white hover:shadow-lg">
                       <Heart className="h-5 w-5 text-red-500 transition-all duration-300 group-hover:scale-110 group-hover:animate-pulse" />
                       {wishlistItems > 0 && (
                         <Badge className="absolute -top-2 -right-2 flex h-5 w-5 items-center justify-center rounded-full bg-[#ff6600] p-0 text-xs animate-bounce">
@@ -1519,7 +1526,7 @@ export default function HeaderModular({
                   }}
                 >
                   <DialogTrigger asChild>
-                    <Button variant="ghost" size="icon" className="group relative rounded-full text-white transition-all duration-300 hover:scale-110 hover:bg-[#ff6600] hover:text-white hover:shadow-lg">
+                    <Button variant="ghost" size="icon" className="hidden md:inline-flex group relative rounded-full text-white transition-all duration-300 hover:scale-110 hover:bg-[#ff6600] hover:text-white hover:shadow-lg">
                       <BarChart3 className="h-5 w-5 text-blue-400 transition-all duration-300 group-hover:scale-110 group-hover:animate-pulse" />
                       {compareListLength > 0 && (
                         <Badge className="absolute -top-2 -right-2 flex h-5 w-5 items-center justify-center rounded-full bg-blue-500 p-0 text-xs animate-bounce">
@@ -1547,7 +1554,7 @@ export default function HeaderModular({
                   }}
                 >
                   <DialogTrigger asChild>
-                    <Button variant="ghost" size="icon" className="group relative rounded-full text-white transition-all duration-300 hover:scale-110 hover:bg-gradient-to-r hover:from-red-500 hover:to-pink-500 hover:text-white hover:shadow-lg">
+                    <Button variant="ghost" size="icon" className="hidden md:inline-flex group relative rounded-full text-white transition-all duration-300 hover:scale-110 hover:bg-gradient-to-r hover:from-red-500 hover:to-pink-500 hover:text-white hover:shadow-lg">
                       <Truck className="h-5 w-5 text-white transition-transform duration-300 group-hover:scale-110 group-hover:animate-pulse" />
                       <Badge className="absolute -top-2 -right-2 flex h-5 w-5 items-center justify-center rounded-full bg-red-500 p-0 text-xs animate-bounce">
                         <span suppressHydrationWarning>{deliveriesInProgressCount}</span>
@@ -1577,7 +1584,7 @@ export default function HeaderModular({
                   </button>
 
                   {showUserDropdown && (
-                    <div className="absolute right-0 mt-3 w-72 max-h-[75vh] overflow-y-auto rounded-2xl bg-white py-3 pr-1 text-gray-700 shadow-2xl ring-1 ring-black/10 animate-[dropdown-open_160ms_ease-out] origin-top-right z-50">
+                    <div className="absolute right-0 mt-3 w-[min(18rem,calc(100vw-1rem))] max-h-[75vh] overflow-y-auto rounded-2xl bg-white py-3 pr-1 text-gray-700 shadow-2xl ring-1 ring-black/10 animate-[dropdown-open_160ms_ease-out] origin-top-right z-50">
                       {renderUserHeader()}
                       {renderUserMenu()}
                     </div>
@@ -1589,115 +1596,6 @@ export default function HeaderModular({
             )}
           </div>
         </div>
-
-        <nav className="md:hidden border-t border-gray-600 bg-gray-700">
-          <div className="flex items-center justify-center space-x-12 py-4">
-            <Link
-              href="/"
-              className={`flex flex-col items-center space-y-1 transition-colors group ${
-                pathname === '/' ? 'text-[#ff6600]' : 'text-white hover:text-[#ff6600]'
-              }`}
-            >
-              <Home
-                className={`h-6 w-6 transition-transform duration-200 group-hover:scale-110 ${
-                  pathname === '/' ? 'text-[#ff6600]' : ''
-                }`}
-              />
-              <span className="text-xs font-medium">Accueil</span>
-            </Link>
-
-            <Link
-              href="/products"
-              className={`flex flex-col items-center space-y-1 transition-colors group ${
-                pathname === '/products' ? 'text-[#ff6600]' : 'text-white hover:text-[#ff6600]'
-              }`}
-            >
-              <div className="relative">
-                <Lock
-                  className={`h-6 w-6 transition-transform duration-200 group-hover:scale-110 ${
-                    pathname === '/products' ? 'text-[#ff6600]' : ''
-                  }`}
-                />
-              </div>
-              <span className="text-xs font-medium">Boutique</span>
-            </Link>
-
-            <Link
-              href="/categories"
-              className={`flex flex-col items-center space-y-1 transition-colors group ${
-                pathname === '/categories' ? 'text-[#ff6600]' : 'text-white hover:text-[#ff6600]'
-              }`}
-            >
-              <Grid
-                className={`h-6 w-6 transition-transform duration-200 group-hover:scale-110 ${
-                  pathname === '/categories' ? 'text-[#ff6600]' : ''
-                }`}
-              />
-              <span className="text-xs font-medium">Catégories</span>
-            </Link>
-
-            <Link
-              href="/best-sellers"
-              className={`flex flex-col items-center space-y-1 transition-colors group ${
-                pathname === '/best-sellers' ? 'text-[#ff6600]' : 'text-white hover:text-[#ff6600]'
-              }`}
-            >
-              <Flame
-                className={`h-6 w-6 transition-transform duration-200 group-hover:scale-110 ${
-                  pathname === '/best-sellers' ? 'text-[#ff6600]' : ''
-                }`}
-              />
-              <span className="text-xs font-medium">Meilleures ventes</span>
-            </Link>
-
-            <Link
-              href="/new-arrivals"
-              className={`flex flex-col items-center space-y-1 transition-colors group ${
-                pathname === '/new-arrivals' ? 'text-[#ff6600]' : 'text-white hover:text-[#ff6600]'
-              }`}
-            >
-              <Sparkles
-                className={`h-6 w-6 transition-transform duration-200 group-hover:animate-bounce ${
-                  pathname === '/new-arrivals' ? 'text-[#ff6600]' : ''
-                }`}
-              />
-              <span className="text-xs font-medium transition-transform duration-300 group-hover:translate-y-1">
-                Nouveautés
-              </span>
-            </Link>
-
-            <Link
-              href="/sellers"
-              className={`flex flex-col items-center space-y-1 transition-colors group ${
-                pathname === '/sellers' ? 'text-[#ff6600]' : 'text-white hover:text-[#ff6600]'
-              }`}
-            >
-              <div className={`rounded-lg p-2 ${pathname === '/sellers' ? 'bg-[#ff6600]/20' : 'bg-gray-600'}`}>
-                <Store
-                  className={`h-6 w-6 transition-transform duration-200 group-hover:scale-110 ${
-                    pathname === '/sellers' ? 'text-[#ff6600]' : ''
-                  } animate-bounce`}
-                  style={{ animationDuration: '3s', animationIterationCount: 'infinite' }}
-                />
-              </div>
-              <span className="text-xs font-medium">Vendeurs</span>
-            </Link>
-
-            <Link
-              href="/support"
-              className={`flex flex-col items-center space-y-1 transition-colors group ${
-                pathname === '/support' ? 'text-[#ff6600]' : 'text-white hover:text-[#ff6600]'
-              }`}
-            >
-              <Headphones
-                className={`h-6 w-6 transition-transform duration-200 group-hover:scale-110 ${
-                  pathname === '/support' ? 'text-[#ff6600]' : ''
-                }`}
-              />
-              <span className="text-xs font-medium">Support</span>
-            </Link>
-          </div>
-        </nav>
       </div>
 
       {/* Menu mobile (drawer) */}
