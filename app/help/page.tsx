@@ -50,6 +50,7 @@ import { ChatService } from "@/lib/services/chat-service"
 import { toast } from "react-hot-toast"
 import Link from "next/link"
 import { VideoTutorialsModal } from "@/components/support/VideoTutorialsModal"
+import AutoScrollRail from "@/components/ui/auto-scroll-rail"
 
 const ICON_MAP: Record<string, any> = {
   HelpCircle,
@@ -274,8 +275,8 @@ export default function HelpCenterPage() {
   }
 
   return (
-    <div className="min-h-screen bg-gradient-to-b from-gray-50 to-white">
-      <div className="container mx-auto px-4 py-8">
+    <div className="help-center-page bg-gradient-to-b from-gray-50 to-white">
+      <div className="container mx-auto px-4 pt-8 pb-3 sm:py-8">
         {/* Header */}
         <div className="text-center mb-12">
                      <div className="inline-flex items-center space-x-2 bg-gradient-to-r from-[#ff6600] to-orange-500 text-white px-6 py-3 rounded-full mb-6 animate-fade-in-up">
@@ -328,11 +329,15 @@ export default function HelpCenterPage() {
         </div>
 
         {/* Help Channels */}
-        <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6 mb-12 animate-fade-in-up animation-delay-800">
+        <AutoScrollRail
+          ariaLabel="Canaux de contact du centre d’aide"
+          className="auto-scroll-rail--visible-scrollbar grid grid-cols-1 gap-4 mb-6 animate-fade-in-up animation-delay-800 sm:mb-12 md:grid-cols-2 lg:grid-cols-4"
+          itemClassName="help-channel-card"
+        >
           {helpChannels.map((channel, index) => (
             <Card 
               key={index} 
-              className="border-0 shadow-lg hover:shadow-xl transition-all duration-300 transform hover:-translate-y-1 cursor-pointer group"
+              className="help-channel-card-content border-0 shadow-lg hover:shadow-xl transition-all duration-300 transform hover:-translate-y-1 cursor-pointer group"
               onClick={channel.action}
             >
               <CardHeader className="text-center">
@@ -353,28 +358,28 @@ export default function HelpCenterPage() {
               </CardContent>
             </Card>
           ))}
-        </div>
+        </AutoScrollRail>
 
         {/* Categories */}
-        <div className="mb-12">
+        <div className="help-category-section mb-12">
           <h2 className="text-3xl font-bold text-gray-900 mb-8 text-center hover:text-[#ff6600] transition-colors duration-300">Catégories d'aide</h2>
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <div className="help-category-grid grid grid-cols-2 gap-3 md:grid-cols-2 lg:grid-cols-3 lg:gap-6">
             {categories.map((category, index) => {
               const Icon = ICON_MAP[category.icon] || HelpCircle
               return (
                 <Card 
                   key={category.id}
-                  className={`border-0 shadow-lg hover:shadow-xl transition-all duration-300 transform hover:-translate-y-1 cursor-pointer group ${
+                  className={`help-category-card border-0 shadow-lg hover:shadow-xl transition-all duration-300 transform hover:-translate-y-1 cursor-pointer group ${
                     activeCategory === category.id ? 'ring-2 ring-[#ff6600]' : ''
                   }`}
                   onClick={() => setActiveCategory(category.id)}
                 >
                   <CardHeader>
-                    <div className="flex items-center space-x-4">
+                    <div className="help-category-content flex items-center space-x-4">
                       <div className={`w-12 h-12 bg-gradient-to-r ${category.color} rounded-lg flex items-center justify-center group-hover:scale-110 transition-transform duration-300 animate-float`} style={{ animationDelay: `${index * 0.2}s` }}>
                         <Icon className="h-6 w-6 text-white group-hover:animate-bounce" />
                       </div>
-                      <div>
+                      <div className="min-w-0">
                         <CardTitle className="text-lg group-hover:text-[#ff6600] transition-colors duration-300">{category.name}</CardTitle>
                         <p className="text-gray-600 text-sm group-hover:text-gray-800 transition-colors duration-300">{category.articles_count} articles</p>
                       </div>
@@ -387,7 +392,7 @@ export default function HelpCenterPage() {
         </div>
 
         {/* Popular Articles or Category Articles */}
-        <div className="mb-12">
+        <div className="help-popular-section mb-12">
           <h2 className="text-3xl font-bold text-gray-900 mb-8 text-center hover:text-[#ff6600] transition-colors duration-300">
             {activeCategory === 'all' ? "Articles populaires" : `Articles : ${categories.find(c => c.id === activeCategory)?.name}`}
           </h2>
@@ -397,11 +402,15 @@ export default function HelpCenterPage() {
               <Loader2 className="h-8 w-8 text-[#ff6600] animate-spin" />
             </div>
           ) : (
-            <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+            <AutoScrollRail
+              ariaLabel={activeCategory === "all" ? "Articles populaires" : "Articles de la catégorie"}
+              className="auto-scroll-rail--visible-scrollbar grid grid-cols-1 gap-4 animate-fade-in-up animation-delay-800 md:grid-cols-2 lg:grid-cols-3 lg:gap-6"
+              itemClassName="help-popular-article"
+            >
               {(activeCategory === 'all' ? popularArticles : categoryArticles).map((article, index) => (
                 <Card 
                   key={article.id} 
-                  className="border-0 shadow-lg hover:shadow-xl transition-all duration-300 transform hover:-translate-y-1 cursor-pointer group"
+                  className="help-popular-article-content border-0 shadow-lg hover:shadow-xl transition-all duration-300 transform hover:-translate-y-1 cursor-pointer group"
                   onClick={() => handleOpenArticle(article)}
                 >
                   <CardHeader>
@@ -409,8 +418,8 @@ export default function HelpCenterPage() {
                       <div className="w-10 h-10 bg-gradient-to-r from-[#ff6600] to-orange-500 rounded-lg flex items-center justify-center group-hover:scale-110 transition-transform duration-300 animate-float" style={{ animationDelay: `${index * 0.2}s` }}>
                         <FileText className="h-5 w-5 text-white group-hover:animate-bounce" />
                       </div>
-                      <div className="flex-1">
-                        <CardTitle className="text-base line-clamp-2 group-hover:text-[#ff6600] transition-colors duration-300">{article.title}</CardTitle>
+                      <div className="min-w-0 flex-1">
+                        <CardTitle className="min-w-0 break-words text-base line-clamp-2 group-hover:text-[#ff6600] transition-colors duration-300">{article.title}</CardTitle>
                         <div className="flex items-center space-x-2 mt-2">
                           <div className="flex items-center space-x-1 text-xs text-gray-500 group-hover:text-gray-700 transition-colors duration-300">
                             <TrendingUp className="h-3 w-3 group-hover:animate-pulse" />
@@ -442,11 +451,11 @@ export default function HelpCenterPage() {
                   </CardContent>
                 </Card>
               ))}
-              {activeCategory !== 'all' && categoryArticles.length === 0 && (
-                <div className="col-span-full text-center py-12 text-gray-500">
-                  Aucun article trouvé dans cette catégorie.
-                </div>
-              )}
+            </AutoScrollRail>
+          )}
+          {!isLoadingCategory && activeCategory !== 'all' && categoryArticles.length === 0 && (
+            <div className="py-8 text-center text-sm text-gray-500">
+              Aucun article trouvé dans cette catégorie.
             </div>
           )}
         </div>
@@ -481,16 +490,16 @@ export default function HelpCenterPage() {
         </div>
 
         {/* Contact CTA */}
-        <div className="bg-gradient-to-r from-[#ff6600] to-orange-500 rounded-2xl p-8 text-center text-white mb-12">
+        <div className="help-center-cta bg-gradient-to-r from-[#ff6600] to-orange-500 rounded-2xl p-8 text-center text-white mb-0 sm:mb-12">
           <h2 className="text-3xl font-bold mb-4 hover:text-shimmer transition-all duration-300">Besoin d'aide supplémentaire ?</h2>
           <p className="text-xl mb-6 opacity-90 hover:opacity-100 transition-opacity duration-300">
             Notre équipe d'experts est là pour vous aider 24h/24
           </p>
-          <div className="flex flex-col sm:flex-row flex-wrap gap-4 justify-center">
+          <div className="help-center-cta-actions flex flex-row flex-nowrap gap-2 justify-center">
             <Button 
               variant="secondary" 
               size="lg"
-              className="bg-white text-[#ff6600] hover:bg-gray-100 px-8 py-4 text-lg group transition-all duration-300 hover:scale-105"
+              className="min-w-0 flex-1 bg-white px-2 py-3 text-xs text-[#ff6600] group transition-all duration-300 hover:bg-gray-100 hover:scale-105 sm:flex-none sm:px-8 sm:py-4 sm:text-lg"
               onClick={handleOpenChat}
             >
               <MessageCircle className="mr-2 h-5 w-5 group-hover:animate-bounce" />
@@ -499,7 +508,7 @@ export default function HelpCenterPage() {
             <Button 
               variant="outline" 
               size="lg"
-              className="bg-[#ff6600] border-white text-white hover:bg-white hover:text-[#ff6600] px-8 py-4 text-lg group transition-all duration-300 hover:scale-105"
+              className="min-w-0 flex-1 bg-[#ff6600] border-white px-2 py-3 text-xs text-white group transition-all duration-300 hover:bg-white hover:text-[#ff6600] hover:scale-105 sm:flex-none sm:px-8 sm:py-4 sm:text-lg"
               onClick={() => setIsSupportModalOpen(true)}
             >
               <Mail className="mr-2 h-5 w-5 group-hover:animate-bounce" />

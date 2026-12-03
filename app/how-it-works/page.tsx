@@ -30,6 +30,7 @@ import {
   Rocket
 } from "lucide-react"
 import Link from "next/link"
+import AutoScrollRail from "@/components/ui/auto-scroll-rail"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
 import { Badge } from "@/components/ui/badge"
@@ -78,30 +79,30 @@ export default function HowItWorksPage() {
             et commencer à gagner des points dès aujourd'hui
           </p>
           
-          <div className="flex flex-col sm:flex-row gap-4 justify-center animate-fade-in-up animation-delay-600">
+          <div className="how-works-hero-actions flex flex-row gap-2 sm:gap-4 justify-center animate-fade-in-up animation-delay-600">
             <Button 
               size="lg" 
-              className="bg-gradient-to-r from-[#ff6600] to-orange-500 hover:from-[#e55a00] hover:to-orange-600 text-white px-8 py-4 text-lg group relative overflow-hidden transition-all duration-300 hover:scale-105 hover:shadow-xl" 
+              className="min-w-0 flex-1 justify-center whitespace-normal bg-gradient-to-r from-[#ff6600] to-orange-500 px-2 py-3 text-center text-xs text-white group relative overflow-hidden transition-all duration-300 hover:from-[#e55a00] hover:to-orange-600 hover:scale-105 hover:shadow-xl sm:flex-none sm:px-8 sm:py-4 sm:text-lg"
               asChild
             >
-                              <Link href="#steps" className="flex items-center">
-                  <span className="relative z-10 group-hover:translate-x-1 transition-transform duration-300">Voir les étapes</span>
-                  <ArrowRight className="ml-2 h-5 w-5 group-hover:animate-bounce" />
-                  <div className="absolute inset-0 bg-gradient-to-r from-orange-400 to-red-500 opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
-                </Link>
+              <Link href="#steps" className="flex min-w-0 items-center justify-center">
+                <span className="relative z-10 break-words text-center leading-tight group-hover:translate-x-1 transition-transform duration-300">Voir les étapes</span>
+                <ArrowRight className="ml-1 h-4 w-4 shrink-0 group-hover:animate-bounce sm:ml-2 sm:h-5 sm:w-5" />
+                <div className="absolute inset-0 bg-gradient-to-r from-orange-400 to-red-500 opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+              </Link>
             </Button>
             
             <Button
               size="lg"
               variant="outline"
-              className="border-2 border-[#ff6600] text-[#ff6600] hover:bg-[#ff6600] hover:text-white px-8 py-4 text-lg group relative overflow-hidden transition-all duration-300 hover:scale-105 hover:shadow-xl"
+              className="min-w-0 flex-1 justify-center whitespace-normal border-2 border-[#ff6600] px-2 py-3 text-center text-xs text-[#ff6600] group relative overflow-hidden transition-all duration-300 hover:bg-[#ff6600] hover:text-white hover:scale-105 hover:shadow-xl sm:flex-none sm:px-8 sm:py-4 sm:text-lg"
               asChild
             >
-              <Link href="/auth/register" className="flex items-center">
-                <span className="relative z-10 group-hover:translate-x-1 transition-transform duration-300">Commencer maintenant</span>
-                <TrendingUp className="ml-2 h-5 w-5 group-hover:animate-bounce" />
-            </Link>
-          </Button>
+              <Link href="/auth/register" className="flex min-w-0 items-center justify-center">
+                <span className="relative z-10 break-words text-center leading-tight group-hover:translate-x-1 transition-transform duration-300">Commencer maintenant</span>
+                <TrendingUp className="ml-1 h-4 w-4 shrink-0 group-hover:animate-bounce sm:ml-2 sm:h-5 sm:w-5" />
+              </Link>
+            </Button>
           </div>
         </div>
       </section>
@@ -123,7 +124,11 @@ export default function HowItWorksPage() {
             </p>
           </div>
 
-          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8 animate-fade-in-up animation-delay-800">
+          <AutoScrollRail
+            ariaLabel="Les quatre étapes"
+            className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-4 lg:gap-8 auto-scroll-rail--visible-scrollbar animate-fade-in-up animation-delay-800"
+            itemClassName="how-works-step"
+          >
             {[
               {
                 step: "01",
@@ -202,7 +207,7 @@ export default function HowItWorksPage() {
                 </CardContent>
               </Card>
             ))}
-          </div>
+          </AutoScrollRail>
         </div>
       </section>
 
@@ -225,8 +230,8 @@ export default function HowItWorksPage() {
 
           <div className="grid lg:grid-cols-2 gap-12 items-center animate-fade-in-up animation-delay-800">
             {/* Points System */}
-            <div className="space-y-8">
-              <div className="text-center lg:text-left">
+            <div className="how-points-section space-y-8">
+              <div className="how-points-intro text-center lg:text-left">
                 <h3 className="text-2xl sm:text-3xl md:text-4xl font-bold text-gray-900 mb-6 flex flex-wrap items-center justify-center gap-2 lg:justify-start hover:text-[#ff6600] transition-colors duration-300">
                   <GiftIcon className="h-8 w-8 text-[#ff6600] mr-3 animate-float" />
                   Système de Points Innovant
@@ -236,8 +241,8 @@ export default function HowItWorksPage() {
                 </p>
               </div>
               
-              <div className="space-y-6">
-                <div className="flex items-start space-x-4 p-4 bg-gradient-to-r from-green-50 to-emerald-50 rounded-xl border border-green-200 group hover:shadow-lg transition-all duration-300">
+              <div className="how-points-grid grid grid-cols-2 gap-3 md:grid-cols-1 md:gap-6">
+                <div className="how-points-card flex items-start space-x-4 p-4 bg-gradient-to-r from-green-50 to-emerald-50 rounded-xl border border-green-200 group hover:shadow-lg transition-all duration-300">
                   <CheckCircle className="h-6 w-6 text-green-500 mt-1 flex-shrink-0 group-hover:animate-bounce" />
                   <div>
                     <h4 className="font-semibold text-lg text-gray-900 mb-2 group-hover:text-[#ff6600] transition-colors duration-300">Gagnez en partageant</h4>
@@ -250,7 +255,7 @@ export default function HowItWorksPage() {
                   </div>
                 </div>
                 
-                <div className="flex items-start space-x-4 p-4 bg-gradient-to-r from-blue-50 to-purple-50 rounded-xl border border-blue-200 group hover:shadow-lg transition-all duration-300">
+                <div className="how-points-card flex items-start space-x-4 p-4 bg-gradient-to-r from-blue-50 to-purple-50 rounded-xl border border-blue-200 group hover:shadow-lg transition-all duration-300">
                   <CheckCircle className="h-6 w-6 text-blue-500 mt-1 flex-shrink-0 group-hover:animate-bounce" />
                   <div>
                     <h4 className="font-semibold text-lg text-gray-900 mb-2 group-hover:text-[#ff6600] transition-colors duration-300">Convertissez en argent</h4>
@@ -258,7 +263,7 @@ export default function HowItWorksPage() {
                   </div>
                 </div>
                 
-                <div className="flex items-start space-x-4 p-4 bg-gradient-to-r from-orange-50 to-red-50 rounded-xl border border-orange-200 group hover:shadow-lg transition-all duration-300">
+                <div className="how-points-card flex items-start space-x-4 p-4 bg-gradient-to-r from-orange-50 to-red-50 rounded-xl border border-orange-200 group hover:shadow-lg transition-all duration-300">
                   <CheckCircle className="h-6 w-6 text-orange-500 mt-1 flex-shrink-0 group-hover:animate-bounce" />
                   <div>
                     <h4 className="font-semibold text-lg text-gray-900 mb-2 group-hover:text-[#ff6600] transition-colors duration-300">Achetez avec vos points</h4>
@@ -266,7 +271,7 @@ export default function HowItWorksPage() {
                   </div>
                 </div>
                 
-                <div className="flex items-start space-x-4 p-4 bg-gradient-to-r from-purple-50 to-pink-50 rounded-xl border border-purple-200 group hover:shadow-lg transition-all duration-300">
+                <div className="how-points-card flex items-start space-x-4 p-4 bg-gradient-to-r from-purple-50 to-pink-50 rounded-xl border border-purple-200 group hover:shadow-lg transition-all duration-300">
                   <CheckCircle className="h-6 w-6 text-purple-500 mt-1 flex-shrink-0 group-hover:animate-bounce" />
                   <div>
                     <h4 className="font-semibold text-lg text-gray-900 mb-2 group-hover:text-[#ff6600] transition-colors duration-300">Transférez entre utilisateurs</h4>
@@ -362,7 +367,7 @@ export default function HowItWorksPage() {
               </div>
             </div>
 
-            <div className="space-y-8">
+            <div className="how-communication-content space-y-8">
             <div>
                 <h3 className="text-2xl sm:text-3xl md:text-4xl font-bold text-gray-900 mb-6 flex flex-wrap items-center gap-2 hover:text-[#ff6600] transition-colors duration-300">
                   <MessageSquare className="h-8 w-8 text-[#ff6600] mr-3 animate-float" />
@@ -373,8 +378,8 @@ export default function HowItWorksPage() {
                 </p>
               </div>
               
-              <div className="space-y-6">
-                <div className="flex items-start space-x-4 p-4 bg-gradient-to-r from-blue-50 to-purple-50 rounded-xl border border-blue-200 group hover:shadow-lg transition-all duration-300">
+              <div className="how-communication-grid grid grid-cols-2 gap-3 md:grid-cols-1 md:gap-6">
+                <div className="how-communication-card flex items-start space-x-4 p-4 bg-gradient-to-r from-blue-50 to-purple-50 rounded-xl border border-blue-200 group hover:shadow-lg transition-all duration-300">
                   <CheckCircle className="h-6 w-6 text-blue-500 mt-1 flex-shrink-0 group-hover:animate-bounce" />
                   <div>
                     <h4 className="font-semibold text-lg text-gray-900 mb-2 group-hover:text-[#ff6600] transition-colors duration-300">Chat instantané</h4>
@@ -382,7 +387,7 @@ export default function HowItWorksPage() {
                   </div>
                 </div>
                 
-                <div className="flex items-start space-x-4 p-4 bg-gradient-to-r from-green-50 to-emerald-50 rounded-xl border border-green-200 group hover:shadow-lg transition-all duration-300">
+                <div className="how-communication-card flex items-start space-x-4 p-4 bg-gradient-to-r from-green-50 to-emerald-50 rounded-xl border border-green-200 group hover:shadow-lg transition-all duration-300">
                   <CheckCircle className="h-6 w-6 text-green-500 mt-1 flex-shrink-0 group-hover:animate-bounce" />
                   <div>
                     <h4 className="font-semibold text-lg text-gray-900 mb-2 group-hover:text-[#ff6600] transition-colors duration-300">Messages vocaux</h4>
@@ -390,7 +395,7 @@ export default function HowItWorksPage() {
                   </div>
                 </div>
                 
-                <div className="flex items-start space-x-4 p-4 bg-gradient-to-r from-orange-50 to-red-50 rounded-xl border border-orange-200 group hover:shadow-lg transition-all duration-300">
+                <div className="how-communication-card flex items-start space-x-4 p-4 bg-gradient-to-r from-orange-50 to-red-50 rounded-xl border border-orange-200 group hover:shadow-lg transition-all duration-300">
                   <CheckCircle className="h-6 w-6 text-orange-500 mt-1 flex-shrink-0 group-hover:animate-bounce" />
                   <div>
                     <h4 className="font-semibold text-lg text-gray-900 mb-2 group-hover:text-[#ff6600] transition-colors duration-300">Pièces jointes</h4>
@@ -398,7 +403,7 @@ export default function HowItWorksPage() {
                   </div>
                 </div>
                 
-                <div className="flex items-start space-x-4 p-4 bg-gradient-to-r from-purple-50 to-pink-50 rounded-xl border border-purple-200 group hover:shadow-lg transition-all duration-300">
+                <div className="how-communication-card flex items-start space-x-4 p-4 bg-gradient-to-r from-purple-50 to-pink-50 rounded-xl border border-purple-200 group hover:shadow-lg transition-all duration-300">
                   <CheckCircle className="h-6 w-6 text-purple-500 mt-1 flex-shrink-0 group-hover:animate-bounce" />
                   <div>
                     <h4 className="font-semibold text-lg text-gray-900 mb-2 group-hover:text-[#ff6600] transition-colors duration-300">Historique synchronisé</h4>
@@ -428,7 +433,11 @@ export default function HowItWorksPage() {
             </p>
           </div>
 
-          <div className="grid md:grid-cols-3 gap-8 animate-fade-in-up animation-delay-800">
+          <AutoScrollRail
+            ariaLabel="Sécurité et confiance"
+            className="grid grid-cols-1 gap-4 md:grid-cols-3 lg:gap-8 auto-scroll-rail--visible-scrollbar animate-fade-in-up animation-delay-800"
+            itemClassName="how-security-card"
+          >
             <Card className="text-center border-0 shadow-xl hover:shadow-2xl transition-all duration-300 hover:-translate-y-2 bg-white group">
               <CardHeader>
                 <div className="w-16 h-16 bg-gradient-to-r from-green-500 to-emerald-600 rounded-full flex items-center justify-center mx-auto mb-6 group-hover:scale-110 transition-transform duration-300 shadow-lg animate-float">
@@ -473,7 +482,7 @@ export default function HowItWorksPage() {
                 </CardDescription>
               </CardContent>
             </Card>
-          </div>
+          </AutoScrollRail>
         </div>
       </section>
 
@@ -495,28 +504,28 @@ export default function HowItWorksPage() {
             Commencez votre aventure dès aujourd'hui !
           </p>
           
-          <div className="flex flex-col sm:flex-row gap-6 justify-center animate-fade-in-up animation-delay-400">
+          <div className="how-works-bottom-actions flex flex-row gap-2 sm:gap-6 justify-center animate-fade-in-up animation-delay-400">
             <Button
               size="lg"
               variant="secondary"
-              className="bg-white text-[#ff6600] hover:bg-gray-100 px-8 py-4 text-lg group relative overflow-hidden transition-all duration-300 hover:scale-105 hover:shadow-xl"
+              className="how-works-bottom-button min-w-0 flex-1 justify-center whitespace-normal bg-white px-2 py-3 text-center text-xs text-[#ff6600] group relative overflow-hidden transition-all duration-300 hover:bg-gray-100 hover:scale-105 hover:shadow-xl sm:flex-none sm:px-8 sm:py-4 sm:text-lg"
               asChild
             >
-              <Link href="/auth/register?type=acheteur" className="flex items-center">
-                <span className="relative z-10 group-hover:translate-x-1 transition-transform duration-300">Devenir Acheteur</span>
-                <ShoppingBag className="ml-2 h-5 w-5 group-hover:animate-bounce" />
+              <Link href="/auth/register?type=acheteur" className="flex min-w-0 items-center justify-center">
+                <span className="relative z-10 break-words text-center leading-tight group-hover:translate-x-1 transition-transform duration-300">Devenir Acheteur</span>
+                <ShoppingBag className="ml-1 h-4 w-4 shrink-0 group-hover:animate-bounce sm:ml-2 sm:h-5 sm:w-5" />
               </Link>
             </Button>
             
             <Button
               size="lg"
               variant="outline"
-              className="border-2 border-white text-white hover:bg-white hover:text-[#ff6600] px-8 py-4 text-lg group relative overflow-hidden transition-all duration-300 hover:scale-105 hover:shadow-xl bg-transparent"
+              className="how-works-bottom-button min-w-0 flex-1 justify-center whitespace-normal border-2 border-white bg-transparent px-2 py-3 text-center text-xs text-white group relative overflow-hidden transition-all duration-300 hover:bg-white hover:text-[#ff6600] hover:scale-105 hover:shadow-xl sm:flex-none sm:px-8 sm:py-4 sm:text-lg"
               asChild
             >
-              <Link href="/auth/register?type=vendeur" className="flex items-center">
-                <span className="relative z-10 group-hover:translate-x-1 transition-transform duration-300">Devenir Vendeur</span>
-                <Star className="ml-2 h-5 w-5 group-hover:animate-bounce" />
+              <Link href="/auth/register?type=vendeur" className="flex min-w-0 items-center justify-center">
+                <span className="relative z-10 break-words text-center leading-tight group-hover:translate-x-1 transition-transform duration-300">Devenir Vendeur</span>
+                <Star className="ml-1 h-4 w-4 shrink-0 group-hover:animate-bounce sm:ml-2 sm:h-5 sm:w-5" />
               </Link>
             </Button>
           </div>
