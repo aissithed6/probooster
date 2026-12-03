@@ -8,7 +8,7 @@ export default function HeaderNavigation() {
   const pathname = usePathname()
 
   return (
-    <nav className="border-t border-gray-600 bg-gray-700">
+    <nav className="hidden border-t border-gray-600 bg-gray-700 md:block">
       <div className="flex items-center justify-center space-x-12 py-4">
         <Link href="/" className={`flex flex-col items-center space-y-1 transition-colors group ${
           pathname === "/" ? "text-[#ff6600]" : "text-white hover:text-[#ff6600]"

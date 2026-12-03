@@ -32,6 +32,7 @@ import HeaderCart from "./header-cart"
 import HeaderWishlist from "./header-wishlist"
 import HeaderCompare from "./header-compare"
 import HeaderDelivery from "./header-delivery"
+import HeaderNavigation from "./header-navigation"
 import MobileMenu from "./mobile-menu"
 import MobileBottomNav from "./mobile-bottom-nav"
 
@@ -1735,6 +1736,9 @@ export default function HeaderModular({
             )}
           </div>
         </div>
+
+        {/* Navigation desktop (Accueil, Boutique, Catégories, etc.) */}
+        <HeaderNavigation />
       </div>
 
       {/* Menu mobile (drawer) */}
