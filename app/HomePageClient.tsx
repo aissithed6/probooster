@@ -521,7 +521,7 @@ function HomePageClientInner({ initialProducts }: { initialProducts: any[] }) {
         </section>
 
         {/* Section Produits Populaires */}
-        <section className="py-12 sm:py-20 bg-white" style={{
+        <section className="home-popular-products-section py-12 sm:py-20 bg-white" style={{
           backgroundColor: 'white'
         }}>
           <div style={{
@@ -529,7 +529,7 @@ function HomePageClientInner({ initialProducts }: { initialProducts: any[] }) {
             margin: '0 auto',
             padding: '0 16px'
           }}>
-            <div style={{
+            <div className="home-popular-products-heading" style={{
               textAlign: 'center',
               marginBottom: '64px',
               animation: 'fadeInUp 1s ease-out 1.6s both'
@@ -608,7 +608,7 @@ function HomePageClientInner({ initialProducts }: { initialProducts: any[] }) {
               </AutoScrollRail>
             )}
 
-            <div style={{
+            <div className="home-popular-products-cta" style={{
               textAlign: 'center',
               marginTop: '48px',
               animation: 'fadeInUp 1s ease-out 2.4s both'
@@ -635,7 +635,7 @@ function HomePageClientInner({ initialProducts }: { initialProducts: any[] }) {
         </section>
 
         {/* Section Fonctionnalités Exclusives */}
-        <section className="py-12 sm:py-20 bg-gray-50" style={{
+        <section className="home-exclusive-features-section py-12 sm:py-20 bg-gray-50" style={{
           backgroundColor: '#f8fafc'
         }}>
           <div style={{
@@ -988,7 +988,7 @@ function HomePageClientInner({ initialProducts }: { initialProducts: any[] }) {
           }}>
               Rejoignez des milliers de vendeurs et acheteurs qui ont déjà transformé leur expérience commerciale
           </p>
-          <div style={{
+          <div className="home-bottom-cta-actions" style={{
             display: 'flex',
               gap: '20px',
             justifyContent: 'center',
@@ -1020,7 +1020,7 @@ function HomePageClientInner({ initialProducts }: { initialProducts: any[] }) {
                 }}
               >
                 <Store style={{ marginRight: '8px' }} className="icon-zoom icon-glow" />
-                Devenir Vendeur
+                <span>Devenir Vendeur</span>
                 <ArrowRight style={{ marginLeft: '8px' }} className="icon-spin icon-float" />
               </button>
               <button 
@@ -1048,7 +1048,7 @@ function HomePageClientInner({ initialProducts }: { initialProducts: any[] }) {
                 }}
               >
                 <ShoppingBag style={{ marginRight: '8px' }} className="icon-bounce icon-glow" />
-                Commencer à Acheter
+                <span>Commencer à Acheter</span>
                 <ArrowRight style={{ marginLeft: '8px' }} className="icon-wiggle icon-float" />
               </button>
             </div>
