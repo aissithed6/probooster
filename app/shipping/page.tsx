@@ -40,6 +40,7 @@ import {
 import Image from "next/image"
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog"
 import Link from "next/link"
+import AutoScrollRail from "@/components/ui/auto-scroll-rail"
 import { useDeliveryConfig } from "@/contexts/DeliveryConfigContext"
 import { useMoney } from "@/lib/hooks/use-money"
 import { ClientDeliveryService, type ClientDelivery } from "@/lib/services/client-delivery-service"
@@ -590,19 +591,19 @@ export default function ShippingPage() {
          </div>
 
         {/* Tracking Steps */}
-        <div className="mb-16">
-          <h2 className="text-3xl font-bold text-gray-900 mb-8 text-center hover:text-[#ff6600] transition-colors duration-300">Processus de livraison</h2>
+        <div className="shipping-process-section mb-16">
+          <h2 className="shipping-process-title text-3xl font-bold text-gray-900 mb-8 text-center hover:text-[#ff6600] transition-colors duration-300">Processus de livraison</h2>
           <div className="max-w-4xl mx-auto">
-            <div className="grid md:grid-cols-4 gap-6">
+            <div className="shipping-process-grid grid grid-cols-2 gap-3 md:grid-cols-4 md:gap-6">
               {trackingSteps.map((step, index) => {
                 const Icon = step.icon
                 return (
-                  <div key={step.step} className="text-center relative group">
+                  <div key={step.step} className="shipping-process-step text-center relative group">
                     {index < trackingSteps.length - 1 && (
                       <div className="hidden md:block absolute top-8 left-full w-full h-0.5 bg-gray-200 z-0"></div>
                     )}
                     <div className="relative z-10">
-                      <div className={`w-16 h-16 bg-gradient-to-r from-[#ff6600] to-orange-500 rounded-full flex items-center justify-center mx-auto mb-4 group-hover:scale-110 transition-transform duration-300 animate-float`} style={{ animationDelay: `${index * 0.4}s` }}>
+                      <div className={`shipping-process-icon w-16 h-16 bg-gradient-to-r from-[#ff6600] to-orange-500 rounded-full flex items-center justify-center mx-auto mb-4 group-hover:scale-110 transition-transform duration-300 animate-float`} style={{ animationDelay: `${index * 0.4}s` }}>
                         <Icon className="h-8 w-8 text-white group-hover:animate-bounce" />
                       </div>
                       <h3 className="font-semibold text-gray-900 mb-2 group-hover:text-[#ff6600] transition-colors duration-300">{step.title}</h3>
@@ -616,9 +617,13 @@ export default function ShippingPage() {
         </div>
 
         {/* Shipping Features */}
-                 <div className="mb-16">
-           <h2 className="text-3xl font-bold text-gray-900 mb-8 text-center hover:text-[#ff6600] transition-colors duration-300">Pourquoi choisir notre livraison ?</h2>
-           <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div className="shipping-benefits-section mb-16">
+           <h2 className="shipping-benefits-title text-3xl font-bold text-gray-900 mb-8 text-center hover:text-[#ff6600] transition-colors duration-300">Pourquoi choisir notre livraison ?</h2>
+           <AutoScrollRail
+             ariaLabel="Les avantages de notre livraison"
+             className="auto-scroll-rail--visible-scrollbar grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-4 md:gap-6"
+             itemClassName="shipping-benefit-card"
+           >
              <Card className="border-0 shadow-lg hover:shadow-xl transition-all duration-300 transform hover:-translate-y-1 group">
                <CardHeader className="text-center">
                  <div className="w-16 h-16 bg-gradient-to-r from-green-500 to-emerald-500 rounded-full flex items-center justify-center mx-auto mb-4 group-hover:scale-110 transition-transform duration-300 animate-float">
@@ -666,20 +671,20 @@ export default function ShippingPage() {
                  <p className="text-gray-600 text-center group-hover:text-gray-800 transition-colors duration-300">Support disponible 24h/24 pour vos questions</p>
                </CardContent>
              </Card>
-           </div>
+           </AutoScrollRail>
          </div>
 
         {/* CTA Section */}
-        <div className="bg-gradient-to-r from-[#ff6600] to-orange-500 rounded-2xl p-8 text-center text-white">
+        <div className="shipping-bottom-cta bg-gradient-to-r from-[#ff6600] to-orange-500 rounded-2xl p-8 text-center text-white">
           <h2 className="text-3xl font-bold mb-4 hover:text-shimmer transition-all duration-300">Besoin d'aide pour votre livraison ?</h2>
           <p className="text-xl mb-6 opacity-90 hover:opacity-100 transition-opacity duration-300">
             Notre équipe logistique est là pour vous aider
           </p>
-          <div className="flex flex-col sm:flex-row flex-wrap gap-4 justify-center">
+          <div className="shipping-bottom-cta-actions flex flex-row flex-nowrap gap-2 justify-center">
             <Button 
               variant="secondary" 
               size="lg"
-              className="bg-white text-[#ff6600] hover:bg-gray-100 px-8 py-4 text-lg group transition-all duration-300 hover:scale-105"
+              className="min-w-0 flex-1 bg-white px-2 py-3 text-xs text-[#ff6600] group transition-all duration-300 hover:bg-gray-100 hover:scale-105 sm:flex-none sm:px-8 sm:py-4 sm:text-lg"
               onClick={() => setContactModalOpen(true)}
             >
               <MessageCircle className="mr-2 h-5 w-5 group-hover:animate-bounce" />
@@ -688,7 +693,7 @@ export default function ShippingPage() {
             <Button 
               variant="outline" 
               size="lg"
-              className="bg-[#ff6600] border-white text-white hover:bg-white hover:text-[#ff6600] px-8 py-4 text-lg group transition-all duration-300 hover:scale-105"
+              className="min-w-0 flex-1 bg-[#ff6600] border-white px-2 py-3 text-xs text-white group transition-all duration-300 hover:bg-white hover:text-[#ff6600] hover:scale-105 sm:flex-none sm:px-8 sm:py-4 sm:text-lg"
               asChild
             >
               <Link href="#tarifs">
