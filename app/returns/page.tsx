@@ -26,6 +26,7 @@ import {
   Loader2
 } from "lucide-react"
 import Link from "next/link"
+import AutoScrollRail from "@/components/ui/auto-scroll-rail"
 import { useAuth } from "@/contexts/AuthContext"
 import { DashboardService } from "@/lib/services/dashboard-service"
 import { getClientAccessTokenSafe } from "@/lib/supabase"
@@ -208,7 +209,7 @@ export default function ReturnsPage() {
   }
 
   return (
-    <div className="min-h-screen bg-gradient-to-b from-gray-50 to-white">
+    <div className="returns-page bg-gradient-to-b from-gray-50 to-white">
       <div className="container mx-auto px-4 py-8">
         {/* Header */}
         <div className="text-center mb-12">
@@ -238,9 +239,13 @@ export default function ReturnsPage() {
         </div>
 
         {/* Return Policy */}
-        <div className="mb-16">
-          <h2 className="text-3xl font-bold text-gray-900 mb-8 text-center">Notre politique de retour</h2>
-          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div className="return-policy-section mb-16">
+          <h2 className="return-policy-title text-3xl font-bold text-gray-900 mb-8 text-center">Notre politique de retour</h2>
+          <AutoScrollRail
+            ariaLabel="Notre politique de retour"
+            className="return-policy-rail grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-4 md:gap-6"
+            itemClassName="return-policy-card"
+          >
             {returnPolicy.map((policy, index) => (
               <Card key={index} className="border-0 shadow-lg hover:shadow-xl transition-all duration-300 transform hover:-translate-y-1 group">
                 <CardHeader className="text-center">
@@ -254,7 +259,7 @@ export default function ReturnsPage() {
                 </CardContent>
               </Card>
             ))}
-          </div>
+          </AutoScrollRail>
         </div>
 
         {/* Return Process */}
@@ -281,7 +286,7 @@ export default function ReturnsPage() {
         </div>
 
         {/* Return Form */}
-        <div className="mb-16">
+        <div className="return-form-section mb-16">
           <h2 className="text-3xl font-bold text-gray-900 mb-8 text-center">Initier un retour</h2>
           <div className="max-w-2xl mx-auto">
             <Card className="border-0 shadow-xl">

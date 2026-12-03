@@ -327,7 +327,7 @@ export default function ShippingPage() {
     <div className="min-h-screen bg-gradient-to-b from-gray-50 to-white relative z-[10]">
       <div className="container mx-auto px-4 py-8 relative z-[20]">
         {/* Header */}
-        <div className="text-center mb-12">
+        <div className="shipping-page-header text-center mb-12">
                      <div className="inline-flex items-center space-x-2 bg-gradient-to-r from-[#ff6600] to-orange-500 text-white px-6 py-3 rounded-full mb-6 animate-fade-in-up">
              <Truck className="h-5 w-5 animate-pulse animate-float" />
              <span className="font-semibold group-hover:text-shimmer">LIVRAISON</span>
@@ -342,16 +342,16 @@ export default function ShippingPage() {
         </div>
 
         {/* Stats */}
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-6 mb-12 animate-fade-in-up animation-delay-600">
+        <div className="shipping-stats-grid grid grid-cols-2 md:grid-cols-4 gap-6 mb-12 animate-fade-in-up animation-delay-600">
           {shippingStats.map((stat, index) => {
             const Icon = stat.icon
             return (
-              <div key={index} className="text-center group">
-                <div className={`w-16 h-16 mx-auto mb-4 bg-gradient-to-r ${stat.color} rounded-full flex items-center justify-center group-hover:scale-110 transition-transform duration-300 animate-float`} style={{ animationDelay: `${index * 0.2}s` }}>
+              <div key={index} className="shipping-stat-card text-center group">
+                <div className={`shipping-stat-icon w-16 h-16 mx-auto mb-4 bg-gradient-to-r ${stat.color} rounded-full flex items-center justify-center group-hover:scale-110 transition-transform duration-300 animate-float`} style={{ animationDelay: `${index * 0.2}s` }}>
                   <Icon className="h-8 w-8 text-white group-hover:animate-bounce" />
                 </div>
-                <div className="text-2xl font-bold text-gray-900 mb-2 group-hover:text-[#ff6600] transition-colors duration-300">{stat.value}</div>
-                <div className="text-gray-600 text-sm group-hover:text-gray-800 transition-colors duration-300">{stat.label}</div>
+                <div className="shipping-stat-value text-2xl font-bold text-gray-900 mb-2 group-hover:text-[#ff6600] transition-colors duration-300">{stat.value}</div>
+                <div className="shipping-stat-label text-gray-600 text-sm group-hover:text-gray-800 transition-colors duration-300">{stat.label}</div>
               </div>
             )
           })}
