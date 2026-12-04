@@ -185,6 +185,7 @@ export default function HeaderModular({
   const [sellerRevenue, setSellerRevenue] = useState<number>(0)
   const [sellerPayoutThreshold, setSellerPayoutThreshold] = useState<number>(100000)
   const [showPointsWithdrawalModal, setShowPointsWithdrawalModal] = useState(false)
+  const [showHeaderPointsDialog, setShowHeaderPointsDialog] = useState(false)
   const [pointsWithdrawalAmountInput, setPointsWithdrawalAmountInput] = useState<string>("")
   const [pointsWithdrawalMethodId, setPointsWithdrawalMethodId] = useState<string>("")
   const [pointsWithdrawalIdentifier, setPointsWithdrawalIdentifier] = useState<string>("")
@@ -1239,6 +1240,22 @@ export default function HeaderModular({
           </div>
 
           <div className="flex shrink-0 items-center space-x-1 sm:space-x-2 md:space-x-4">
+            {!hideUserActions && resolvedLoggedIn && (
+              <button
+                type="button"
+                onClick={() => setShowHeaderPointsDialog(true)}
+                className="flex h-9 max-w-[76px] shrink items-center gap-1 rounded-lg px-1 text-left transition-colors hover:bg-white/10 lg:hidden"
+                aria-label={`Mes points : ${userPoints} points, valeur ${formatNumber(pointsValueForWithdrawal)} francs CFA`}
+                aria-haspopup="dialog"
+              >
+                <Coins className="h-4 w-4 shrink-0 text-yellow-400" />
+                <span className="min-w-0 leading-tight">
+                  <span className="block truncate text-[10px] font-semibold">{formatNumber(userPoints)} pts</span>
+                  <span className="block truncate text-[9px] text-gray-200">{formatNumber(pointsValueForWithdrawal)} F CFA</span>
+                </span>
+              </button>
+            )}
+
             {/* Recherche mobile avec suggestions du catalogue */}
             <button
               type="button"
@@ -1361,7 +1378,7 @@ export default function HeaderModular({
                   </SelectContent>
                 </Select>
 
-                <Dialog>
+                <Dialog open={showHeaderPointsDialog} onOpenChange={setShowHeaderPointsDialog}>
                   <DialogTrigger asChild>
                     <div className="hidden cursor-pointer items-center space-x-2 rounded-lg bg-gray-600 px-3 py-2 text-sm hover:bg-gray-500 transition-colors duration-300 lg:flex">
                       <div className="relative flex h-7 w-7 items-center justify-center">
