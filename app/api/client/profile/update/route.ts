@@ -53,27 +53,35 @@ export async function POST(request: NextRequest) {
       return NextResponse.json({ error: 'Le nom complet est requis.' }, { status: 400 })
     }
 
-    // 1) Mise à jour (ou création) du profil.
-    //    On utilise un upsert sur user_id : si la ligne user_profiles n'existe pas
-    //    (utilisateur créé avant la mise en place du trigger), elle est créée au lieu
-    //    d'aboutir à un update silencieux qui n'affecte aucune ligne.
-    const { error: profileError } = await supabase
-      .from('user_profiles')
-      .upsert(
-        {
-          user_id: userId,
-          first_name: nameParts.first_name.trim(),
-          last_name: nameParts.last_name.trim(),
-          phone: phone.trim() || null,
-          country: country.trim() || null,
-          address: address.trim() || null,
-          updated_at: new Date().toISOString()
-        },
-        { onConflict: 'user_id' }
-      )
+    // 1) Met à jour les lignes existantes, sans dépendre d'une contrainte unique
+    //    user_id qui peut manquer sur les anciennes bases.
+    const profileValues = {
+      first_name: nameParts.first_name.trim(),
+      last_name: nameParts.last_name.trim(),
+      phone: phone.trim() || null,
+      country: country.trim() || null,
+      address: address.trim() || null,
+      updated_at: new Date().toISOString()
+    }
 
-    if (profileError) {
-      return NextResponse.json({ error: profileError.message }, { status: 500 })
+    const { data: updatedProfiles, error: updateProfileError } = await supabase
+      .from('user_profiles')
+      .update(profileValues)
+      .eq('user_id', userId)
+      .select('user_id')
+
+    if (updateProfileError) {
+      return NextResponse.json({ error: updateProfileError.message }, { status: 500 })
+    }
+
+    if (!updatedProfiles?.length) {
+      const { error: insertProfileError } = await supabase
+        .from('user_profiles')
+        .insert({ user_id: userId, ...profileValues })
+
+      if (insertProfileError) {
+        return NextResponse.json({ error: insertProfileError.message }, { status: 500 })
+      }
     }
 
     // 2) Email: uniquement public.users (si fourni).
