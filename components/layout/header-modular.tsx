@@ -1772,7 +1772,7 @@ export default function HeaderModular({
       <MobileMenu
         isOpen={isMobileMenuOpen}
         onClose={() => setIsMobileMenuOpen(false)}
-        profileHref={resolvedLoggedIn ? getDashboardPath(userRole) : '/auth/login'}
+        profileHref={resolvedLoggedIn ? getDashboardPath(userRole, 'profile') : '/auth/login'}
         onOpenCart={() => {
           setIsMobileMenuOpen(false)
           if (resolvedLoggedIn) setShowCartModal(true)
@@ -1808,7 +1808,7 @@ export default function HeaderModular({
 
       {/* Navigation inférieure type app native (mobile seulement) */}
       <MobileBottomNav
-        profileHref={resolvedLoggedIn ? getDashboardPath(userRole) : '/auth/login'}
+        profileHref={resolvedLoggedIn ? getDashboardPath(userRole, 'profile') : '/auth/login'}
         onCartClick={() => {
           if (resolvedLoggedIn) setShowCartModal(true)
           else router.push('/auth/login')

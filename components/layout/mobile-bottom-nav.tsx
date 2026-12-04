@@ -29,10 +29,12 @@ export default function MobileBottomNav({
       <div className="flex h-full items-center justify-around px-2 sm:px-4">
         {navItems.map((item) => {
           const Icon = item.icon
-          const isActive = item.href
-            ? item.href === '/'
+          // On ignore la query string (ex: /dashboard?tab=profile) pour comparer au pathname.
+          const targetPath = item.href ? item.href.split('?')[0].split('#')[0] : undefined
+          const isActive = targetPath
+            ? targetPath === '/'
               ? pathname === '/'
-              : pathname === item.href || pathname.startsWith(`${item.href}/`)
+              : pathname === targetPath || pathname.startsWith(`${targetPath}/`)
             : false
           const className = "group flex min-w-0 flex-1 flex-col items-center justify-center gap-1 px-1 py-1 transition-colors"
           const content = (

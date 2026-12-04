@@ -335,6 +335,12 @@ function SellerDashboardPageInner() {
     const rawQueryTab = String(searchParams?.get('tab') ?? '').trim().toLowerCase()
     const rawHashTab = String((window.location.hash || '').replace(/^#/, '') ?? '').trim().toLowerCase()
     const next = rawQueryTab || rawHashTab
+    if (next === 'profile') {
+      // Le profil vendeur est hébergé dans l'onglet Paramètres (sous-onglet Profil).
+      setActiveTab('settings')
+      setSettingsTab('profile')
+      return
+    }
     if (next && sellerDashboardSections.some((s) => s.id === next)) {
       navigateToTab(next)
     }

@@ -1,7 +1,7 @@
 "use client"
 
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
-import { useRouter } from 'next/navigation'
+import { Suspense, useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import { useRouter, useSearchParams } from 'next/navigation'
 import dynamic from 'next/dynamic'
 import {
   BarChart3,
@@ -437,7 +437,16 @@ function applyTheme(theme: 'light' | 'dark') {
  * Page Driver Dashboard — mobile-first (style app native) avec navigation bottom tabs.
  */
 export default function DriverDashboardPage(): JSX.Element {
+  return (
+    <Suspense fallback={<div className="p-6" />}>
+      <DriverDashboardPageInner />
+    </Suspense>
+  )
+}
+
+function DriverDashboardPageInner(): JSX.Element {
   const router = useRouter()
+  const searchParams = useSearchParams()
   const { addNotification } = useNotifications()
   const { user, loading, session, userProfile, refreshUserData } = useAuth()
   const { locale, timeZone } = useDateTime()
@@ -484,6 +493,26 @@ export default function DriverDashboardPage(): JSX.Element {
     if (isChatOpen) return
     setIsChatOpen(true)
   }, [activeTab, selectedDelivery, isChatOpen])
+
+  /**
+   * Permet d'ouvrir un onglet précis via l'URL (ex: /driver-dashboard?tab=profile).
+   * Le profil livreur est hébergé dans l'onglet « Paramètres ».
+   */
+  useEffect(() => {
+    if (typeof window === 'undefined') return
+    const rawQueryTab = String(searchParams?.get('tab') ?? '').trim().toLowerCase()
+    const rawHashTab = String((window.location.hash || '').replace(/^#/, '')).trim().toLowerCase()
+    const next = rawQueryTab || rawHashTab
+    if (!next) return
+    if (next === 'profile') {
+      setActiveTab('settings')
+      return
+    }
+    const allowedTabs: DriverTab[] = ['deliveries', 'chat', 'reports', 'settings']
+    if (allowedTabs.includes(next as DriverTab)) {
+      setActiveTab(next as DriverTab)
+    }
+  }, [searchParams])
 
   useEffect(() => {
     if (!Array.isArray(deliveries) || deliveries.length === 0) return
