@@ -29,7 +29,7 @@ export default function HeaderPoints() {
       }
 
       if (pathname !== '/dashboard') {
-        router.push('/dashboard?section=points')
+        router.push('/dashboard?tab=points')
       }
     } catch (error) {
       console.error('Erreur lors du retrait des points:', error)

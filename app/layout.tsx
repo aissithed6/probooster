@@ -229,105 +229,126 @@ export default async function RootLayout({
 }) {
   const supabaseAdmin = getSupabaseAdmin()
 
-  const origin = await resolveServerOrigin()
-  const accessToken = await extractSupabaseAccessTokenServer()
+  const [origin, accessToken] = await Promise.all([
+    resolveServerOrigin(),
+    extractSupabaseAccessTokenServer()
+  ])
 
-  let initialPublicGlobalSettings: any | null = null
-  let initialPublicGlobalSettingsUpdatedAt: string | null = null
-  let initialPointsConfig: { withdrawalValue?: number | null; withdrawalMinPoints?: number | null } | null = null
+  /**
+   * Les réglages publics et la config points sont de simples "pré-remplissages" :
+   * PublicGlobalSettingsProvider (client) refait ces appels au montage. On les
+   * exécute donc EN PARALLÈLE du reste (au lieu de manière séquentielle) pour ne
+   * pas retarder le premier rendu.
+   */
+  const publicGlobalSettingsPromise = (async (): Promise<{
+    data: any | null
+    updatedAt: string | null
+  }> => {
+    try {
+      const response = await fetch(`${origin}/api/public/global-settings`, {
+        method: 'GET',
+        cache: 'no-store',
+        headers: accessToken ? { Authorization: `Bearer ${accessToken}` } : undefined
+      })
+      const json = await response.json().catch(() => null)
+      return { data: json?.data ?? null, updatedAt: json?.debug?.updated_at ?? null }
+    } catch {
+      return { data: null, updatedAt: null }
+    }
+  })()
 
-  try {
-    const publicSettingsResponse = await fetch(`${origin}/api/public/global-settings`, {
-      method: 'GET',
-      cache: 'no-store',
-      headers: accessToken ? { Authorization: `Bearer ${accessToken}` } : undefined
-    })
-    const json = await publicSettingsResponse.json().catch(() => null)
-    initialPublicGlobalSettings = json?.data ?? null
-    initialPublicGlobalSettingsUpdatedAt = json?.debug?.updated_at ?? null
-  } catch {
-    initialPublicGlobalSettings = null
-    initialPublicGlobalSettingsUpdatedAt = null
-  }
-
-  try {
-    const pointsConfigResponse = await fetch(`${origin}/api/public/points-config`, {
-      method: 'GET',
-      cache: 'no-store'
-    })
-    if (pointsConfigResponse.ok) {
-      const payload = (await pointsConfigResponse.json().catch(() => null)) as { data?: any | null }
+  const pointsConfigPromise = (async (): Promise<{
+    withdrawalValue?: number | null
+    withdrawalMinPoints?: number | null
+  } | null> => {
+    try {
+      const response = await fetch(`${origin}/api/public/points-config`, {
+        method: 'GET',
+        cache: 'no-store'
+      })
+      if (!response.ok) return null
+      const payload = (await response.json().catch(() => null)) as { data?: any | null }
       const data = payload?.data ?? null
       if (data && typeof data === 'object') {
         const withdrawalValue = Number((data as any)?.withdrawalValue)
         const withdrawalMinPoints = Number((data as any)?.withdrawalMinPoints)
-        initialPointsConfig = {
+        return {
           withdrawalValue: Number.isFinite(withdrawalValue) ? withdrawalValue : null,
           withdrawalMinPoints: Number.isFinite(withdrawalMinPoints) ? withdrawalMinPoints : null
         }
       }
+      return null
+    } catch {
+      return null
     }
-  } catch {
-    initialPointsConfig = null
-  }
+  })()
 
-  let initialAuthState:
+  const authStatePromise = (async (): Promise<
     | {
         user?: any | null
         userProfile?: any | null
         loyaltyPoints?: any | null
       }
-    | undefined = undefined
-
-  if (accessToken) {
+    | undefined
+  > => {
+    if (!accessToken) return undefined
     try {
       const { data } = await supabaseAdmin.auth.getUser(accessToken)
       const authUser = data?.user ?? null
+      if (!authUser) return undefined
 
-      if (authUser) {
-        let resolvedRole: string = String((authUser as any)?.user_metadata?.role ?? '').trim()
-        if (!resolvedRole) {
-          try {
-            const { data: userRow } = await supabaseAdmin
-              .from('users')
-              .select('role')
-              .eq('id', authUser.id)
-              .maybeSingle()
-            const roleDb = String((userRow as any)?.role ?? '').trim()
-            if (roleDb) resolvedRole = roleDb
-          } catch {
-            // ignore
-          }
-        }
-        if (!resolvedRole) resolvedRole = 'client'
-
-        const stableUser = {
-          id: authUser.id,
-          email: authUser.email ?? '',
-          role: resolvedRole,
-          created_at: (authUser as any)?.created_at ?? null,
-          updated_at: (authUser as any)?.updated_at ?? (authUser as any)?.created_at ?? null
-        }
-
-        const [{ data: userProfile }, { data: loyaltyPoints }] = await Promise.all([
-          supabaseAdmin.from('user_profiles').select('*').eq('user_id', authUser.id).maybeSingle(),
-          supabaseAdmin
-            .from('loyalty_points')
-            .select('points_balance, points_spent, fcfa_value, is_frozen, freeze_reason')
-            .eq('user_id', authUser.id)
+      let resolvedRole: string = String((authUser as any)?.user_metadata?.role ?? '').trim()
+      if (!resolvedRole) {
+        try {
+          const { data: userRow } = await supabaseAdmin
+            .from('users')
+            .select('role')
+            .eq('id', authUser.id)
             .maybeSingle()
-        ])
-
-        initialAuthState = {
-          user: stableUser,
-          userProfile: userProfile ?? null,
-          loyaltyPoints: loyaltyPoints ?? null
+          const roleDb = String((userRow as any)?.role ?? '').trim()
+          if (roleDb) resolvedRole = roleDb
+        } catch {
+          // ignore
         }
       }
+      if (!resolvedRole) resolvedRole = 'client'
+
+      const stableUser = {
+        id: authUser.id,
+        email: authUser.email ?? '',
+        role: resolvedRole,
+        created_at: (authUser as any)?.created_at ?? null,
+        updated_at: (authUser as any)?.updated_at ?? (authUser as any)?.created_at ?? null
+      }
+
+      const [{ data: userProfile }, { data: loyaltyPoints }] = await Promise.all([
+        supabaseAdmin.from('user_profiles').select('*').eq('user_id', authUser.id).maybeSingle(),
+        supabaseAdmin
+          .from('loyalty_points')
+          .select('points_balance, points_spent, fcfa_value, is_frozen, freeze_reason')
+          .eq('user_id', authUser.id)
+          .maybeSingle()
+      ])
+
+      return {
+        user: stableUser,
+        userProfile: userProfile ?? null,
+        loyaltyPoints: loyaltyPoints ?? null
+      }
     } catch {
-      initialAuthState = undefined
+      return undefined
     }
-  }
+  })()
+
+  const [publicGlobalSettings, pointsConfig, initialAuthState] = await Promise.all([
+    publicGlobalSettingsPromise,
+    pointsConfigPromise,
+    authStatePromise
+  ])
+
+  const initialPublicGlobalSettings = publicGlobalSettings.data
+  const initialPublicGlobalSettingsUpdatedAt = publicGlobalSettings.updatedAt
+  const initialPointsConfig = pointsConfig
 
   return (
     <html lang="fr" suppressHydrationWarning>

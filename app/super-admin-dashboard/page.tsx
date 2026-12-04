@@ -1,7 +1,6 @@
 "use client"
 
 import { Suspense, useCallback, useEffect, useMemo, useState } from 'react'
-import { usePathname } from 'next/navigation'
 import { 
   Users, Package, ShoppingCart, DollarSign, 
   TrendingUp, Settings, Bell, MessageSquare, MessageCircle,
@@ -127,7 +126,6 @@ export default function SuperAdminDashboard() {
 
 function SuperAdminDashboardClient() {
   const router = useRouter()
-  const pathname = usePathname()
   const searchParams = useSearchParams()
   const { user } = useAuth()
   const { formatMoney } = useMoney()
@@ -287,12 +285,32 @@ function SuperAdminDashboardClient() {
     }
   }, [router, user?.id])
 
+  /**
+   * Navigation par état : on met à jour l'état ACTIF immédiatement, puis on
+   * synchronise l'URL via l'API History (pushState/replaceState) SANS déclencher
+   * de navigation Next.js. Cela évite le remontage de la page (route [section])
+   * qui réinitialisait la section à 'overview' et relançait tous les fetchs.
+   */
   const navigateToSection = useCallback(
     (sectionId: string, mode: 'push' | 'replace' = 'push') => {
       const slug = SECTION_SLUG_BY_ID[sectionId]
       const nextUrl = slug ? `/super-admin-dashboard/${slug}` : '/super-admin-dashboard'
 
       setActiveSection(sectionId)
+
+      if (typeof window !== 'undefined') {
+        try {
+          if (mode === 'replace') {
+            window.history.replaceState(null, '', nextUrl)
+          } else {
+            window.history.pushState(null, '', nextUrl)
+          }
+          return
+        } catch {
+          // fallback ci-dessous
+        }
+      }
+
       if (mode === 'replace') {
         router.replace(nextUrl)
       } else {
@@ -302,26 +320,41 @@ function SuperAdminDashboardClient() {
     [router]
   )
 
+  /**
+   * Détermine la section active depuis l'URL, une seule fois au montage :
+   * 1) paramètre ?section= (lien direct, ou réécriture middleware /super-admin-dashboard/<slug>)
+   * 2) sinon slug d'URL /super-admin-dashboard/<slug>
+   * La navigation interne se fait ensuite par état (sans remontage), donc cet
+   * effet ne doit PAS réagir aux changements de searchParams (qui resteraient figés).
+   */
   useEffect(() => {
-    const section = searchParams?.get('section')
-    if (!section) return
+    if (typeof window === 'undefined') return
 
-    if (Object.prototype.hasOwnProperty.call(SECTION_SLUG_BY_ID, section) && section !== activeSection) {
-      setActiveSection(section)
+    const sectionFromSlug = (): string => {
+      const path = String(window.location.pathname ?? '')
+      if (!path.startsWith('/super-admin-dashboard')) return 'overview'
+      const segments = path.split('/').filter(Boolean)
+      const slug = segments.length > 1 ? segments[segments.length - 1] : ''
+      return slug ? (SECTION_ID_BY_SLUG[slug] ?? 'overview') : 'overview'
     }
-  }, [activeSection, searchParams])
 
-  // Résout la section depuis le slug d'URL (/super-admin-dashboard/<slug>)
-  useEffect(() => {
-    const segments = pathname?.split('/').filter(Boolean) ?? []
-    const slug = segments.length > 1 ? segments[segments.length - 1] : ''
-    if (!slug) return
+    const querySection = String(searchParams?.get('section') ?? '').trim()
+    const initialSection =
+      querySection && Object.prototype.hasOwnProperty.call(SECTION_SLUG_BY_ID, querySection)
+        ? querySection
+        : sectionFromSlug()
 
-    const sectionId = SECTION_ID_BY_SLUG[slug]
-    if (sectionId && sectionId !== activeSection) {
-      setActiveSection(sectionId)
+    setActiveSection((previous) => (previous === initialSection ? previous : initialSection))
+
+    const onPopState = () => {
+      const sectionId = sectionFromSlug()
+      setActiveSection((previous) => (previous === sectionId ? previous : sectionId))
     }
-  }, [activeSection, pathname])
+
+    window.addEventListener('popstate', onPopState)
+    return () => window.removeEventListener('popstate', onPopState)
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [])
 
   useEffect(() => {
     let cancelled = false

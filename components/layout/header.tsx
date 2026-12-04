@@ -93,7 +93,7 @@ export default function HeaderModular() {
 
   const navigateToDashboardSection = (section: string) => {
     if (typeof window !== 'undefined') {
-      router.push(`/dashboard?section=${section}`)
+      router.push(`/dashboard?tab=${section}`)
     }
     setShowUserDropdown(false)
   }
@@ -103,7 +103,7 @@ export default function HeaderModular() {
       window.dispatchEvent(new CustomEvent(eventName))
     }
     if (targetTab) {
-      router.push(`/dashboard?section=${targetTab}`)
+      router.push(`/dashboard?tab=${targetTab}`)
     }
     setShowUserDropdown(false)
   }
