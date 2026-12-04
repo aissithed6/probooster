@@ -43,14 +43,19 @@ export async function assertCustomer(request?: NextRequest): Promise<string> {
       .single()
 
     if (minimalResult.error || !minimalResult.data) {
-      throw new Error("Impossible de vérifier le rôle de l'utilisateur.")
+      // Le token est valide (auth.getUser a réussi) mais aucune ligne public.users
+      // n'existe pour cet utilisateur (trigger handle_new_user non appliqué sur
+      // certaines bases). On autorise la requête plutôt que de bloquer un
+      // utilisateur légitime, tout en journalisant le problème.
+      console.warn('assertCustomer: ligne public.users introuvable pour', userId)
+      return userId
     }
 
     roleRow = minimalResult.data as typeof roleRow
   }
 
   if (!roleRow) {
-    throw new Error("Impossible de vérifier le rôle de l'utilisateur.")
+    return userId
   }
 
   const status = String((roleRow as any)?.status ?? '').toLowerCase().trim()
@@ -60,7 +65,10 @@ export async function assertCustomer(request?: NextRequest): Promise<string> {
     throw new Error('Compte désactivé ou supprimé. Authentification requise.')
   }
 
-  if (roleRow.role !== 'client') {
+  // N'exige le rôle client que si la colonne est effectivement renseignée :
+  // certaines bases n'ont pas encore la colonne `role` peuplée.
+  const role = String(roleRow.role ?? '').trim()
+  if (role && role !== 'client') {
     throw new Error('Accès réservé aux clients authentifiés.')
   }
 

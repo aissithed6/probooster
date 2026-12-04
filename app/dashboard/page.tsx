@@ -1506,46 +1506,73 @@ function DashboardPageContent() {
       // Note: auth.users ne contient pas forcément first_name/last_name en colonnes: c'est souvent stocké dans user_metadata.
       // Cette synchronisation est secondaire : un échec ne doit pas empêcher la sauvegarde du profil.
       try {
-        const { error: updateMetadataError } = await supabase.auth.updateUser({
-          data: {
-            first_name: nameParts.first_name,
-            last_name: nameParts.last_name,
-            full_name: fullName,
-            phone: String(profileData.phone ?? '').trim(),
-            country: String(profileData.country ?? '').trim(),
-            address: String(profileData.address ?? '').trim()
-          }
-        })
-
-        if (updateMetadataError) {
-          console.warn('Synchronisation user_metadata échouée (ignorée):', updateMetadataError.message)
-        }
+        // Un délai maximum évite qu'une synchro Auth qui ne répond jamais ne bloque
+        // indéfiniment la sauvegarde du profil (le bouton resterait sur "Sauvegarde...").
+        await Promise.race([
+          supabase.auth.updateUser({
+            data: {
+              first_name: nameParts.first_name,
+              last_name: nameParts.last_name,
+              full_name: fullName,
+              phone: String(profileData.phone ?? '').trim(),
+              country: String(profileData.country ?? '').trim(),
+              address: String(profileData.address ?? '').trim()
+            }
+          }).then(({ error }) => {
+            if (error) {
+              console.warn('Synchronisation user_metadata échouée (ignorée):', error.message)
+            }
+          }),
+          new Promise<void>((resolve) => window.setTimeout(resolve, 8000))
+        ])
       } catch (metadataError) {
         console.warn('Synchronisation user_metadata échouée (ignorée):', metadataError)
       }
 
-      const accessToken = await getClientAccessTokenSafe()
+      const accessToken = await Promise.race([
+        getClientAccessTokenSafe(),
+        new Promise<null>((resolve) => window.setTimeout(() => resolve(null), 8000))
+      ])
       const headers: Record<string, string> = {
         accept: 'application/json',
         'content-type': 'application/json'
       }
       if (accessToken) headers.Authorization = `Bearer ${accessToken}`
 
-      const resp = await fetch('/api/client/profile/update', {
-        method: 'POST',
-        headers,
-        body: JSON.stringify({
-          fullName,
-          ...(shouldSyncEmailInDb ? { email } : {}),
-          phone: profileData.phone,
-          country: profileData.country,
-          address: profileData.address
+      const controller = new AbortController()
+      const timeoutId = window.setTimeout(() => controller.abort(), 25000)
+
+      let resp: Response
+      try {
+        resp = await fetch('/api/client/profile/update', {
+          method: 'POST',
+          headers,
+          signal: controller.signal,
+          body: JSON.stringify({
+            fullName,
+            ...(shouldSyncEmailInDb ? { email } : {}),
+            phone: profileData.phone,
+            country: profileData.country,
+            address: profileData.address
+          })
         })
-      })
+      } catch (fetchError) {
+        const aborted = fetchError instanceof DOMException && fetchError.name === 'AbortError'
+        toast({
+          title: 'Profil',
+          description: aborted
+            ? 'Le serveur ne répond pas. Réessaie dans quelques instants.'
+            : "Impossible de contacter le serveur. Vérifiez votre connexion.",
+          variant: 'destructive'
+        })
+        return
+      } finally {
+        window.clearTimeout(timeoutId)
+      }
 
       const body = await resp.json().catch(() => null)
       if (!resp.ok) {
-        const msg = body?.error ? String(body.error) : 'Sauvegarde impossible.'
+        const msg = body?.error ? String(body.error) : `Sauvegarde impossible (code ${resp.status}).`
         toast({
           title: 'Profil',
           description: msg,
@@ -1553,12 +1580,6 @@ function DashboardPageContent() {
         })
         return
       }
-
-      toast({
-        title: 'Modifications enregistrées',
-        description: 'Votre profil a été mis à jour.',
-        variant: 'default'
-      })
 
       // Rafraîchit l'UI immédiatement (le reste du dashboard peut afficher dashboardData.userProfile).
       setDashboardDataRaw(prev => {
@@ -1589,11 +1610,20 @@ function DashboardPageContent() {
       if (shouldShowEmailConfirmationMiniModal) {
         setShowEmailConfirmationMiniModal(true)
       }
+
+      // Notification en dernier : l'UI et la fermeture du modal ne doivent jamais
+      // dépendre de l'affichage (ou de l'échec) d'un toast.
+      toast({
+        title: 'Modifications enregistrées',
+        description: 'Votre profil a été mis à jour.',
+        variant: 'default'
+      })
     } catch (err) {
       const message = err instanceof Error ? err.message : String(err)
+      console.error('Échec de la sauvegarde du profil:', message)
       toast({
         title: 'Erreur',
-        description: "Une erreur est survenue. Réessaie.",
+        description: message || "Une erreur est survenue. Réessayez.",
         variant: 'destructive'
       })
     } finally {
