@@ -53,18 +53,24 @@ export async function POST(request: NextRequest) {
       return NextResponse.json({ error: 'Le nom complet est requis.' }, { status: 400 })
     }
 
-    // 1) Mise à jour du profil
+    // 1) Mise à jour (ou création) du profil.
+    //    On utilise un upsert sur user_id : si la ligne user_profiles n'existe pas
+    //    (utilisateur créé avant la mise en place du trigger), elle est créée au lieu
+    //    d'aboutir à un update silencieux qui n'affecte aucune ligne.
     const { error: profileError } = await supabase
       .from('user_profiles')
-      .update({
-        first_name: nameParts.first_name.trim(),
-        last_name: nameParts.last_name.trim(),
-        phone: phone.trim() || null,
-        country: country.trim() || null,
-        address: address.trim() || null,
-        updated_at: new Date().toISOString()
-      })
-      .eq('user_id', userId)
+      .upsert(
+        {
+          user_id: userId,
+          first_name: nameParts.first_name.trim(),
+          last_name: nameParts.last_name.trim(),
+          phone: phone.trim() || null,
+          country: country.trim() || null,
+          address: address.trim() || null,
+          updated_at: new Date().toISOString()
+        },
+        { onConflict: 'user_id' }
+      )
 
     if (profileError) {
       return NextResponse.json({ error: profileError.message }, { status: 500 })

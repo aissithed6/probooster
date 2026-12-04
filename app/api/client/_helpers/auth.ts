@@ -22,13 +22,34 @@ export async function assertCustomer(request?: NextRequest): Promise<string> {
 
   const userId = authData.user.id
 
-  const { data: roleRow, error: roleError } = await supabase
+  // Certaines bases plus anciennes n'ont pas les colonnes status/deleted_at/deactivated_at.
+  // On tente d'abord la vérification complète, puis on retombe sur un select minimal
+  // (rôle uniquement) pour ne pas bloquer les requêtes légitimes.
+  let roleRow: { role?: string | null; status?: string | null; deleted_at?: string | null; deactivated_at?: string | null } | null = null
+
+  const extendedResult = await supabase
     .from('users')
     .select('role,status,deleted_at,deactivated_at')
     .eq('id', userId)
     .single()
 
-  if (roleError || !roleRow) {
+  if (!extendedResult.error && extendedResult.data) {
+    roleRow = extendedResult.data as typeof roleRow
+  } else {
+    const minimalResult = await supabase
+      .from('users')
+      .select('role')
+      .eq('id', userId)
+      .single()
+
+    if (minimalResult.error || !minimalResult.data) {
+      throw new Error("Impossible de vérifier le rôle de l'utilisateur.")
+    }
+
+    roleRow = minimalResult.data as typeof roleRow
+  }
+
+  if (!roleRow) {
     throw new Error("Impossible de vérifier le rôle de l'utilisateur.")
   }
 

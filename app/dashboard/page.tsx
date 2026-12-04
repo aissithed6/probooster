@@ -1504,24 +1504,24 @@ function DashboardPageContent() {
 
       // Synchronise aussi les infos dans Supabase Auth (user_metadata) afin que l'onglet Authentication reflète les changements.
       // Note: auth.users ne contient pas forcément first_name/last_name en colonnes: c'est souvent stocké dans user_metadata.
-      const { error: updateMetadataError } = await supabase.auth.updateUser({
-        data: {
-          first_name: nameParts.first_name,
-          last_name: nameParts.last_name,
-          full_name: fullName,
-          phone: String(profileData.phone ?? '').trim(),
-          country: String(profileData.country ?? '').trim(),
-          address: String(profileData.address ?? '').trim()
-        }
-      })
-
-      if (updateMetadataError) {
-        toast({
-          title: 'Profil',
-          description: updateMetadataError.message,
-          variant: 'destructive'
+      // Cette synchronisation est secondaire : un échec ne doit pas empêcher la sauvegarde du profil.
+      try {
+        const { error: updateMetadataError } = await supabase.auth.updateUser({
+          data: {
+            first_name: nameParts.first_name,
+            last_name: nameParts.last_name,
+            full_name: fullName,
+            phone: String(profileData.phone ?? '').trim(),
+            country: String(profileData.country ?? '').trim(),
+            address: String(profileData.address ?? '').trim()
+          }
         })
-        return
+
+        if (updateMetadataError) {
+          console.warn('Synchronisation user_metadata échouée (ignorée):', updateMetadataError.message)
+        }
+      } catch (metadataError) {
+        console.warn('Synchronisation user_metadata échouée (ignorée):', metadataError)
       }
 
       const accessToken = await getClientAccessTokenSafe()
