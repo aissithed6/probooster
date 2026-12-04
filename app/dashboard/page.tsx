@@ -7426,40 +7426,40 @@ Pro Booster - Votre marketplace de confiance
     )
   }
   return (
-    <div className="min-h-screen bg-gradient-to-br from-orange-50 via-white to-red-50">
+    <div className="min-h-screen bg-gradient-to-br from-orange-50 via-white to-red-50 dashboard-mobile-compact">
       {/* Header */}
       <div className="bg-white shadow-sm border-b">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 py-4">
-          <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-            <div className="flex items-center space-x-4 min-w-0">
-              <div className="w-10 h-10 bg-gradient-to-r from-orange-500 to-red-500 rounded-lg flex items-center justify-center relative shrink-0">
-                <User className="w-6 h-6 text-white" />
-                <div className="absolute -bottom-1 -right-1 w-3 h-3 bg-green-500 border-2 border-white rounded-full"></div>
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 py-2 sm:py-4">
+          <div className="flex items-center justify-between gap-2">
+            <div className="flex items-center space-x-3 min-w-0">
+              <div className="w-8 h-8 sm:w-10 sm:h-10 bg-gradient-to-r from-orange-500 to-red-500 rounded-lg flex items-center justify-center relative shrink-0">
+                <User className="w-5 h-5 sm:w-6 sm:h-6 text-white" />
+                <div className="absolute -bottom-1 -right-1 w-2.5 h-2.5 sm:w-3 sm:h-3 bg-green-500 border-2 border-white rounded-full"></div>
               </div>
               <div className="min-w-0">
-                <h1 className="text-xl sm:text-2xl font-bold text-gray-900">Tableau de Bord</h1>
-                <p className="text-sm text-gray-600">Gérez vos commandes, points et interactions</p>
-                <div className="flex items-center space-x-2 mt-1">
-                  <div className="w-2 h-2 bg-green-500 rounded-full"></div>
-                  <span className="text-xs text-green-600 font-medium">En ligne</span>
-                  <span className="text-xs text-gray-400">•</span>
-                  <span className="text-xs text-gray-500">Dernière connexion: aujourd'hui</span>
+                <h1 className="text-base sm:text-2xl font-bold text-gray-900 truncate">Tableau de Bord</h1>
+                <p className="hidden sm:block text-sm text-gray-600">Gérez vos commandes, points et interactions</p>
+                <div className="flex items-center space-x-2 mt-0.5">
+                  <div className="w-1.5 h-1.5 sm:w-2 sm:h-2 bg-green-500 rounded-full"></div>
+                  <span className="text-[10px] sm:text-xs text-green-600 font-medium">En ligne</span>
+                  <span className="hidden sm:inline text-xs text-gray-400">•</span>
+                  <span className="hidden sm:inline text-xs text-gray-500">Dernière connexion: aujourd'hui</span>
                     </div>
               </div>
             </div>
-            <div className="flex flex-wrap items-center gap-2 sm:gap-4">
+            <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
               {/* Bouton Notifications avec indicateur et menu déroulant */}
               <div className="relative">
                 <Button 
                   variant="outline" 
                   size="sm"
                   onClick={() => setShowNotificationsDropdown(!showNotificationsDropdown)}
-                  className="hover:bg-orange-50 hover:border-orange-200 transition-colors relative"
+                  className="hover:bg-orange-50 hover:border-orange-200 transition-colors relative h-8 sm:h-9 px-2 sm:px-3"
                 >
-                  <Bell className="w-4 h-4 mr-2" />
-                  Notifications
+                  <Bell className="w-4 h-4 sm:mr-2" />
+                  <span className="hidden sm:inline">Notifications</span>
                   {unreadNotifications > 0 && (
-                    <span className="absolute -top-2 -right-2 bg-red-500 text-white text-xs rounded-full h-5 w-5 flex items-center justify-center font-medium">
+                    <span className="absolute -top-1.5 -right-1.5 sm:-top-2 sm:-right-2 bg-red-500 text-white text-[10px] sm:text-xs rounded-full h-4 w-4 sm:h-5 sm:w-5 flex items-center justify-center font-medium">
                       {unreadNotifications > 9 ? '9+' : unreadNotifications}
                     </span>
                   )}
@@ -7467,7 +7467,7 @@ Pro Booster - Votre marketplace de confiance
                 
                 {/* Menu déroulant des notifications */}
                 {showNotificationsDropdown && (
-                  <div className="absolute left-0 right-auto top-full mt-2 w-80 max-w-[calc(100vw-2rem)] bg-white rounded-lg shadow-lg border border-gray-200 z-[9999] notifications-dropdown max-h-[70vh] flex flex-col sm:left-auto sm:right-0">
+                  <div className="absolute right-0 top-full mt-2 w-80 max-w-[calc(100vw-2rem)] bg-white rounded-lg shadow-lg border border-gray-200 z-[9999] notifications-dropdown max-h-[70vh] flex flex-col">
                     <div className="p-4 border-b border-gray-200">
                       <div className="flex items-center justify-between">
                         <h3 className="font-semibold text-gray-900">Notifications</h3>
@@ -7548,10 +7548,11 @@ Pro Booster - Votre marketplace de confiance
                 variant="outline"
                 size="sm"
                 onClick={handleOpenExchangeModal}
-                className="hover:bg-orange-50 hover:border-orange-200 transition-colors"
+                className="hover:bg-orange-50 hover:border-orange-200 transition-colors h-8 sm:h-9 px-2 sm:px-3"
+                title="Échanges"
               >
-                <RefreshCw className="w-4 h-4 mr-2" />
-                Échanges
+                <RefreshCw className="w-4 h-4 sm:mr-2" />
+                <span className="hidden sm:inline">Échanges</span>
               </Button>
 
               {/* Bouton Paramètres */}
@@ -7559,10 +7560,11 @@ Pro Booster - Votre marketplace de confiance
                 variant="outline" 
                 size="sm"
                 onClick={() => setActiveTab('settings')}
-                className="hover:bg-orange-50 hover:border-orange-200 transition-colors"
+                className="hover:bg-orange-50 hover:border-orange-200 transition-colors h-8 sm:h-9 px-2 sm:px-3"
+                title="Paramètres"
               >
-                <Settings className="w-4 h-4 mr-2" />
-                Paramètres
+                <Settings className="w-4 h-4 sm:mr-2" />
+                <span className="hidden sm:inline">Paramètres</span>
               </Button>
               
               {/* Bouton Rafraîchir */}
@@ -7572,7 +7574,7 @@ Pro Booster - Votre marketplace de confiance
                 onClick={() => {
                   void handleRefreshDashboard()
                 }}
-                className="hover:bg-orange-50 hover:border-orange-200 transition-colors"
+                className="hover:bg-orange-50 hover:border-orange-200 transition-colors h-8 sm:h-9 px-2 sm:px-3"
                 title="Rafraîchir le tableau de bord"
               >
                 <RefreshCw className="w-4 h-4" />
@@ -7583,13 +7585,79 @@ Pro Booster - Votre marketplace de confiance
       </div>
 
       {/* Main Content */}
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 py-8">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 py-4 sm:py-8">
         <div className="mb-4">
           <EditableMessagesBanner location="dashboard_client" />
         </div>
+
+        {/* Profil compact mobile (caché sur desktop) */}
+        <div className="lg:hidden mb-3">
+          <Card className="shadow-sm">
+            <CardContent className="p-3">
+              <div className="flex items-center space-x-3">
+                <Avatar className="w-10 h-10 shrink-0">
+                  <AvatarImage src={profileData.avatar || undefined} alt={profileData.fullName || user?.email || 'Utilisateur'} />
+                  <AvatarFallback>
+                    {(profileData.fullName || user?.email || 'U').slice(0, 2).toUpperCase()}
+                  </AvatarFallback>
+                </Avatar>
+                <div className="min-w-0 flex-1">
+                  <h3 className="font-semibold text-sm truncate">{profileData.fullName || user?.email || 'Utilisateur'}</h3>
+                  <p className="text-xs text-gray-600 truncate">{profileData.country || 'Compte client'}</p>
+                  <div className="flex items-center space-x-1 mt-0.5 text-xs text-gray-600">
+                    <Star className="w-3 h-3 text-yellow-500 fill-current" />
+                    <span>{stats.totalOrders} cmd • {formatCurrency(stats.totalSpent)}</span>
+                  </div>
+                </div>
+              </div>
+            </CardContent>
+          </Card>
+        </div>
+
+        {/* Rail horizontal des sections - MOBILE (sticky, type app native) */}
+        <div className="lg:hidden sticky top-[var(--app-header-h)] z-30 -mx-4 sm:-mx-6 px-4 sm:px-6 py-2 bg-gradient-to-br from-orange-50 via-white to-red-50/95 backdrop-blur-sm border-b border-orange-100/60">
+          <div className="flex gap-2 overflow-x-auto pb-1 -mx-1 px-1 snap-x snap-mandatory scrollbar-hide">
+            {[
+              { id: 'overview', label: 'Vue d\'ensemble', icon: Activity },
+              { id: 'orders', label: 'Commandes', icon: Package },
+              { id: 'deliveries', label: 'Livraisons', icon: Truck },
+              { id: 'chat', label: 'Chat', icon: MessageCircle },
+              { id: 'shares', label: 'Partages', icon: Share2 },
+              { id: 'points', label: 'Points', icon: Gift },
+              { id: 'recommendations', label: 'Recommandations IA', icon: Sparkles },
+              { id: 'promotions', label: 'Offres', icon: Tag },
+              { id: 'in_app_notifications', label: 'Notifications', icon: Bell },
+              { id: 'settings', label: 'Paramètres', icon: Settings },
+              { id: 'profile', label: 'Profil', icon: User }
+            ].map((section) => {
+              const isActive = activeTab === section.id
+              const showBadge = (section.id === 'in_app_notifications' || section.id === 'notifications') && unreadNotifications > 0
+              return (
+                <button
+                  key={section.id}
+                  onClick={() => setActiveTab(section.id)}
+                  className={`relative snap-start shrink-0 flex flex-col items-center justify-center gap-1 min-w-[68px] h-[60px] px-2 rounded-xl border transition-all ${
+                    isActive
+                      ? 'bg-gradient-to-br from-orange-500 to-red-500 text-white border-orange-500 shadow-md'
+                      : 'bg-white text-gray-600 border-gray-200 hover:bg-orange-50'
+                  }`}
+                >
+                  <section.icon className={`w-5 h-5 ${isActive ? 'text-white' : 'text-gray-500'}`} />
+                  <span className="text-[10px] font-medium leading-tight text-center line-clamp-1">{section.label}</span>
+                  {showBadge && (
+                    <span className="absolute -top-1 -right-1 bg-red-500 text-white text-[9px] rounded-full h-4 min-w-4 px-1 flex items-center justify-center font-bold">
+                      {unreadNotifications > 9 ? '9+' : unreadNotifications}
+                    </span>
+                  )}
+                </button>
+              )
+            })}
+          </div>
+        </div>
+
         <div className="flex flex-col gap-6 lg:flex-row lg:gap-8">
-          {/* Navigation Latérale */}
-          <div className="w-full lg:w-80 lg:flex-shrink-0">
+          {/* Navigation Latérale - cachée sur mobile (remplacée par le rail horizontal sticky) */}
+          <div className="hidden lg:block w-full lg:w-80 lg:flex-shrink-0">
             <div className="space-y-6">
               {/* Profil utilisateur */}
               <Card>

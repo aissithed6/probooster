@@ -3201,3 +3201,32 @@ table {
     scroll-behavior: auto !important;
   }
 }
+
+/* Utilitaire pour masquer la scrollbar (rails horizontaux mobiles) */
+.scrollbar-hide {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
+}
+
+/* Compactage typographique mobile du dashboard (style app native)
+   Réduit proportionnellement les tailles de police sur petits écrans
+   sans avoir à modifier chaque classe du fichier page.tsx (~17k lignes). */
+@media (max-width: 767px) {
+  .dashboard-mobile-compact .text-4xl { font-size: 1.5rem !important; line-height: 2rem !important; }
+  .dashboard-mobile-compact .text-3xl { font-size: 1.25rem !important; line-height: 1.75rem !important; }
+  .dashboard-mobile-compact .text-2xl { font-size: 1.125rem !important; line-height: 1.75rem !important; }
+  .dashboard-mobile-compact .text-xl { font-size: 1rem !important; line-height: 1.5rem !important; }
+  .dashboard-mobile-compact .text-lg { font-size: 0.95rem !important; line-height: 1.5rem !important; }
+  .dashboard-mobile-compact .text-base { font-size: 0.875rem !important; line-height: 1.375rem !important; }
+  .dashboard-mobile-compact .text-sm { font-size: 0.8rem !important; line-height: 1.25rem !important; }
+  .dashboard-mobile-compact .text-xs { font-size: 0.72rem !important; line-height: 1.1rem !important; }
+
+  /* Réduction des espacements de cartes sur mobile */
+  .dashboard-mobile-compact .p-6 { padding: 0.875rem !important; }
+  .dashboard-mobile-compact .p-4 { padding: 0.625rem !important; }
+  .dashboard-mobile-compact .space-y-6 > * + * { margin-top: 0.75rem !important; }
+  .dashboard-mobile-compact .space-y-4 > * + * { margin-top: 0.5rem !important; }
+}
