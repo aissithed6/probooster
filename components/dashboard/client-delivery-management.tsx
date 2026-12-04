@@ -370,7 +370,7 @@ const [isEditAddressOpen, setIsEditAddressOpen] = useState(false)
         </div>
       </div>
 
-      <div className="grid gap-4 md:grid-cols-4">
+      <div className="grid grid-cols-2 gap-3 md:grid-cols-4">
         <Card className="border-sky-200 bg-sky-50/60">
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
             <CardTitle className="text-sm font-medium text-sky-700">Livraisons actives</CardTitle>
@@ -469,7 +469,7 @@ const [isEditAddressOpen, setIsEditAddressOpen] = useState(false)
                     </span>
                   </div>
 
-                  <div className="grid gap-4 md:grid-cols-4">
+                  <div className="grid grid-cols-2 gap-3 md:grid-cols-4">
                     <div>
                       <p className="text-xs uppercase text-gray-500 dark:text-gray-400">Commande</p>
                       <p className="font-semibold text-gray-900 dark:text-gray-100">#{delivery.orderNumber ?? delivery.orderId}</p>

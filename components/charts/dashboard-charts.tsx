@@ -439,7 +439,7 @@ export function RealTimeStats(props?: {
   const chatsDeltaLabel = String(props?.chatsDeltaLabel ?? '0 vs hier')
 
   return (
-    <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 items-start content-start auto-rows-min">
+    <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-6 items-start content-start auto-rows-min">
       <Card className="self-start relative min-w-0 bg-gradient-to-br from-green-50 to-green-100 border-green-200 hover:shadow-lg transition-all duration-300 cursor-pointer hover:scale-[1.02] hover:z-10">
         <CardContent className="p-4">
           <div className="flex items-center justify-between">

@@ -26,7 +26,7 @@ interface SyncedStatsCardsProps {
 export function SyncedStatsCards({ data, isLoading }: SyncedStatsCardsProps) {
   if (isLoading) {
     return (
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+      <div className="grid grid-cols-2 md:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-6">
         {[...Array(4)].map((_, i) => (
           <Card key={i} className="animate-pulse">
             <CardHeader className="pb-3">
@@ -44,7 +44,7 @@ export function SyncedStatsCards({ data, isLoading }: SyncedStatsCardsProps) {
 
   if (!data) {
     return (
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+      <div className="grid grid-cols-2 md:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-6">
         <Card className="border-red-200 bg-red-50">
           <CardContent className="p-6 text-center">
             <div className="text-red-600 text-sm">Aucune donnée disponible</div>
@@ -57,7 +57,7 @@ export function SyncedStatsCards({ data, isLoading }: SyncedStatsCardsProps) {
   const stats = data.stats
 
   return (
-    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+    <div className="grid grid-cols-2 md:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-6">
       {/* Commandes */}
       <Card className="border-blue-200 bg-gradient-to-br from-blue-50 to-blue-100">
         <CardHeader className="pb-3">

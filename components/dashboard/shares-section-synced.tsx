@@ -909,7 +909,7 @@ function SharesSectionContent({ userId }: SharesSectionSyncedProps) {
   }, [vendorAggRows, vendorPreviewById, productPreviewById])
 
   const mainStatsSection = (
-    <div className="grid grid-cols-1 md:grid-cols-4 gap-6">
+    <div className="grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-6">
       <Card className="bg-gradient-to-br from-blue-50 to-blue-100 border-blue-200">
         <CardHeader className="pb-3">
           <CardTitle className="text-sm font-medium text-blue-700">Total Partages</CardTitle>
@@ -1455,7 +1455,7 @@ function SharesSectionContent({ userId }: SharesSectionSyncedProps) {
           </div>
         </CardHeader>
         <CardContent>
-          <div className="grid grid-cols-1 md:grid-cols-4 gap-6">
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-6">
             <Card className="bg-gradient-to-br from-blue-50 to-blue-100 border-blue-200">
               <CardHeader className="pb-3">
                 <CardTitle className="text-sm font-medium text-blue-700">Partages</CardTitle>

@@ -1912,27 +1912,28 @@ function SellerDashboardPageInner() {
   }
 
   return (
-    <div className="dashboard-container overflow-x-hidden">
+    <div className="dashboard-container overflow-x-hidden dashboard-mobile-compact">
       {/* Header */}
-      <header className="bg-white border-b border-gray-200 px-4 sm:px-6 py-4 shadow-sm">
-        <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-          <div className="flex flex-wrap items-center gap-2">
-            <h1 className="text-xl sm:text-2xl font-bold text-gray-900 leading-tight">Tableau de Bord Vendeur</h1>
-            <Badge className="bg-orange-100 text-orange-800 border-orange-200">
+      <header className="bg-white border-b border-gray-200 px-4 sm:px-6 py-2 sm:py-4 shadow-sm">
+        <div className="flex items-center justify-between gap-2">
+          <div className="flex items-center gap-2 min-w-0">
+            <h1 className="text-base sm:text-2xl font-bold text-gray-900 leading-tight truncate">Tableau de Bord Vendeur</h1>
+            <Badge className="hidden sm:inline-flex bg-orange-100 text-orange-800 border-orange-200">
               Vendeur Pro
             </Badge>
           </div>
-          <div className="flex flex-wrap items-center gap-2 sm:gap-3">
+          <div className="flex items-center gap-1.5 sm:gap-3 shrink-0">
             <Button 
               variant="outline" 
               size="sm" 
-              className="hover:bg-orange-50 hover:border-orange-200 relative"
+              className="hover:bg-orange-50 hover:border-orange-200 relative h-8 sm:h-9 px-2 sm:px-3"
               onClick={handleNotificationsClick}
+              title="Notifications"
             >
-              <Bell className="w-4 h-4 mr-2" />
-              Notifications
+              <Bell className="w-4 h-4 sm:mr-2" />
+              <span className="hidden sm:inline">Notifications</span>
               {vendorUnreadNotifications > 0 && (
-                <span className="absolute -top-2 -right-2 bg-red-500 text-white text-xs rounded-full h-5 min-w-5 px-1 flex items-center justify-center font-medium">
+                <span className="absolute -top-1.5 -right-1.5 sm:-top-2 sm:-right-2 bg-red-500 text-white text-[10px] sm:text-xs rounded-full h-4 w-4 sm:h-5 sm:min-w-5 px-1 flex items-center justify-center font-medium">
                   {vendorUnreadNotifications > 9 ? '9+' : vendorUnreadNotifications}
                 </span>
               )}
@@ -1940,47 +1941,96 @@ function SellerDashboardPageInner() {
             <Button 
               variant="outline" 
               size="sm" 
-              className="hover:bg-orange-50 hover:border-orange-200"
+              className="hover:bg-orange-50 hover:border-orange-200 h-8 sm:h-9 px-2 sm:px-3"
               onClick={handleHelpClick}
+              title="Aide"
             >
-              <HelpCircle className="w-4 h-4 mr-2" />
-              Aide
+              <HelpCircle className="w-4 h-4 sm:mr-2" />
+              <span className="hidden sm:inline">Aide</span>
             </Button>
             <Button 
               variant="outline" 
               size="sm" 
-              className="hover:bg-orange-50 hover:border-orange-200"
+              className="hover:bg-orange-50 hover:border-orange-200 h-8 sm:h-9 px-2 sm:px-3"
               onClick={handleLogoutClick}
+              title="Déconnexion"
             >
-              <LogOut className="w-4 h-4 mr-2" />
-              Déconnexion
+              <LogOut className="w-4 h-4 sm:mr-2" />
+              <span className="hidden sm:inline">Déconnexion</span>
             </Button>
           </div>
         </div>
       </header>
 
+      {/* Profil compact mobile (caché sur desktop) */}
+      <div className="md:hidden px-4 pt-3">
+        <div className="flex items-center gap-3 rounded-xl border border-orange-200 bg-gradient-to-br from-orange-50 to-orange-100 p-3">
+          <Avatar className="h-10 w-10 shrink-0 border-2 border-orange-200">
+            <AvatarImage src="/placeholder-user.jpg" />
+            <AvatarFallback className="bg-orange-100 text-orange-800">VD</AvatarFallback>
+          </Avatar>
+          <div className="min-w-0 flex-1">
+            <h3 className="truncate text-sm font-semibold text-gray-900">Vendeur Pro</h3>
+            <p className="truncate text-xs text-gray-600">Niveau 3 • Vérifié</p>
+          </div>
+          <div className="shrink-0 text-right text-xs">
+            <div className="font-semibold text-orange-600">#{sellerStats.ranking}</div>
+            <div className="text-yellow-600">{sellerStats.averageRating}★</div>
+          </div>
+        </div>
+      </div>
+
+      {/* Rail horizontal des sections - MOBILE (sticky, type app native) */}
+      <div className="md:hidden sticky top-[var(--app-header-h)] z-30 px-4 py-2 bg-white/95 backdrop-blur-sm border-b border-gray-200">
+        <div className="flex gap-2 overflow-x-auto pb-1 -mx-1 px-1 snap-x snap-mandatory scrollbar-hide">
+          {sellerDashboardSections.map((section) => {
+            const IconComponent = section.icon
+            const isActive = activeTab === section.id
+            return (
+              <button
+                key={section.id}
+                onClick={() => navigateToTab(section.id)}
+                className={`relative snap-start shrink-0 flex flex-col items-center justify-center gap-1 min-w-[68px] h-[58px] px-2 rounded-xl border transition-all ${
+                  isActive
+                    ? 'bg-gradient-to-br from-orange-500 to-red-500 text-white border-orange-500 shadow-md'
+                    : 'bg-white text-gray-600 border-gray-200'
+                }`}
+              >
+                <IconComponent className={`h-5 w-5 ${isActive ? 'text-white' : 'text-gray-500'}`} />
+                <span className="line-clamp-1 text-center text-[10px] font-medium leading-tight">{section.label}</span>
+                {section.id === 'notifications' && vendorUnreadNotifications > 0 && (
+                  <span className="absolute -top-1 -right-1 flex h-4 min-w-4 items-center justify-center rounded-full bg-red-500 px-1 text-[9px] font-bold text-white">
+                    {vendorUnreadNotifications > 9 ? '9+' : vendorUnreadNotifications}
+                  </span>
+                )}
+              </button>
+            )
+          })}
+        </div>
+      </div>
+
       <div className="flex flex-col md:flex-row">
         {/* Sidebar */}
-        <aside className="w-full md:w-64 bg-white border-b md:border-b-0 md:border-r border-gray-200 md:min-h-screen p-4 shadow-sm">
+        <aside className="hidden md:block md:w-64 bg-white border-b md:border-b-0 md:border-r border-gray-200 md:min-h-screen p-4 shadow-sm">
           <div className="space-y-4">
-            {/* Profil vendeur */}
-            <div className="p-4 bg-gradient-to-br from-orange-50 to-orange-100 rounded-lg border border-orange-200">
+            {/* Profil vendeur - compact sur mobile */}
+            <div className="p-3 sm:p-4 bg-gradient-to-br from-orange-50 to-orange-100 rounded-lg border border-orange-200">
               <div className="flex items-center space-x-3">
-                <Avatar className="w-12 h-12 border-2 border-orange-200">
+                <Avatar className="w-10 h-10 sm:w-12 sm:h-12 border-2 border-orange-200 shrink-0">
                   <AvatarImage src="/placeholder-user.jpg" />
                   <AvatarFallback className="bg-orange-100 text-orange-800">VD</AvatarFallback>
                 </Avatar>
-                <div>
-                  <h3 className="font-semibold text-gray-900">Vendeur Pro</h3>
-                  <p className="text-sm text-gray-600">Niveau 3 • Vérifié</p>
+                <div className="min-w-0">
+                  <h3 className="font-semibold text-sm sm:text-base text-gray-900 truncate">Vendeur Pro</h3>
+                  <p className="text-xs text-gray-600 truncate">Niveau 3 • Vérifié</p>
                 </div>
               </div>
-              <div className="mt-3 pt-3 border-t border-orange-200">
-                <div className="flex items-center justify-between text-sm">
+              <div className="mt-2 sm:mt-3 pt-2 sm:pt-3 border-t border-orange-200">
+                <div className="flex items-center justify-between text-xs sm:text-sm">
                   <span className="text-gray-600">Classement</span>
                   <span className="font-semibold text-orange-600">#{sellerStats.ranking}</span>
                 </div>
-                <div className="flex items-center justify-between text-sm">
+                <div className="flex items-center justify-between text-xs sm:text-sm">
                   <span className="text-gray-600">Note moyenne</span>
                   <span className="font-semibold text-yellow-600">{sellerStats.averageRating}★</span>
                 </div>
@@ -2033,7 +2083,7 @@ function SellerDashboardPageInner() {
               {/* Statistiques principales */}
               <AutoScrollRail
                 ariaLabel="Statistiques principales du vendeur"
-                className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6"
+                className="auto-scroll-rail--grid2 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6"
                 itemClassName="auto-scroll-rail-item--stat"
               >
                 <Card className="bg-gradient-to-br from-orange-50 to-orange-100 border-orange-200 shadow-sm">

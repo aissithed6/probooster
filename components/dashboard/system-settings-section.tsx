@@ -142,7 +142,7 @@ export default function SystemSettingsSection() {
   return (
     <div className="space-y-6">
       {/* En-tête avec statistiques système */}
-      <div className="grid grid-cols-1 md:grid-cols-4 gap-6">
+      <div className="grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-6">
         <Card className="bg-gradient-to-br from-purple-50 to-purple-100 border-purple-200">
           <CardHeader className="pb-3">
             <CardTitle className="text-sm font-medium text-purple-700">Performance</CardTitle>

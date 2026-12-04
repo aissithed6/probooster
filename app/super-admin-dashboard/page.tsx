@@ -909,55 +909,60 @@ function SuperAdminDashboardClient() {
   }
 
   return (
-    <div className="min-h-screen bg-gray-50">
+    <div className="min-h-screen bg-gray-50 dashboard-mobile-compact">
       {/* En-tête du tableau de bord */}
       <div className="bg-white border-b border-gray-200">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex flex-wrap items-center justify-between gap-2 py-3 sm:h-16 sm:py-0">
-            <div className="flex min-w-0 items-center gap-3">
+          <div className="flex items-center justify-between gap-2 py-2 sm:h-16 sm:py-0">
+            <div className="flex min-w-0 items-center gap-2 sm:gap-3">
               {resolvedLogoSrc ? (
                 <img
                   src={resolvedLogoSrc}
                   alt={`${resolvedSiteName} Logo`}
-                  className="h-10 w-auto object-contain"
+                  className="h-8 sm:h-10 w-auto object-contain"
                 />
               ) : null}
-              <div className="p-2 bg-gradient-to-r from-orange-500 to-red-500 rounded-lg">
-                <Shield className="h-6 w-6 text-white" />
+              <div className="p-1.5 sm:p-2 bg-gradient-to-r from-orange-500 to-red-500 rounded-lg shrink-0">
+                <Shield className="h-5 w-5 sm:h-6 sm:w-6 text-white" />
               </div>
               <div className="min-w-0">
-                <h1 className="break-anywhere text-xl font-bold text-gray-900">{resolvedSiteName} - {userMode.label}</h1>
-                <p className="text-sm text-gray-600">{userMode.subtitle}</p>
+                <h1 className="break-anywhere text-sm sm:text-xl font-bold text-gray-900 truncate">{resolvedSiteName} - {userMode.label}</h1>
+                <p className="hidden sm:block text-sm text-gray-600">{userMode.subtitle}</p>
               </div>
             </div>
             
-            <div className="flex flex-wrap items-center gap-2">
+            <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
               <Button 
                 variant="outline" 
                 size="sm"
                 onClick={() => setShowAlertsModal(true)}
-                className="border-orange-300 text-orange-700 hover:bg-orange-50 hover:border-orange-400"
+                className="border-orange-300 text-orange-700 hover:bg-orange-50 hover:border-orange-400 h-8 sm:h-9 px-2 sm:px-3"
+                title="Alertes système"
               >
-                <AlertTriangle className="h-3 w-3 mr-1" />
-                {stats.systemAlerts} Alertes
+                <AlertTriangle className="h-3 w-3 sm:mr-1" />
+                <span className="hidden sm:inline">{stats.systemAlerts} Alertes</span>
+                <span className="sm:hidden text-xs font-semibold">{stats.systemAlerts}</span>
               </Button>
               <Button 
                 variant="outline" 
                 size="sm"
                 onClick={() => setShowMessagesModal(true)}
-                className="border-blue-300 text-blue-700 hover:bg-blue-50 hover:border-blue-400"
+                className="border-blue-300 text-blue-700 hover:bg-blue-50 hover:border-blue-400 h-8 sm:h-9 px-2 sm:px-3"
+                title="Messages"
               >
-                <MessageSquare className="h-3 w-3 mr-1" />
-                {stats.unreadMessages} Messages
+                <MessageSquare className="h-3 w-3 sm:mr-1" />
+                <span className="hidden sm:inline">{stats.unreadMessages} Messages</span>
+                <span className="sm:hidden text-xs font-semibold">{stats.unreadMessages}</span>
               </Button>
               <Button 
                 variant="outline" 
                 size="sm"
                 onClick={() => setShowConfigModal(true)}
-                className="hover:bg-gray-50"
+                className="hover:bg-gray-50 h-8 sm:h-9 px-2 sm:px-3"
+                title="Configuration"
               >
-                <Settings className="h-4 w-4 mr-2" />
-                Configuration
+                <Settings className="h-4 w-4 sm:mr-2" />
+                <span className="hidden sm:inline">Configuration</span>
               </Button>
             </div>
           </div>
@@ -1004,7 +1009,7 @@ function SuperAdminDashboardClient() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
         <AutoScrollRail
           ariaLabel="Statistiques globales"
-          className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-4 mb-6"
+          className="auto-scroll-rail--grid2 grid grid-cols-2 lg:grid-cols-5 gap-3 sm:gap-4 mb-6"
           itemClassName="auto-scroll-rail-item--stat"
         >
           <Card className="bg-gradient-to-r from-blue-50 to-blue-100 border-blue-200">
@@ -1093,9 +1098,33 @@ function SuperAdminDashboardClient() {
 
       {/* Layout principal avec barre latérale et contenu */}
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-8">
+        {/* Rail horizontal des sections - MOBILE (sticky, type app native) */}
+        <div className="lg:hidden sticky top-[var(--app-header-h)] z-30 -mx-4 sm:-mx-6 px-4 sm:px-6 py-2 bg-gradient-to-br from-orange-50 via-white to-red-50/95 backdrop-blur-sm border-b border-orange-100/60">
+          <div className="flex gap-2 overflow-x-auto pb-1 -mx-1 px-1 snap-x snap-mandatory scrollbar-hide">
+            {allowedSections.map((section) => {
+              const IconComponent = section.icon
+              const isActive = activeSection === section.id
+              return (
+                <button
+                  key={section.id}
+                  onClick={() => navigateToSection(section.id)}
+                  className={`relative snap-start shrink-0 flex flex-col items-center justify-center gap-1 min-w-[72px] h-[60px] px-2 rounded-xl border transition-all ${
+                    isActive
+                      ? `bg-gradient-to-br ${section.color} text-white border-transparent shadow-md`
+                      : 'bg-white text-gray-600 border-gray-200 hover:bg-orange-50'
+                  }`}
+                >
+                  <IconComponent className={`h-5 w-5 ${isActive ? 'text-white' : 'text-gray-500'}`} />
+                  <span className="line-clamp-2 text-center text-[10px] font-medium leading-tight">{section.title}</span>
+                </button>
+              )
+            })}
+          </div>
+        </div>
+
         <div className="flex flex-col gap-6 lg:flex-row">
-          {/* Barre latérale gauche */}
-          <div className="w-full flex-shrink-0 lg:w-80">
+          {/* Barre latérale gauche - cachée sur mobile (remplacée par le rail horizontal sticky) */}
+          <div className="hidden lg:block w-full flex-shrink-0 lg:w-80">
             <div className="bg-white rounded-lg border border-gray-200 p-4">
               <h3 className="text-lg font-semibold text-gray-900 mb-4">Sections d'Administration</h3>
               

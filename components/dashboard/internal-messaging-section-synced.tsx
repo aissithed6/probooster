@@ -364,7 +364,7 @@ export default function InternalMessagingSectionSyncedClient() {
         </CardHeader>
       </Card>
 
-      <div className="grid grid-cols-1 md:grid-cols-4 gap-6">
+      <div className="grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-6">
         <Card className="bg-gradient-to-br from-green-50 to-green-100 border-green-200">
           <CardHeader className="pb-3">
             <CardTitle className="text-sm font-medium text-green-700">Messages Reçus</CardTitle>

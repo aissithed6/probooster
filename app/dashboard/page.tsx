@@ -7927,7 +7927,7 @@ Pro Booster - Votre marketplace de confiance
                 {/* Statistiques principales */}
                 <AutoScrollRail
                   ariaLabel="Statistiques principales du compte"
-                  className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6"
+                  className="auto-scroll-rail--grid2 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6"
                   itemClassName="auto-scroll-rail-item--stat"
                 >
                   <Card className="bg-gradient-to-br from-blue-50 to-blue-100 border-blue-200">
@@ -8077,6 +8077,8 @@ Pro Booster - Votre marketplace de confiance
 
                 {/* Commandes récentes et vendeurs favoris */}
                 <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                  {/* Cartes d'information : 2 par ligne sur mobile, intégrées à la grille parente sur desktop */}
+                  <div className="grid grid-cols-2 lg:contents gap-3 sm:gap-6">
                   {/* Commandes récentes */}
                   <Card>
                     <CardHeader>
@@ -8232,6 +8234,7 @@ Pro Booster - Votre marketplace de confiance
                         ))}
                       </CardContent>
                     </Card>
+                  </div>
 
                   {/* Graphiques d'activité */}
                   <div className="grid grid-cols-1 gap-6">
@@ -8353,7 +8356,7 @@ Pro Booster - Votre marketplace de confiance
                     {/* Statistiques des commandes */}
                     <AutoScrollRail
                       ariaLabel="Statistiques des commandes"
-                      className="grid grid-cols-1 md:grid-cols-4 gap-3 sm:gap-4 mb-6"
+                      className="auto-scroll-rail--grid2 grid grid-cols-1 md:grid-cols-4 gap-3 sm:gap-4 mb-6"
                       itemClassName="auto-scroll-rail-item--stat"
                     >
                       <Card 
@@ -10250,7 +10253,7 @@ Pro Booster - Votre marketplace de confiance
                 Valeur: {formatCurrency(pointsEstimatedValue)} • {userPoints} points
               </div>
                       
-                      <div className="grid grid-cols-1 md:grid-cols-3 gap-4 max-w-2xl mx-auto">
+                      <div className="grid grid-cols-3 gap-2 sm:gap-4 max-w-2xl mx-auto">
                         <div className="bg-white rounded-lg p-4 shadow-sm">
                           <div className="text-2xl font-bold text-green-600">{dashboardData?.stats?.totalPoints || 0}</div>
                           <div className="text-sm text-gray-600">Points gagnés</div>
@@ -10271,7 +10274,7 @@ Pro Booster - Votre marketplace de confiance
                 {/* Statistiques détaillées */}
                 <AutoScrollRail
                   ariaLabel="Statistiques détaillées des points"
-                  className="grid grid-cols-1 md:grid-cols-4 gap-4 sm:gap-6"
+                  className="auto-scroll-rail--grid2 grid grid-cols-1 md:grid-cols-4 gap-4 sm:gap-6"
                   itemClassName="auto-scroll-rail-item--stat"
                 >
                   <Card className="bg-gradient-to-br from-blue-50 to-blue-100 border-blue-200">
@@ -11250,7 +11253,7 @@ Pro Booster - Votre marketplace de confiance
                 </Card>
 
                 {/* Statistiques de la messagerie */}
-                <div className="grid grid-cols-1 gap-6 md:grid-cols-4">
+                <div className="grid grid-cols-2 gap-3 sm:gap-6 md:grid-cols-4">
                   <Card className="bg-gradient-to-br from-blue-50 via-blue-100 to-blue-200 border-blue-200">
                     <CardHeader className="pb-3">
                       <CardTitle className="text-sm font-medium text-blue-700">Messages reçus</CardTitle>
@@ -12002,7 +12005,7 @@ Pro Booster - Votre marketplace de confiance
                 ) : (
                   <>
                     {/* En-tête avec statistiques IA */}
-                    <div className="grid grid-cols-1 md:grid-cols-4 gap-6">
+                    <div className="grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-6">
                   <Card 
                     className="bg-gradient-to-br from-purple-50 to-purple-100 border-purple-200 hover:shadow-lg transition-all duration-300 cursor-pointer hover:scale-105"
                     onClick={() => {
@@ -12461,7 +12464,7 @@ Pro Booster - Votre marketplace de confiance
             {activeTab === 'promotions' && (
               <div className="space-y-6">
                 {/* En-tête avec statistiques des promotions */}
-                <div className="grid grid-cols-1 md:grid-cols-4 gap-6">
+                <div className="grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-6">
                   <Card className={`bg-gradient-to-br from-red-50 to-red-100 border-red-200 ${promotionsStatsLoading ? 'animate-pulse' : ''}`}>
                     <CardHeader className="pb-3">
                       <CardTitle className="text-sm font-medium text-red-700">Promotions Actives</CardTitle>
@@ -12739,7 +12742,7 @@ Pro Booster - Votre marketplace de confiance
             {activeTab === 'notifications' && (
               <div className="space-y-6">
                 {/* En-tête avec statistiques des notifications */}
-                <div className="grid grid-cols-1 md:grid-cols-4 gap-6">
+                <div className="grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-6">
                   <Card className="bg-gradient-to-br from-orange-50 to-orange-100 border-[#ff6600] border-opacity-30">
                     <CardHeader className="pb-3">
                       <CardTitle className="text-sm font-medium text-[#ff6600]">Total Notifications</CardTitle>

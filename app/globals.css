@@ -3215,18 +3215,57 @@ table {
    Réduit proportionnellement les tailles de police sur petits écrans
    sans avoir à modifier chaque classe du fichier page.tsx (~17k lignes). */
 @media (max-width: 767px) {
-  .dashboard-mobile-compact .text-4xl { font-size: 1.5rem !important; line-height: 2rem !important; }
-  .dashboard-mobile-compact .text-3xl { font-size: 1.25rem !important; line-height: 1.75rem !important; }
-  .dashboard-mobile-compact .text-2xl { font-size: 1.125rem !important; line-height: 1.75rem !important; }
-  .dashboard-mobile-compact .text-xl { font-size: 1rem !important; line-height: 1.5rem !important; }
-  .dashboard-mobile-compact .text-lg { font-size: 0.95rem !important; line-height: 1.5rem !important; }
-  .dashboard-mobile-compact .text-base { font-size: 0.875rem !important; line-height: 1.375rem !important; }
-  .dashboard-mobile-compact .text-sm { font-size: 0.8rem !important; line-height: 1.25rem !important; }
-  .dashboard-mobile-compact .text-xs { font-size: 0.72rem !important; line-height: 1.1rem !important; }
+  .dashboard-mobile-compact .text-6xl { font-size: 2rem !important; line-height: 2.15rem !important; }
+  .dashboard-mobile-compact .text-5xl { font-size: 1.75rem !important; line-height: 2rem !important; }
+  .dashboard-mobile-compact .text-4xl { font-size: 1.375rem !important; line-height: 1.75rem !important; }
+  .dashboard-mobile-compact .text-3xl { font-size: 1.125rem !important; line-height: 1.5rem !important; }
+  .dashboard-mobile-compact .text-2xl { font-size: 1.05rem !important; line-height: 1.5rem !important; }
+  .dashboard-mobile-compact .text-xl { font-size: 0.95rem !important; line-height: 1.35rem !important; }
+  .dashboard-mobile-compact .text-lg { font-size: 0.9rem !important; line-height: 1.35rem !important; }
+  .dashboard-mobile-compact .text-base { font-size: 0.83rem !important; line-height: 1.3rem !important; }
+  .dashboard-mobile-compact .text-sm { font-size: 0.78rem !important; line-height: 1.2rem !important; }
+  .dashboard-mobile-compact .text-xs { font-size: 0.69rem !important; line-height: 1.05rem !important; }
 
   /* Réduction des espacements de cartes sur mobile */
-  .dashboard-mobile-compact .p-6 { padding: 0.875rem !important; }
-  .dashboard-mobile-compact .p-4 { padding: 0.625rem !important; }
-  .dashboard-mobile-compact .space-y-6 > * + * { margin-top: 0.75rem !important; }
-  .dashboard-mobile-compact .space-y-4 > * + * { margin-top: 0.5rem !important; }
+  .dashboard-mobile-compact .p-6 { padding: 0.75rem !important; }
+  .dashboard-mobile-compact .p-4 { padding: 0.55rem !important; }
+  .dashboard-mobile-compact .space-y-6 > * + * { margin-top: 0.65rem !important; }
+  .dashboard-mobile-compact .space-y-4 > * + * { margin-top: 0.45rem !important; }
+
+  /* Compactage global des gouttières de grilles / rails */
+  .dashboard-mobile-compact .gap-6 { gap: 0.65rem !important; }
+  .dashboard-mobile-compact .gap-4 { gap: 0.5rem !important; }
+  .dashboard-mobile-compact .gap-3 { gap: 0.45rem !important; }
+
+  /* Rails de statistiques transformés en grilles fixes (aspect app native) */
+  .dashboard-mobile-compact .auto-scroll-rail--grid2 {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    overflow: visible !important;
+    gap: 0.5rem !important;
+  }
+  .dashboard-mobile-compact .auto-scroll-rail--grid3 {
+    display: grid !important;
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    overflow: visible !important;
+    gap: 0.4rem !important;
+  }
+  .dashboard-mobile-compact .auto-scroll-rail--grid2 > *,
+  .dashboard-mobile-compact .auto-scroll-rail--grid3 > * {
+    flex-basis: auto !important;
+    min-width: 0 !important;
+    width: auto !important;
+  }
+
+  /* Rangées de cartes KPI : 2 par ligne sur mobile au lieu de s'empiler.
+     Cible uniquement les grilles 3/4 colonnes (statistiques, résumés),
+     sans toucher aux grilles de contenu à 2 colonnes. */
+  .dashboard-mobile-compact .grid-cols-1.md\:grid-cols-3,
+  .dashboard-mobile-compact .grid-cols-1.md\:grid-cols-4,
+  .dashboard-mobile-compact .grid-cols-1.lg\:grid-cols-3,
+  .dashboard-mobile-compact .grid-cols-1.lg\:grid-cols-4,
+  .dashboard-mobile-compact .grid-cols-1.md\:grid-cols-2.lg\:grid-cols-3,
+  .dashboard-mobile-compact .grid-cols-1.md\:grid-cols-2.lg\:grid-cols-4 {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
 }
