@@ -299,32 +299,15 @@ function SellerDashboardPageInner() {
   }, [])
 
   const navigateToTab = useCallback(
-    (tabId: string, mode: 'push' | 'replace' = 'push') => {
-      const slug = SELLER_TAB_SLUG_BY_ID[tabId]
-      const nextUrl = slug ? `/seller-dashboard/${slug}` : '/seller-dashboard'
-
+    (tabId: string) => {
+      // Navigation 100% par état : on ne modifie JAMAIS le chemin de l'URL.
+      // Changer le chemin (router.push OU window.history.pushState) déclenche une
+      // navigation Next.js (app-router.js patche pushState/replaceState et
+      // redispatch ACTION_RESTORE) qui remonte la page et réinitialise activeTab
+      // à 'overview'.
       setActiveTab(tabId)
-
-      if (typeof window !== 'undefined') {
-        try {
-          if (mode === 'replace') {
-            window.history.replaceState(null, '', nextUrl)
-          } else {
-            window.history.pushState(null, '', nextUrl)
-          }
-          return
-        } catch {
-          // fallback below
-        }
-      }
-
-      if (mode === 'replace') {
-        router.replace(nextUrl)
-      } else {
-        router.push(nextUrl)
-      }
     },
-    [router]
+    []
   )
 
   useEffect(() => {
@@ -353,7 +336,7 @@ function SellerDashboardPageInner() {
     const rawHashTab = String((window.location.hash || '').replace(/^#/, '') ?? '').trim().toLowerCase()
     const next = rawQueryTab || rawHashTab
     if (next && sellerDashboardSections.some((s) => s.id === next)) {
-      navigateToTab(next, 'replace')
+      navigateToTab(next)
     }
   }, [navigateToTab, searchParams])
 

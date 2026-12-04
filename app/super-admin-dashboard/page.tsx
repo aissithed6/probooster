@@ -286,38 +286,20 @@ function SuperAdminDashboardClient() {
   }, [router, user?.id])
 
   /**
-   * Navigation par état : on met à jour l'état ACTIF immédiatement, puis on
-   * synchronise l'URL via l'API History (pushState/replaceState) SANS déclencher
-   * de navigation Next.js. Cela évite le remontage de la page (route [section])
-   * qui réinitialisait la section à 'overview' et relançait tous les fetchs.
+   * Navigation par état uniquement (aucune modification d'URL) : c'est le seul
+   * moyen fiable de changer de section sans remonter la route [section].
    */
   const navigateToSection = useCallback(
-    (sectionId: string, mode: 'push' | 'replace' = 'push') => {
-      const slug = SECTION_SLUG_BY_ID[sectionId]
-      const nextUrl = slug ? `/super-admin-dashboard/${slug}` : '/super-admin-dashboard'
-
+    (sectionId: string) => {
+      // Navigation 100% par état : on ne modifie JAMAIS le chemin de l'URL.
+      // Changer le chemin (router.push OU window.history.pushState) déclenche une
+      // navigation Next.js : app-router.js patche pushState/replaceState et
+      // redispatch une action ACTION_RESTORE qui remonte la route [section] et
+      // réinitialise activeSection à 'overview'. D'où le symptôme « le clic ne fait
+      // rien » / « ça revient à la vue d'ensemble ».
       setActiveSection(sectionId)
-
-      if (typeof window !== 'undefined') {
-        try {
-          if (mode === 'replace') {
-            window.history.replaceState(null, '', nextUrl)
-          } else {
-            window.history.pushState(null, '', nextUrl)
-          }
-          return
-        } catch {
-          // fallback ci-dessous
-        }
-      }
-
-      if (mode === 'replace') {
-        router.replace(nextUrl)
-      } else {
-        router.push(nextUrl)
-      }
     },
-    [router]
+    []
   )
 
   /**
