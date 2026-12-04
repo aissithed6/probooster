@@ -29,6 +29,7 @@ import {
   Heart,
   Sparkles
 } from "lucide-react"
+import AutoScrollRail from "@/components/ui/auto-scroll-rail"
 
 export default function FAQPage() {
   const [searchQuery, setSearchQuery] = useState("")
@@ -308,11 +309,15 @@ export default function FAQPage() {
 
         {/* Categories */}
                  {!searchQuery && (
-           <div className="mb-12">
-             <h2 className="text-3xl font-bold text-gray-900 mb-8 text-center hover:text-[#ff6600] transition-colors duration-300">Catégories</h2>
-             <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+           <div className="faq-categories-section mb-12">
+             <h2 className="faq-categories-title text-3xl font-bold text-gray-900 mb-8 text-center hover:text-[#ff6600] transition-colors duration-300">Catégories</h2>
+             <AutoScrollRail
+               ariaLabel="Catégories de la FAQ"
+               className="faq-categories-rail grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3 md:gap-6"
+               itemClassName="faq-category-card"
+             >
                {categories.map((category, index) => (
-                 <Card 
+                 <Card
                    key={category.id}
                    className={`border-0 shadow-lg hover:shadow-xl transition-all duration-300 transform hover:-translate-y-1 cursor-pointer group ${
                      activeCategory === category.id ? 'ring-2 ring-[#ff6600]' : ''
@@ -324,7 +329,7 @@ export default function FAQPage() {
                        <div className={`w-12 h-12 bg-gradient-to-r ${category.color} rounded-lg flex items-center justify-center group-hover:scale-110 transition-transform duration-300 animate-float`} style={{ animationDelay: `${index * 0.2}s` }}>
                          <category.icon className="h-6 w-6 text-white group-hover:animate-bounce" />
                        </div>
-                       <div>
+                       <div className="min-w-0">
                          <CardTitle className="text-lg group-hover:text-[#ff6600] transition-colors duration-300">{category.title}</CardTitle>
                          <p className="text-gray-600 text-sm group-hover:text-gray-800 transition-colors duration-300">{category.count} questions</p>
                        </div>
@@ -332,24 +337,24 @@ export default function FAQPage() {
                    </CardHeader>
                  </Card>
                ))}
-             </div>
+             </AutoScrollRail>
            </div>
          )}
 
         {/* FAQ List */}
-                 <div className="mb-16">
-           <h2 className="text-3xl font-bold text-gray-900 mb-8 text-center hover:text-[#ff6600] transition-colors duration-300">
+                 <div className="faq-list-section mb-16">
+           <h2 className="faq-list-title text-3xl font-bold text-gray-900 mb-8 text-center hover:text-[#ff6600] transition-colors duration-300">
              {searchQuery ? `Résultats pour "${searchQuery}"` : `Questions - ${categories.find(c => c.id === activeCategory)?.title}`}
            </h2>
-           <div className="max-w-4xl mx-auto space-y-4">
+           <div className="faq-list max-w-4xl mx-auto space-y-4">
              {filteredFaqs.map((faq, index) => (
-               <Card key={index} className="border-0 shadow-lg hover:shadow-xl transition-all duration-300 group">
-                 <CardHeader 
-                   className="cursor-pointer"
+               <Card key={index} className="faq-item border-0 shadow-lg hover:shadow-xl transition-all duration-300 group">
+                 <CardHeader
+                   className="faq-item-header cursor-pointer"
                    onClick={() => toggleFaq(`faq-${index}`)}
                  >
                    <div className="flex items-center justify-between gap-2">
-                     <CardTitle className="text-lg min-w-0 break-words group-hover:text-[#ff6600] transition-colors duration-300">{faq.question}</CardTitle>
+                     <CardTitle className="faq-item-question text-lg min-w-0 break-words group-hover:text-[#ff6600] transition-colors duration-300">{faq.question}</CardTitle>
                      {expandedFaq === `faq-${index}` ? (
                        <ChevronUp className="h-5 w-5 text-[#ff6600] animate-bounce" />
                      ) : (
@@ -358,7 +363,7 @@ export default function FAQPage() {
                    </div>
                  </CardHeader>
                  {expandedFaq === `faq-${index}` && (
-                   <CardContent>
+                   <CardContent className="faq-item-content">
                      <p className="text-gray-600 leading-relaxed group-hover:text-gray-800 transition-colors duration-300">{faq.answer}</p>
                    </CardContent>
                  )}
@@ -368,37 +373,37 @@ export default function FAQPage() {
          </div>
 
         {/* Contact CTA */}
-                 <div className="bg-gradient-to-r from-[#ff6600] to-orange-500 rounded-2xl p-8 text-center text-white">
-           <h2 className="text-3xl font-bold mb-4 hover:text-shimmer transition-all duration-300">Vous n'avez pas trouvé votre réponse ?</h2>
-           <p className="text-xl mb-6 opacity-90 hover:opacity-100 transition-opacity duration-300">
+                 <div className="faq-cta bg-gradient-to-r from-[#ff6600] to-orange-500 rounded-2xl p-8 text-center text-white">
+           <h2 className="faq-cta-title text-3xl font-bold mb-4 hover:text-shimmer transition-all duration-300">Vous n'avez pas trouvé votre réponse ?</h2>
+           <p className="faq-cta-text text-xl mb-6 opacity-90 hover:opacity-100 transition-opacity duration-300">
              Notre équipe support est là pour vous aider
            </p>
-                       <div className="flex flex-col sm:flex-row flex-wrap gap-4 justify-center">
-              <Button 
-                variant="secondary" 
+                       <div className="faq-cta-actions flex flex-row flex-nowrap gap-2 justify-center">
+              <Button
+                variant="secondary"
                 size="lg"
-                className="bg-white text-[#ff6600] hover:bg-gray-100 px-8 py-4 text-lg group transition-all duration-300 hover:scale-105"
+                className="min-w-0 flex-1 bg-white px-2 py-3 text-xs text-[#ff6600] group transition-all duration-300 hover:bg-gray-100 hover:scale-105 sm:flex-none sm:px-8 sm:py-4 sm:text-lg"
                 onClick={() => window.open('https://probooster.online', '_blank')}
               >
-                <MessageCircle className="mr-2 h-5 w-5 group-hover:animate-bounce" />
-                <span className="group-hover:translate-x-1 transition-transform duration-300">Chat en ligne</span>
+                <MessageCircle className="mr-1 h-4 w-4 group-hover:animate-bounce sm:h-5 sm:w-5 sm:mr-2" />
+                <span className="group-hover:translate-x-1 transition-transform duration-300">Chat</span>
               </Button>
-              <Button 
-                variant="outline" 
+              <Button
+                variant="outline"
                 size="lg"
-                className="bg-[#ff6600] border-white text-white hover:bg-white hover:text-[#ff6600] px-8 py-4 text-lg group transition-all duration-300 hover:scale-105"
+                className="min-w-0 flex-1 bg-[#ff6600] border-white px-2 py-3 text-xs text-white group transition-all duration-300 hover:bg-white hover:text-[#ff6600] hover:scale-105 sm:flex-none sm:px-8 sm:py-4 sm:text-lg"
                 onClick={() => window.open('mailto:support@probooster.online', '_blank')}
               >
-                <Mail className="mr-2 h-5 w-5 group-hover:animate-bounce" />
-                <span className="group-hover:translate-x-1 transition-transform duration-300">Envoyer un email</span>
+                <Mail className="mr-1 h-4 w-4 group-hover:animate-bounce sm:h-5 sm:w-5 sm:mr-2" />
+                <span className="group-hover:translate-x-1 transition-transform duration-300">Email</span>
               </Button>
-              <Button 
-                variant="outline" 
+              <Button
+                variant="outline"
                 size="lg"
-                className="bg-[#ff6600] border-white text-white hover:bg-white hover:text-[#ff6600] px-8 py-4 text-lg group transition-all duration-300 hover:scale-105"
+                className="min-w-0 flex-1 bg-[#ff6600] border-white px-2 py-3 text-xs text-white group transition-all duration-300 hover:bg-white hover:text-[#ff6600] hover:scale-105 sm:flex-none sm:px-8 sm:py-4 sm:text-lg"
                 onClick={() => window.open('tel:+22991505757', '_blank')}
               >
-                <Phone className="mr-2 h-5 w-5 group-hover:animate-bounce" />
+                <Phone className="mr-1 h-4 w-4 group-hover:animate-bounce sm:h-5 sm:w-5 sm:mr-2" />
                 <span className="group-hover:translate-x-1 transition-transform duration-300">Appeler</span>
               </Button>
             </div>
