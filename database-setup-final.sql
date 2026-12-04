@@ -24,7 +24,7 @@ CREATE TABLE IF NOT EXISTS public.user_profiles (
     phone TEXT,
     address TEXT,
     city TEXT,
-    country TEXT DEFAULT 'Côte d''Ivoire',
+    country TEXT DEFAULT 'Bénin',
     postal_code TEXT,
     bio TEXT,
     website TEXT,

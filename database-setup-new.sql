@@ -69,7 +69,7 @@ CREATE TABLE IF NOT EXISTS public.user_profiles (
     phone VARCHAR(20),
     address TEXT,
     city VARCHAR(100),
-    country VARCHAR(100) DEFAULT 'Côte d''Ivoire',
+    country VARCHAR(100) DEFAULT 'Bénin',
     postal_code VARCHAR(20),
     bio TEXT,
     website TEXT,

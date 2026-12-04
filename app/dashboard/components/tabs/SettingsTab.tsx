@@ -15,6 +15,7 @@ import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Switch } from '@/components/ui/switch';
 import { Label } from '@/components/ui/label';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
+import { COUNTRIES_SORTED } from '@/lib/countries';
 import { Separator } from '@/components/ui/separator';
 import { Badge } from '@/components/ui/badge';
 import { UserProfile } from '@/app/dashboard/types';
@@ -70,7 +71,7 @@ export function SettingsTab({
   });
 
   // Initialiser le formulaire avec react-hook-form
-  const { register, handleSubmit, formState: { errors }, reset } = useForm<ProfileFormValues>({
+  const { register, handleSubmit, formState: { errors }, reset, setValue, watch } = useForm<ProfileFormValues>({
     resolver: zodResolver(profileFormSchema),
     defaultValues: {
       fullName: profile?.name || '',
@@ -79,7 +80,7 @@ export function SettingsTab({
       address: profile?.address || '',
       city: profile?.city || '',
       postalCode: profile?.postalCode || '',
-      country: profile?.country || 'France',
+      country: profile?.country || 'Bénin',
       bio: profile?.bio || '',
     },
   });
@@ -274,16 +275,20 @@ export function SettingsTab({
 
                 <div className="space-y-2">
                   <Label htmlFor="country">Pays</Label>
-                  <Select disabled={!isEditing}>
+                  <Select
+                    disabled={!isEditing}
+                    value={watch('country')}
+                    onValueChange={(value) => setValue('country', value, { shouldValidate: true })}
+                  >
                     <SelectTrigger>
                       <SelectValue placeholder="Sélectionner un pays" />
                     </SelectTrigger>
                     <SelectContent>
-                      <SelectItem value="france">France</SelectItem>
-                      <SelectItem value="belgique">Belgique</SelectItem>
-                      <SelectItem value="suisse">Suisse</SelectItem>
-                      <SelectItem value="canada">Canada</SelectItem>
-                      <SelectItem value="autres">Autres</SelectItem>
+                      {COUNTRIES_SORTED.map((country) => (
+                        <SelectItem key={country.code} value={country.name}>
+                          {country.name}
+                        </SelectItem>
+                      ))}
                     </SelectContent>
                   </Select>
                 </div>

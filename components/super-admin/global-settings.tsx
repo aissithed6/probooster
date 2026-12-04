@@ -22,6 +22,7 @@ import {
 } from 'lucide-react'
 import { useNotifications } from '@/components/ui/modern-notification'
 import { getClientAccessToken, supabase } from '@/lib/supabase'
+import { COUNTRIES_SORTED } from '@/lib/countries'
 
 // Interfaces pour la configuration globale
 interface SiteConfig {
@@ -1370,15 +1371,11 @@ Sitemap: https://marketplace-innovante.com/sitemap.xml`
                       <SelectValue />
                     </SelectTrigger>
                     <SelectContent>
-                      <SelectItem value="Côte d'Ivoire">Côte d'Ivoire</SelectItem>
-                      <SelectItem value="France">France</SelectItem>
-                      <SelectItem value="Sénégal">Sénégal</SelectItem>
-                      <SelectItem value="Mali">Mali</SelectItem>
-                      <SelectItem value="Burkina Faso">Burkina Faso</SelectItem>
-                      <SelectItem value="Bénin">Bénin</SelectItem>
-                      <SelectItem value="Togo">Togo</SelectItem>
-                      <SelectItem value="Niger">Niger</SelectItem>
-                      <SelectItem value="Ghana">Ghana</SelectItem>
+                      {COUNTRIES_SORTED.map((country) => (
+                        <SelectItem key={country.code} value={country.name}>
+                          {country.name}
+                        </SelectItem>
+                      ))}
                     </SelectContent>
                   </Select>
                 </div>

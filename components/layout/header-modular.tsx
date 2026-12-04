@@ -1169,6 +1169,25 @@ export default function HeaderModular({
   const hideUserActions = pathname?.startsWith('/auth')
   const resolvedLoggedIn = Boolean(user)
 
+  // La barre de navigation basse (footer) n'est affichée que dans les
+  // tableaux de bord et uniquement après connexion de l'utilisateur.
+  const isDashboardRoute = useMemo(() => {
+    const path = pathname || ''
+    return ['/dashboard', '/seller-dashboard', '/super-admin-dashboard', '/driver-dashboard']
+      .some((prefix) => path === prefix || path.startsWith(`${prefix}/`))
+  }, [pathname])
+
+  const showAppBottomNav = resolvedLoggedIn && isDashboardRoute
+
+  // Réserve (ou libère) l'espace de la barre basse mobile selon son affichage.
+  useEffect(() => {
+    if (typeof document === 'undefined') return
+    document.body.classList.toggle('has-app-bottom-nav', showAppBottomNav)
+    return () => {
+      document.body.classList.remove('has-app-bottom-nav')
+    }
+  }, [showAppBottomNav])
+
   useEffect(() => {
     const initialBalance = Number((loyaltyPoints as any)?.points_balance ?? 0)
     const initialFcfa = Number((loyaltyPoints as any)?.fcfa_value ?? 0)
@@ -1806,15 +1825,15 @@ export default function HeaderModular({
         unreadChatCount={unreadChatMessages}
       />
 
-      {/* Navigation inférieure type app native (mobile seulement) */}
-      <MobileBottomNav
-        profileHref={resolvedLoggedIn ? getDashboardPath(userRole, 'profile') : '/auth/login'}
-        onCartClick={() => {
-          if (resolvedLoggedIn) setShowCartModal(true)
-          else router.push('/auth/login')
-        }}
-        onChatClick={() => setIsAnyChatOpen(true)}
-      />
+      {/* Navigation inférieure type app native (mobile seulement).
+          Affichée uniquement après connexion et dans les tableaux de bord. */}
+      {showAppBottomNav && (
+        <MobileBottomNav
+          profileHref={getDashboardPath(userRole, 'profile')}
+          onCartClick={() => setShowCartModal(true)}
+          onChatClick={() => setIsAnyChatOpen(true)}
+        />
+      )}
 
     </header>
   )

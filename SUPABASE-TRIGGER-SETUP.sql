@@ -31,7 +31,7 @@ BEGIN
     VALUES (NEW.id, 
             COALESCE(user_metadata->>'first_name', 'Prénom'),
             COALESCE(user_metadata->>'last_name', 'Nom'),
-            'Côte d''Ivoire');
+            'Bénin');
     
     -- Créer automatiquement les points de fidélité
     INSERT INTO public.loyalty_points (user_id, points_balance, fcfa_value)

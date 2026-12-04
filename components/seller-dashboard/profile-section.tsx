@@ -20,6 +20,7 @@ import { Progress } from '@/components/ui/progress'
 import { Separator } from '@/components/ui/separator'
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from '@/components/ui/dialog'
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
+import { COUNTRIES_SORTED } from '@/lib/countries'
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'
 import { Textarea } from '@/components/ui/textarea'
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar'
@@ -720,15 +721,25 @@ export default function ProfileSection({
                 </div>
                 <div>
                   <Label htmlFor="country">Pays</Label>
-                  <Input
-                    id="country"
+                  <Select
                     value={formData.address.country}
-                    onChange={(e) => setFormData({
+                    onValueChange={(value) => setFormData({
                       ...formData,
-                      address: { ...formData.address, country: e.target.value }
+                      address: { ...formData.address, country: value }
                     })}
                     disabled={!isEditing}
-                  />
+                  >
+                    <SelectTrigger id="country">
+                      <SelectValue placeholder="Sélectionnez un pays" />
+                    </SelectTrigger>
+                    <SelectContent>
+                      {COUNTRIES_SORTED.map((country) => (
+                        <SelectItem key={country.code} value={country.name}>
+                          {country.name}
+                        </SelectItem>
+                      ))}
+                    </SelectContent>
+                  </Select>
                 </div>
               </div>
             </CardContent>

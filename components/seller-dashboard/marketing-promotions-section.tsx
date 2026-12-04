@@ -44,6 +44,7 @@ import {
   StopCircle
 } from 'lucide-react'
 import { useNotifications } from '../../hooks/use-notifications'
+import { COUNTRIES_SORTED, countryFlag } from '@/lib/countries'
 import { useConfirm } from '@/components/ui/confirm-dialog'
 import { supabase } from '../../lib/supabase'
 import {
@@ -2950,18 +2951,11 @@ export default function MarketingPromotionsSection() {
                       </SelectTrigger>
                       <SelectContent>
                         <SelectItem value="Tous">Tous les pays</SelectItem>
-                        <SelectItem value="Côte d'Ivoire">🇨🇮 Côte d&apos;Ivoire</SelectItem>
-                        <SelectItem value="Sénégal">🇸🇳 Sénégal</SelectItem>
-                        <SelectItem value="Cameroun">🇨🇲 Cameroun</SelectItem>
-                        <SelectItem value="Bénin">🇧🇯 Bénin</SelectItem>
-                        <SelectItem value="Mali">🇲🇱 Mali</SelectItem>
-                        <SelectItem value="Burkina Faso">🇧🇫 Burkina Faso</SelectItem>
-                        <SelectItem value="Nigeria">🇳🇬 Nigeria</SelectItem>
-                        <SelectItem value="Ghana">🇬🇭 Ghana</SelectItem>
-                        <SelectItem value="Maroc">🇲🇦 Maroc</SelectItem>
-                        <SelectItem value="Tunisie">🇹🇳 Tunisie</SelectItem>
-                        <SelectItem value="France">🇫🇷 France</SelectItem>
-                        <SelectItem value="USA">🇺🇸 USA</SelectItem>
+                        {COUNTRIES_SORTED.map((country) => (
+                          <SelectItem key={country.code} value={country.name}>
+                            {countryFlag(country.code)} {country.name}
+                          </SelectItem>
+                        ))}
                         <SelectItem value="Autre">Autre</SelectItem>
                       </SelectContent>
                     </Select>

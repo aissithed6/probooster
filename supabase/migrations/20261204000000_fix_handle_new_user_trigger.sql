@@ -58,7 +58,7 @@ BEGIN
     first_name_val := COALESCE(NULLIF(user_metadata->>'first_name', ''), 'Prénom');
     last_name_val  := COALESCE(NULLIF(user_metadata->>'last_name', ''), 'Nom');
     phone_val      := NULLIF(user_metadata->>'phone', '');
-    country_val    := COALESCE(NULLIF(user_metadata->>'country', ''), 'Côte d''Ivoire');
+    country_val    := COALESCE(NULLIF(user_metadata->>'country', ''), 'Bénin');
 
     -- -------------------------------------------------
     -- INSERT 1 : public.users

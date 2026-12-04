@@ -111,6 +111,7 @@ import { Label } from '@/components/ui/label'
 import { Input } from '@/components/ui/input'
 import { Textarea } from '@/components/ui/textarea'
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
+import { COUNTRIES_SORTED } from '@/lib/countries'
 import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group'
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle, DialogTrigger } from '@/components/ui/dialog'
 import {
@@ -876,7 +877,7 @@ function DashboardPageContent() {
     fullName: '',
     email: '',
     phone: '',
-    country: '',
+    country: 'Bénin',
     address: '',
     avatar: '/placeholder.jpg'
   })
@@ -4767,7 +4768,7 @@ function DashboardPageContent() {
       fullName: fullName || prev.fullName || user?.email || '',
       email: user?.email || prev.email || '',
       phone: profile?.phone || prev.phone || '',
-      country: profile?.country || prev.country || '',
+      country: profile?.country || prev.country || 'Bénin',
       address: profile?.address || prev.address || '',
       avatar: profile?.avatar_url || prev.avatar || '/placeholder.jpg'
     }))
@@ -14840,11 +14841,11 @@ Pro Booster - Votre marketplace de confiance
                     <SelectValue placeholder="Sélectionnez un pays" />
                   </SelectTrigger>
                   <SelectContent>
-                    <SelectItem value="Bénin">Bénin</SelectItem>
-                    <SelectItem value="Nigeria">Nigeria</SelectItem>
-                    <SelectItem value="Côte d'Ivoire">Côte d'Ivoire</SelectItem>
-                    <SelectItem value="Ghana">Ghana</SelectItem>
-                    <SelectItem value="Sénégal">Sénégal</SelectItem>
+                    {COUNTRIES_SORTED.map((country) => (
+                      <SelectItem key={country.code} value={country.name}>
+                        {country.name}
+                      </SelectItem>
+                    ))}
                   </SelectContent>
                 </Select>
               </div>

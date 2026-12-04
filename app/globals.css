@@ -1201,6 +1201,12 @@
 @media (max-width: 767px) {
   :root {
     --app-header-h: 56px;
+    --app-bottom-nav-h: 0px;
+  }
+
+  /* La barre de navigation basse mobile n'apparaît que dans les tableaux de bord,
+     une fois l'utilisateur connecté : l'espace n'est réservé que dans ce cas. */
+  body.has-app-bottom-nav {
     --app-bottom-nav-h: 64px;
   }
 }

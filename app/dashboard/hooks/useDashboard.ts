@@ -69,7 +69,7 @@ export const useDashboard = () => {
         street: '123 Rue de la Paix',
         city: 'Paris',
         postalCode: '75001',
-        country: 'France',
+        country: 'Bénin',
       },
       paymentMethod: 'credit_card',
       paymentStatus: 'paid',
@@ -145,7 +145,7 @@ export const useDashboard = () => {
         address: '123 Rue de la Paix',
         city: 'Paris',
         postalCode: '75001',
-        country: 'France',
+        country: 'Bénin',
         avatar: '/images/avatars/default.png',
         bio: 'Je suis passionné par la mode éco-responsable !',
         preferences: {
