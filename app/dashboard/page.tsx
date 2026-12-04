@@ -13,6 +13,7 @@ import AutoScrollRail from '@/components/ui/auto-scroll-rail'
 import { useMoney } from '@/lib/hooks/use-money'
 import { Checkbox } from '@/components/ui/checkbox'
 import {
+  ArrowLeft,
   ShoppingBag,
   MessageCircle,
   MessageSquare,
@@ -2223,6 +2224,7 @@ function DashboardPageContent() {
 
   // États pour les fonctionnalités du chat
   const [chatActiveTab, setChatActiveTab] = useState<'conversations' | 'produits'>('conversations')
+  const [mobileChatView, setMobileChatView] = useState<'list' | 'thread'>('list')
   const [chatInput, setChatInput] = useState('')
   const [selectedChatPartner, setSelectedChatPartner] = useState<ChatContact | null>(null)
 
@@ -3693,6 +3695,7 @@ function DashboardPageContent() {
       setSelectedChatId(null)
       setSelectedChatPartner(null)
       setOpeningChatContact(null)
+      setMobileChatView('list')
       setIsVendorShopModalOpen(false)
       return
     }
@@ -3725,6 +3728,7 @@ function DashboardPageContent() {
         if (existingSession?.id) {
           setChatActiveTab('conversations')
           setSelectedChatId(String(existingSession.id))
+          setMobileChatView('thread')
           setSelectedChatPartner({
             id: String(existingSession.id),
             partnerId: vendorId,
@@ -3771,6 +3775,7 @@ function DashboardPageContent() {
 
         setChatActiveTab('conversations')
         setSelectedChatId(String(session.id))
+        setMobileChatView('thread')
         setSelectedChatPartner({
           id: String(session.id),
           partnerId: vendorId,
@@ -8626,15 +8631,15 @@ Pro Booster - Votre marketplace de confiance
             )}
 
             {activeTab === 'chat' && (
-              <div className="space-y-6">
+              <div className="space-y-3 sm:space-y-6">
                 {/* Section CHAT - Interface moderne et stylée */}
                 <Card className="border-0 shadow-lg bg-white">
-                  <CardHeader className="pb-4">
+                  <CardHeader className="px-4 py-3 pb-3 sm:p-6 sm:pb-4">
                     <CardTitle className="flex flex-wrap items-center justify-between gap-2">
-                      <div className="flex items-center space-x-3">
-                        <MessageCircle className="w-6 h-6 text-orange-600" />
-                        <span className="text-xl font-bold text-gray-900">Messages</span>
-                        <Badge variant="secondary" className="bg-orange-100 text-orange-700 font-medium">
+                      <div className="flex min-w-0 items-center gap-2 sm:gap-3">
+                        <MessageCircle className="h-5 w-5 shrink-0 text-orange-600 sm:h-6 sm:w-6" />
+                        <span className="text-base font-bold text-gray-900 sm:text-xl">Messages</span>
+                        <Badge variant="secondary" className="bg-orange-100 text-orange-700 text-[10px] font-medium sm:text-xs">
                           {dashboardData?.sellers?.filter(s => s.isOnline)?.length || 0} en ligne
                         </Badge>
                       </div>
@@ -8650,11 +8655,11 @@ Pro Booster - Votre marketplace de confiance
                     </CardTitle>
                   </CardHeader>
                   <CardContent className="p-0">
-                    <div className="flex h-[600px] bg-gray-50 rounded-lg overflow-hidden border border-gray-200">
+                    <div className="relative flex h-[calc(100dvh-21rem)] min-h-[360px] max-h-[600px] overflow-hidden rounded-lg border border-gray-200 bg-gray-50 md:h-[600px] md:min-h-0">
                       {/* Panneau gauche - Liste des conversations */}
-                      <div className="w-1/3 bg-white border-r border-gray-200 flex flex-col">
+                      <div className={`${mobileChatView === 'thread' ? 'hidden md:flex' : 'flex'} min-h-0 w-full flex-col border-r border-gray-200 bg-white md:w-1/3`}>
                         {/* Barre de recherche */}
-                        <div className="p-4 border-b border-gray-100">
+                        <div className="border-b border-gray-100 p-3 sm:p-4">
                           <div className="relative">
                             <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 w-4 h-4 text-gray-400" />
                             <Input
@@ -8667,9 +8672,9 @@ Pro Booster - Votre marketplace de confiance
                         </div>
 
                         {/* Onglets et contenu */}
-                        <div className="flex-1 overflow-y-auto">
-                          <Tabs value={chatActiveTab} onValueChange={(value) => setChatActiveTab(value as 'conversations' | 'produits')} className="w-full h-full flex flex-col">
-                            <div className="px-4 pt-2">
+                        <div className="min-h-0 flex-1 overflow-hidden">
+                          <Tabs value={chatActiveTab} onValueChange={(value) => setChatActiveTab(value as 'conversations' | 'produits')} className="flex h-full w-full min-h-0 flex-col">
+                            <div className="px-3 pt-2 sm:px-4">
                               <TabsList className="grid w-full grid-cols-2 bg-gray-100 p-1">
                                 <TabsTrigger 
                                   value="conversations" 
@@ -8686,7 +8691,7 @@ Pro Booster - Votre marketplace de confiance
                               </TabsList>
                             </div>
 
-                            <TabsContent value="conversations" className="mt-0 flex-1">
+                            <TabsContent value="conversations" className="mt-0 min-h-0 flex-1 overflow-y-auto">
                               <div className="space-y-1 p-2">
                                 {selectedChatIdsList.length > 0 && (
                                   <div className="mb-2 flex items-center justify-between gap-2 rounded-lg border border-orange-200 bg-orange-50 px-3 py-2">
@@ -8799,6 +8804,7 @@ Pro Booster - Votre marketplace de confiance
                                     onClick={() => {
                                       setSelectedChatId(contact.id)
                                       setSelectedChatPartner(contact)
+                                      setMobileChatView('thread')
                                     }}
                                     className={`p-3 rounded-lg cursor-pointer transition-all duration-200 hover:bg-orange-50 ${
                                       selectedChatId === contact.id ? 'bg-orange-100 border border-orange-200' : 'hover:border-orange-100'
@@ -8844,7 +8850,7 @@ Pro Booster - Votre marketplace de confiance
                               </div>
                             </TabsContent>
 
-                            <TabsContent value="produits" className="mt-0 flex-1 flex flex-col">
+                            <TabsContent value="produits" className="mt-0 flex min-h-0 flex-1 flex-col overflow-hidden">
                               {/* Champ de recherche spécifique aux produits */}
                               <div className="p-3 border-b border-gray-100">
                                 <div className="relative">
@@ -8859,7 +8865,7 @@ Pro Booster - Votre marketplace de confiance
                               </div>
                               
                               {/* Liste des produits */}
-                              <div className="flex-1 overflow-y-auto">
+                              <div className="min-h-0 flex-1 overflow-y-auto">
                                 <div className="space-y-1 p-2">
                                   {realChatProducts
                                     .filter(product => {
@@ -8922,6 +8928,8 @@ Pro Booster - Votre marketplace de confiance
 
                                               // Sélectionner la conversation immédiatement
                                               setSelectedChatId(session.id)
+                                              setChatActiveTab('conversations')
+                                              setMobileChatView('thread')
 
                                               // Injecter la session dans le dashboard local si elle n'existe pas encore
                                               setDashboardDataRaw((prev) => {
@@ -9042,20 +9050,31 @@ Pro Booster - Votre marketplace de confiance
                       </div>
 
                       {/* Panneau droit - Zone de chat */}
-                      <div className="flex-1 bg-white flex flex-col">
+                      <div className={`${mobileChatView === 'list' ? 'hidden md:flex' : 'flex'} min-h-0 w-full min-w-0 flex-col bg-white md:flex-1`}>
                         {selectedChatContact || openingChatContact ? (
                           <>
                             {/* En-tête de la conversation */}
-                            <div className="p-4 border-b border-gray-200 bg-gradient-to-r from-orange-50 to-white">
-                              <div className="flex items-center justify-between">
-                                <div className="flex items-center space-x-3">
-                                  <Avatar className="w-10 h-10 border-2 border-orange-200 bg-gradient-to-br from-orange-100 to-orange-200 text-orange-700 font-semibold">
+                            <div className="shrink-0 border-b border-gray-200 bg-gradient-to-r from-orange-50 to-white p-2.5 sm:p-4">
+                              <div className="flex min-w-0 items-center justify-between gap-2">
+                                <div className="flex min-w-0 items-center gap-2 sm:gap-3">
+                                  <Button
+                                    type="button"
+                                    variant="ghost"
+                                    size="icon"
+                                    className="h-9 w-9 shrink-0 text-gray-600 hover:bg-orange-100 hover:text-orange-700 md:hidden"
+                                    onClick={() => setMobileChatView('list')}
+                                    aria-label="Retour à la liste des conversations"
+                                    title="Retour aux conversations"
+                                  >
+                                    <ArrowLeft className="h-5 w-5" />
+                                  </Button>
+                                  <Avatar className="h-9 w-9 shrink-0 border-2 border-orange-200 bg-gradient-to-br from-orange-100 to-orange-200 font-semibold text-orange-700 sm:h-10 sm:w-10">
                                     <AvatarFallback>{(selectedChatContact ?? openingChatContact)!.initials}</AvatarFallback>
                                   </Avatar>
-                                  <div>
-                                    <h3 className="font-semibold text-gray-900">{(selectedChatContact ?? openingChatContact)!.displayName}</h3>
-                                    <div className="flex items-center space-x-2 text-sm text-gray-600">
-                                      <span>Discussion</span>
+                                  <div className="min-w-0">
+                                    <h3 className="truncate text-sm font-semibold text-gray-900 sm:text-base">{(selectedChatContact ?? openingChatContact)!.displayName}</h3>
+                                    <div className="flex min-w-0 items-center gap-1.5 text-[11px] text-gray-600 sm:gap-2 sm:text-sm">
+                                      <span className="shrink-0">Discussion</span>
                                       {(selectedChatContact ?? openingChatContact)!.lastMessageAt && (
                                         <>
                                           <span className="text-gray-400">•</span>
@@ -9071,11 +9090,11 @@ Pro Booster - Votre marketplace de confiance
                                     </div>
                                   </div>
                                 </div>
-                                <div className="flex items-center space-x-2">
+                                <div className="flex shrink-0 items-center gap-1 sm:gap-2">
                                   <Button 
                                     variant="ghost" 
-                                    size="sm" 
-                                    className="text-gray-600 hover:text-orange-600 relative group"
+                                    size="icon"
+                                    className="group relative h-8 w-8 text-gray-600 hover:text-orange-600 sm:h-9 sm:w-9"
                                     onClick={() => setIsVendorShopModalOpen(true)}
                                     title="Voir la boutique"
                                   >
@@ -9085,7 +9104,7 @@ Pro Booster - Votre marketplace de confiance
                                     type="button"
                                     variant="outline"
                                     size="sm"
-                                    className="border-orange-200 text-orange-700 hover:bg-orange-50"
+                                    className="h-8 gap-1 border-orange-200 px-2 text-orange-700 hover:bg-orange-50 sm:h-9 sm:px-3"
                                     onClick={(e) => {
                                       e.preventDefault()
                                       setIsMessageSelectMode((prev) => {
@@ -9096,9 +9115,11 @@ Pro Booster - Votre marketplace de confiance
                                         return next
                                       })
                                     }}
+                                    aria-label={isMessageSelectMode ? 'Quitter la sélection des messages' : 'Sélectionner des messages'}
                                     title="Sélectionner des messages"
                                   >
-                                    {isMessageSelectMode ? 'Quitter sélection' : 'Sélection'}
+                                    <Check className="h-4 w-4" />
+                                    <span className="hidden sm:inline">{isMessageSelectMode ? 'Quitter sélection' : 'Sélection'}</span>
                                   </Button>
                                   <DropdownMenu>
                                     <DropdownMenuTrigger asChild>
@@ -9525,7 +9546,7 @@ Pro Booster - Votre marketplace de confiance
                             </Dialog>
 
                             {/* Zone des messages */}
-                            <div className="flex-1 p-4 overflow-y-auto bg-gray-50">
+                            <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain bg-gray-50 p-3 sm:p-4">
                               {isMessageSelectMode ? (
                                 <div className="mb-3 flex flex-wrap items-center justify-between gap-2 rounded-lg border border-orange-200 bg-orange-50 px-3 py-2">
                                   <div className="text-sm text-orange-800 font-medium">
@@ -9853,9 +9874,9 @@ Pro Booster - Votre marketplace de confiance
                             </div>
 
                             {/* Zone de saisie */}
-                            <div className="p-4 border-t border-gray-200 bg-white">
-                              <div className="flex items-end space-x-3">
-                                <div className="flex-1 bg-gray-50 border border-gray-200 rounded-2xl p-3">
+                            <div className="shrink-0 border-t border-gray-200 bg-white p-2.5 sm:p-4">
+                              <div className="flex items-end gap-2 sm:gap-3">
+                                <div className="min-w-0 flex-1 rounded-2xl border border-gray-200 bg-gray-50 p-2.5 sm:p-3">
                                   <div className="mb-2 flex items-center gap-2">
                                     <Button
                                       type="button"
@@ -9971,7 +9992,7 @@ Pro Booster - Votre marketplace de confiance
                                     value={chatInput}
                                     onChange={(e) => setChatInput(e.target.value)}
                                     placeholder="Écrire un message..."
-                                    className="flex-1 bg-transparent border-0 focus-visible:ring-0 text-sm resize-none min-h-[48px]"
+                                    className="min-h-[42px] flex-1 resize-none border-0 bg-transparent text-sm focus-visible:ring-0 sm:min-h-[48px]"
                                     rows={1}
                                     onKeyDown={(e) => {
                                       if (e.key === 'Enter' && !e.shiftKey) {
@@ -9983,12 +10004,13 @@ Pro Booster - Votre marketplace de confiance
                                 </div>
                                 <Button
                                   type="button"
-                                  className="bg-orange-500 hover:bg-orange-600 text-white rounded-full px-6 py-3 shadow-lg"
+                                  className="h-10 w-10 shrink-0 rounded-full bg-orange-500 p-0 text-white shadow-lg hover:bg-orange-600 sm:h-auto sm:w-auto sm:px-6 sm:py-3"
                                   onClick={handleSendMessage}
                                   disabled={!chatInput.trim() || !selectedChatId || isRecording}
+                                  aria-label="Envoyer le message"
                                 >
-                                  <Send className="w-4 h-4 mr-2" />
-                                  Envoyer
+                                  <Send className="h-4 w-4 sm:mr-2" />
+                                  <span className="hidden sm:inline">Envoyer</span>
                                 </Button>
                               </div>
                             </div>
