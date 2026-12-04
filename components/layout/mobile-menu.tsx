@@ -2,8 +2,11 @@
 
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
-import { X, Home, Search, ShoppingCart, Heart, User, BarChart3, Truck, LogOut, Settings, Grid, Flame, Sparkles, Store, Headphones } from 'lucide-react'
+import { X, Home, Search, ShoppingCart, Heart, User, BarChart3, Truck, LogOut, Settings, Grid, Flame, Sparkles, Store, Headphones, Coins } from 'lucide-react'
 import { useAuth } from '@/contexts/AuthContext'
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
+
+type MobileMenuCurrency = 'xof' | 'eur' | 'usd' | 'gbp'
 
 interface MobileMenuProps {
   isOpen: boolean
@@ -11,9 +14,14 @@ interface MobileMenuProps {
   profileHref: string
   onOpenCart: () => void
   onOpenWishlist: () => void
+  onOpenCompare: () => void
+  onOpenDelivery: () => void
+  currency: MobileMenuCurrency
+  onCurrencyChange: (currency: MobileMenuCurrency) => void
   cartCount?: number
   wishlistCount?: number
   compareCount?: number
+  deliveryCount?: number
 }
 
 export default function MobileMenu({
@@ -22,9 +30,14 @@ export default function MobileMenu({
   profileHref,
   onOpenCart,
   onOpenWishlist,
+  onOpenCompare,
+  onOpenDelivery,
+  currency,
+  onCurrencyChange,
   cartCount = 0,
   wishlistCount = 0,
   compareCount = 0,
+  deliveryCount = 0,
 }: MobileMenuProps) {
   const pathname = usePathname()
   const { user, signOut } = useAuth()
@@ -148,6 +161,50 @@ export default function MobileMenu({
                 <Heart className="w-5 h-5" />
                 <span className="text-xs font-medium">Favoris</span>
               </button>
+              <button
+                onClick={onOpenCompare}
+                className="relative flex flex-col items-center gap-1.5 px-3 py-3 rounded-xl bg-card text-foreground hover:bg-accent transition-colors border border-border"
+                aria-label={`Comparer${compareCount > 0 ? `, ${compareCount} produit${compareCount > 1 ? 's' : ''}` : ''}`}
+              >
+                <BarChart3 className="w-5 h-5 text-blue-500" />
+                {compareCount > 0 && (
+                  <span className="absolute right-3 top-2 flex h-5 min-w-5 items-center justify-center rounded-full bg-blue-500 px-1 text-[10px] text-white">
+                    {compareCount}
+                  </span>
+                )}
+                <span className="text-xs font-medium">Comparer</span>
+              </button>
+              <button
+                onClick={onOpenDelivery}
+                className="relative flex flex-col items-center gap-1.5 px-3 py-3 rounded-xl bg-card text-foreground hover:bg-accent transition-colors border border-border"
+                aria-label={`Livraisons${deliveryCount > 0 ? `, ${deliveryCount} en cours` : ''}`}
+              >
+                <Truck className="w-5 h-5" />
+                {deliveryCount > 0 && (
+                  <span className="absolute right-3 top-2 flex h-5 min-w-5 items-center justify-center rounded-full bg-red-500 px-1 text-[10px] text-white">
+                    {deliveryCount}
+                  </span>
+                )}
+                <span className="text-xs font-medium">Livraisons</span>
+              </button>
+            </div>
+
+            <div className="flex items-center justify-between gap-3 rounded-xl border border-border bg-card px-4 py-3">
+              <div className="flex items-center gap-3 text-sm font-medium text-foreground">
+                <Coins className="h-5 w-5 text-orange-500" />
+                <span>Devise</span>
+              </div>
+              <Select value={currency} onValueChange={(value) => onCurrencyChange(value as MobileMenuCurrency)}>
+                <SelectTrigger className="h-9 w-28">
+                  <SelectValue />
+                </SelectTrigger>
+                <SelectContent>
+                  <SelectItem value="xof">F CFA</SelectItem>
+                  <SelectItem value="eur">EUR</SelectItem>
+                  <SelectItem value="usd">USD</SelectItem>
+                  <SelectItem value="gbp">GBP</SelectItem>
+                </SelectContent>
+              </Select>
             </div>
 
             <nav className="space-y-1 mt-6">

@@ -4,7 +4,7 @@ import { useMemo, useState, useEffect, useRef, useCallback, ReactNode } from "re
 import { usePathname, useRouter } from "next/navigation"
 import Link from "next/link"
 import Image from "next/image"
-import { Search, ChevronDown, Gift, Heart, ShoppingCart, User, ChevronLeft, ChevronRight, Home, ShoppingBag, Grid, Flame, Sparkles, Store, Headphones, Lock, Truck, LogOut, Settings, CreditCard, Bell, Package, MapPin, Clock, CheckCircle, X, Share2, Coins, Star, BarChart3, Shield, Trash2, Zap, Smartphone, RefreshCw, Phone, Mail, Minus, Plus, Calculator, Info, Calendar, MessageCircle, MessageSquare, FileText, Download, Copy, Printer, HelpCircle, Save, Globe, ArrowLeft, ArrowRight, Volume2, RotateCcw, AlertTriangle, List, Menu, BookOpen, Send, Users, Building, Car, Camera, Music, Gamepad2, Palette, Wrench, Hammer, Drill, Ruler, Microscope, TestTube, Atom, Dna, Leaf, Flower, Sun, Moon, Cloud, Wind, Rainbow, Umbrella, Snowflake, Droplets, Waves, Fish, Bird, Cat, Dog, Rabbit, Mouse, Rat, Turtle, Shell, Diamond, Bone, Eye, Glasses, Shirt, Wallet, Backpack, Briefcase, Bed, Table, Apple, Play, Smile, Paperclip } from "lucide-react"
+import { Search, Gift, Heart, ShoppingCart, User, ChevronLeft, ChevronRight, Home, ShoppingBag, Grid, Flame, Sparkles, Store, Headphones, Lock, Truck, LogOut, Settings, CreditCard, Bell, Package, MapPin, Clock, CheckCircle, X, Share2, Coins, Star, BarChart3, Shield, Trash2, Zap, Smartphone, RefreshCw, Phone, Mail, Minus, Plus, Calculator, Info, Calendar, MessageCircle, MessageSquare, FileText, Download, Copy, Printer, HelpCircle, Save, Globe, ArrowLeft, ArrowRight, Volume2, RotateCcw, AlertTriangle, List, Menu, BookOpen, Send, Users, Building, Car, Camera, Music, Gamepad2, Palette, Wrench, Hammer, Drill, Ruler, Microscope, TestTube, Atom, Dna, Leaf, Flower, Sun, Moon, Cloud, Wind, Rainbow, Umbrella, Snowflake, Droplets, Waves, Fish, Bird, Cat, Dog, Rabbit, Mouse, Rat, Turtle, Shell, Diamond, Bone, Eye, Glasses, Shirt, Wallet, Backpack, Briefcase, Bed, Table, Apple, Play, Smile, Paperclip } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
@@ -24,6 +24,7 @@ import {
 import { ClientDeliveryService, type ClientDelivery } from "@/lib/services/client-delivery-service"
 import { ClientPointsService } from "@/lib/services/client-points-service"
 import { useAuth } from "@/contexts/AuthContext"
+import { useUserPreferences } from "@/contexts/UserPreferencesContext"
 import { useClientPoints } from "@/lib/hooks/use-client-points"
 import { usePublicGlobalSettings } from "@/contexts/PublicGlobalSettingsContext"
 
@@ -141,6 +142,7 @@ export default function HeaderModular({
   
   // États avec valeurs par défaut
   const { user, userProfile, loyaltyPoints, signOut } = useAuth()
+  const { systemPrefs, setCurrency } = useUserPreferences()
   const { balance, estimatedValue, basePointValue, configuration } = useClientPoints()
   const [isLoggedIn, setIsLoggedIn] = useState(false)
   const [userPoints, setUserPoints] = useState(() => {
@@ -158,7 +160,6 @@ export default function HeaderModular({
   const [mobileSearchOpen, setMobileSearchOpen] = useState(false)
   const [mobileSearchResults, setMobileSearchResults] = useState<MobileSearchProduct[]>([])
   const [mobileSearchLoading, setMobileSearchLoading] = useState(false)
-  const [selectedCurrency, setSelectedCurrency] = useState("fcfa")
   const [showCartModal, setShowCartModal] = useState(false)
   const [showWishlistModal, setShowWishlistModal] = useState(false)
   const [showDeliveryModal, setShowDeliveryModal] = useState(false)
@@ -1366,15 +1367,18 @@ export default function HeaderModular({
               renderGuestActions()
             ) : resolvedLoggedIn ? (
               <>
-                <Select value={selectedCurrency} onValueChange={setSelectedCurrency}>
+                <Select
+                  value={systemPrefs.currency}
+                  onValueChange={(value) => setCurrency(value as typeof systemPrefs.currency)}
+                >
                   <SelectTrigger className="hidden w-24 rounded-full border-gray-500 bg-gray-600 px-3 py-2 text-white md:flex">
                     <SelectValue />
-                    <ChevronDown className="ml-1 h-4 w-4" />
                   </SelectTrigger>
                   <SelectContent>
-                    <SelectItem value="fcfa">F CFA</SelectItem>
+                    <SelectItem value="xof">F CFA</SelectItem>
                     <SelectItem value="eur">EUR</SelectItem>
                     <SelectItem value="usd">USD</SelectItem>
+                    <SelectItem value="gbp">GBP</SelectItem>
                   </SelectContent>
                 </Select>
 
@@ -1773,9 +1777,22 @@ export default function HeaderModular({
           if (resolvedLoggedIn) setShowWishlistModal(true)
           else router.push('/auth/login')
         }}
+        onOpenCompare={() => {
+          setIsMobileMenuOpen(false)
+          if (resolvedLoggedIn) setShowCompareModal(true)
+          else router.push('/auth/login')
+        }}
+        onOpenDelivery={() => {
+          setIsMobileMenuOpen(false)
+          if (resolvedLoggedIn) setShowDeliveryModal(true)
+          else router.push('/auth/login')
+        }}
+        currency={systemPrefs.currency}
+        onCurrencyChange={setCurrency}
         cartCount={cartItems}
         wishlistCount={wishlistItems}
         compareCount={compareListLength}
+        deliveryCount={deliveriesInProgressCount}
       />
 
       {/* Navigation inférieure type app native (mobile seulement) */}
