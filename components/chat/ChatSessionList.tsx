@@ -1,6 +1,6 @@
 'use client'
 
-import React, { useEffect, useMemo, useState } from 'react'
+import React, { useEffect, useState } from 'react'
 import { useChatContext } from '@/lib/chat-context-supabase'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
@@ -17,7 +17,11 @@ interface VendorItem {
   email: string | null
 }
 
-export const ChatSessionList: React.FC = () => {
+interface ChatSessionListProps {
+  onSelectSession?: () => void
+}
+
+export const ChatSessionList: React.FC<ChatSessionListProps> = ({ onSelectSession }) => {
   const { user } = useAuth()
   const {
     chatSessions,
@@ -84,6 +88,7 @@ export const ChatSessionList: React.FC = () => {
     const sessionId = await createChatSession(sellerId, sellerName)
     if (sessionId) {
       openChatSession(sessionId)
+      onSelectSession?.()
       setIsVendorPickerOpen(false)
     }
   }
@@ -107,13 +112,18 @@ export const ChatSessionList: React.FC = () => {
   )
 
   return (
-    <div className="w-80 border-r border-gray-200 bg-white flex flex-col min-h-0">
+    <div className="flex h-full min-h-0 w-full flex-col border-r-0 border-gray-200 bg-white md:w-80 md:border-r">
       {/* En-tête */}
-      <div className="p-4 border-b border-gray-200">
-        <div className="flex items-center justify-between mb-4">
-          <h2 className="text-lg font-semibold text-gray-900">Conversations</h2>
+      <div className="shrink-0 border-b border-gray-200 p-3 sm:p-4">
+        <div className="mb-3 flex items-center justify-between sm:mb-4">
+          <h2 className="text-base font-semibold text-gray-900 sm:text-lg">Conversations</h2>
           {canStartNewChat && (
-            <Button size="sm" onClick={handleNewChat} className="bg-[#ff6600] hover:bg-[#e55a00] text-white">
+            <Button
+              size="icon"
+              onClick={handleNewChat}
+              aria-label="Commencer une nouvelle conversation"
+              className="h-10 w-10 rounded-xl bg-[#ff6600] text-white hover:bg-[#e55a00]"
+            >
               <Plus className="w-4 h-4" />
             </Button>
           )}
@@ -147,13 +157,18 @@ export const ChatSessionList: React.FC = () => {
             </div>
           ) : (
             filteredSessions.map((session) => (
-              <div
+              <button
+                type="button"
                 key={session.id}
-                onClick={() => openChatSession(session.id)}
-                className={`p-3 rounded-lg cursor-pointer transition-colors ${
-                  session.isActive
-                    ? 'bg-orange-50 border border-orange-200'
-                    : 'hover:bg-gray-50'
+                onClick={() => {
+                  openChatSession(session.id)
+                  onSelectSession?.()
+                }}
+                aria-current={activeChatSession?.id === session.id ? 'true' : undefined}
+                className={`w-full rounded-xl p-3 text-left transition-colors ${
+                  activeChatSession?.id === session.id
+                    ? 'border border-orange-200 bg-orange-50'
+                    : 'border border-transparent hover:bg-gray-50'
                 }`}
               >
                 <div className="flex items-start space-x-3">
@@ -194,7 +209,7 @@ export const ChatSessionList: React.FC = () => {
                     </div>
                   </div>
                 </div>
-              </div>
+              </button>
             ))
           )}
         </div>
@@ -202,7 +217,7 @@ export const ChatSessionList: React.FC = () => {
 
       {canStartNewChat && (
         <Dialog open={isVendorPickerOpen} onOpenChange={setIsVendorPickerOpen}>
-          <DialogContent className="max-w-md">
+          <DialogContent className="z-[10001] w-[calc(100vw_-_2rem)] max-w-md">
             <DialogHeader>
               <DialogTitle>Choisir un vendeur</DialogTitle>
               <DialogDescription>

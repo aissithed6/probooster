@@ -18,33 +18,35 @@ export const GlobalChatSystem: React.FC = () => {
   if (!isAnyChatOpen) return null
 
   return (
-    <div className="fixed inset-0 bg-black/60 z-[9999] flex items-center justify-center p-0 sm:p-4 backdrop-blur-md animate-in fade-in duration-300">
-      <div className="bg-white shadow-2xl w-full max-w-7xl h-full sm:h-[90vh] flex flex-col overflow-hidden sm:rounded-2xl animate-in zoom-in-95 duration-300">
+    <div className="fixed inset-0 z-[9999] flex items-center justify-center bg-black/60 p-0 backdrop-blur-md animate-in fade-in duration-300 md:p-4">
+      <div className="flex h-[100dvh] w-full max-w-7xl flex-col overflow-hidden bg-white shadow-2xl md:h-[90vh] md:rounded-2xl animate-in zoom-in-95 duration-300">
         {/* En-tête du modal */}
-        <div className="flex items-center justify-between p-4 bg-gradient-to-r from-[#ff6600] to-orange-500 text-white shadow-lg z-10">
-          <div className="flex items-center space-x-3">
-            <div className="bg-white/20 p-2 rounded-lg">
-              <MessageCircle className="w-6 h-6 text-white" />
+        <div className="z-10 flex shrink-0 items-center justify-between bg-gradient-to-r from-[#ff6600] to-orange-500 p-3 text-white shadow-lg md:p-4">
+          <div className="flex min-w-0 items-center space-x-2 md:space-x-3">
+            <div className="shrink-0 rounded-lg bg-white/20 p-2">
+              <MessageCircle className="h-5 w-5 text-white md:h-6 md:w-6" />
             </div>
-            <div>
-              <h2 className="text-xl font-bold">
-                Centre de Messagerie Probooster
+            <div className="min-w-0">
+              <h2 className="truncate text-base font-bold md:text-xl">
+                <span className="md:hidden">Messages</span>
+                <span className="hidden md:inline">Centre de Messagerie Probooster</span>
               </h2>
-              <p className="text-xs text-orange-100">Conversations en temps réel synchronisées</p>
+              <p className="hidden text-xs text-orange-100 md:block">Conversations en temps réel synchronisées</p>
             </div>
           </div>
           <Button
             variant="ghost"
             size="icon"
             onClick={() => setIsAnyChatOpen(false)}
-            className="text-white hover:bg-white/20 rounded-full h-10 w-10"
+            aria-label="Fermer la messagerie"
+            className="ml-2 h-10 w-10 shrink-0 rounded-full text-white hover:bg-white/20"
           >
-            <X className="w-6 h-6" />
+            <X className="h-5 w-5 md:h-6 md:w-6" />
           </Button>
         </div>
 
         {/* Contenu du chat */}
-        <div className="flex-1 overflow-hidden bg-gray-50">
+        <div className="min-h-0 flex-1 overflow-hidden bg-gray-50">
           <ChatInterface />
         </div>
       </div>

@@ -11,6 +11,7 @@ import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar'
 import { 
   MessageCircle, 
   Search, 
+  ArrowLeft,
   Send, 
   Paperclip, 
   Smile, 
@@ -31,7 +32,11 @@ import {
 } from 'lucide-react'
 import { useToast } from '@/hooks/use-toast'
 
-export const GlobalChat: React.FC = () => {
+interface GlobalChatProps {
+  onBackToList?: () => void
+}
+
+export const GlobalChat: React.FC<GlobalChatProps> = ({ onBackToList }) => {
   const {
     chatSessions,
     activeChatSession,
@@ -204,16 +209,27 @@ export const GlobalChat: React.FC = () => {
   return (
     <div className="flex-1 flex flex-col h-full min-h-0 overflow-hidden bg-white">
       {/* En-tête du chat */}
-      <div className="border-b border-gray-200 p-4 bg-white">
-        <div className="flex items-center justify-between">
-          <div className="flex items-center space-x-3">
+      <div className="shrink-0 border-b border-gray-200 bg-white p-3 md:p-4">
+        <div className="flex min-w-0 items-center justify-between gap-2">
+          <div className="flex min-w-0 items-center space-x-2 sm:space-x-3">
+            {onBackToList && (
+              <Button
+                variant="ghost"
+                size="icon"
+                onClick={onBackToList}
+                aria-label="Retourner à la liste des conversations"
+                className="h-10 w-10 shrink-0 md:hidden"
+              >
+                <ArrowLeft className="h-5 w-5" />
+              </Button>
+            )}
             <Avatar className="w-10 h-10">
               <AvatarImage src={activeChatSession.sellerAvatar} />
               <AvatarFallback>{activeChatSession.sellerName.charAt(0)}</AvatarFallback>
             </Avatar>
-            <div>
-              <h3 className="font-semibold text-gray-900">{activeChatSession.sellerName}</h3>
-              <p className="text-sm text-gray-500">En ligne</p>
+            <div className="min-w-0">
+              <h3 className="truncate font-semibold text-gray-900">{activeChatSession.sellerName}</h3>
+              <p className="text-xs text-gray-500 sm:text-sm">En ligne</p>
             </div>
           </div>
           <div className="flex items-center space-x-2">
@@ -637,8 +653,8 @@ export const GlobalChat: React.FC = () => {
       </div>
 
       {/* Zone de saisie */}
-      <div className="sticky bottom-0 z-20 border-t border-gray-200 p-4 bg-white">
-        <div className="flex items-center space-x-2">
+      <div className="sticky bottom-0 z-20 shrink-0 border-t border-gray-200 bg-white p-2.5 pb-[calc(env(safe-area-inset-bottom)_+_0.75rem)] md:p-4">
+        <div className="flex min-w-0 items-center space-x-1.5 sm:space-x-2">
           <div className="relative">
             <Button
               variant="ghost"
@@ -703,7 +719,7 @@ export const GlobalChat: React.FC = () => {
             onChange={(e) => setChatInput(e.target.value)}
             onKeyPress={(e) => e.key === 'Enter' && handleSendMessage()}
             placeholder="Tapez votre message..."
-            className="flex-1"
+            className="h-10 min-w-0 flex-1 px-3"
           />
 
           <Button 
