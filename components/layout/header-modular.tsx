@@ -1813,10 +1813,7 @@ export default function HeaderModular({
           if (resolvedLoggedIn) setShowCartModal(true)
           else router.push('/auth/login')
         }}
-        onWishlistClick={() => {
-          if (resolvedLoggedIn) setShowWishlistModal(true)
-          else router.push('/auth/login')
-        }}
+        onChatClick={() => setIsAnyChatOpen(true)}
       />
 
     </header>

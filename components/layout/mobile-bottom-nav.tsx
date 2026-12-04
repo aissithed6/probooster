@@ -2,25 +2,25 @@
 
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
-import { Home, Search, ShoppingCart, Heart, User } from 'lucide-react'
+import { Home, Search, ShoppingCart, MessageCircle, User } from 'lucide-react'
 
 interface MobileBottomNavProps {
   profileHref: string
   onCartClick: () => void
-  onWishlistClick: () => void
+  onChatClick: () => void
 }
 
 export default function MobileBottomNav({
   profileHref,
   onCartClick,
-  onWishlistClick
+  onChatClick
 }: MobileBottomNavProps) {
   const pathname = usePathname()
   const navItems = [
     { href: '/', icon: Home, label: 'Accueil' },
     { href: '/products', icon: Search, label: 'Boutique' },
     { onClick: onCartClick, icon: ShoppingCart, label: 'Panier' },
-    { onClick: onWishlistClick, icon: Heart, label: 'Favoris' },
+    { onClick: onChatClick, icon: MessageCircle, label: 'Chat' },
     { href: profileHref, icon: User, label: 'Profil' },
   ]
 
