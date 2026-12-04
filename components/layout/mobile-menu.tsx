@@ -2,7 +2,7 @@
 
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
-import { X, Home, Search, ShoppingCart, Heart, User, BarChart3, Truck, LogOut, Settings, Grid, Flame, Sparkles, Store, Headphones, Coins } from 'lucide-react'
+import { X, Home, Search, ShoppingCart, Heart, User, BarChart3, Truck, LogOut, Settings, Grid, Flame, Sparkles, Store, Headphones, Coins, MessageCircle } from 'lucide-react'
 import { useAuth } from '@/contexts/AuthContext'
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
 
@@ -16,12 +16,14 @@ interface MobileMenuProps {
   onOpenWishlist: () => void
   onOpenCompare: () => void
   onOpenDelivery: () => void
+  onOpenChat: () => void
   currency: MobileMenuCurrency
   onCurrencyChange: (currency: MobileMenuCurrency) => void
   cartCount?: number
   wishlistCount?: number
   compareCount?: number
   deliveryCount?: number
+  unreadChatCount?: number
 }
 
 export default function MobileMenu({
@@ -32,12 +34,14 @@ export default function MobileMenu({
   onOpenWishlist,
   onOpenCompare,
   onOpenDelivery,
+  onOpenChat,
   currency,
   onCurrencyChange,
   cartCount = 0,
   wishlistCount = 0,
   compareCount = 0,
   deliveryCount = 0,
+  unreadChatCount = 0,
 }: MobileMenuProps) {
   const pathname = usePathname()
   const { user, signOut } = useAuth()
@@ -145,6 +149,26 @@ export default function MobileMenu({
                 <span>Support</span>
               </Link>
             </nav>
+
+            <button
+              type="button"
+              onClick={onOpenChat}
+              className="flex w-full items-center gap-3 rounded-xl border border-orange-200 bg-orange-50 px-4 py-3 text-left text-gray-900 transition-colors hover:bg-orange-100"
+              aria-label={`Ouvrir le chat${unreadChatCount > 0 ? `, ${unreadChatCount} message${unreadChatCount > 1 ? 's' : ''} non lu${unreadChatCount > 1 ? 's' : ''}` : ''}`}
+            >
+              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-orange-500 text-white">
+                <MessageCircle className="h-5 w-5" />
+              </span>
+              <span className="min-w-0 flex-1">
+                <span className="block text-sm font-semibold">Chat</span>
+                <span className="block truncate text-xs text-gray-600">Discuter avec les vendeurs</span>
+              </span>
+              {unreadChatCount > 0 && (
+                <span className="flex h-6 min-w-6 shrink-0 items-center justify-center rounded-full bg-red-500 px-1.5 text-xs font-semibold text-white">
+                  {unreadChatCount > 99 ? '99+' : unreadChatCount}
+                </span>
+              )}
+            </button>
 
             <div className="grid grid-cols-2 gap-3">
               <button

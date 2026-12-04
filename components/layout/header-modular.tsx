@@ -27,6 +27,7 @@ import { useAuth } from "@/contexts/AuthContext"
 import { useUserPreferences } from "@/contexts/UserPreferencesContext"
 import { useClientPoints } from "@/lib/hooks/use-client-points"
 import { usePublicGlobalSettings } from "@/contexts/PublicGlobalSettingsContext"
+import { useChatContext } from "@/lib/chat-context-supabase"
 
 // Import des composants enfants modulaires
 import HeaderCart from "./header-cart"
@@ -143,6 +144,11 @@ export default function HeaderModular({
   // États avec valeurs par défaut
   const { user, userProfile, loyaltyPoints, signOut } = useAuth()
   const { systemPrefs, setCurrency } = useUserPreferences()
+  const { chatSessions, setIsAnyChatOpen } = useChatContext()
+  const unreadChatMessages = useMemo(
+    () => chatSessions.reduce((sum, session) => sum + (session.unreadCount || 0), 0),
+    [chatSessions]
+  )
   const { balance, estimatedValue, basePointValue, configuration } = useClientPoints()
   const [isLoggedIn, setIsLoggedIn] = useState(false)
   const [userPoints, setUserPoints] = useState(() => {
@@ -1787,12 +1793,17 @@ export default function HeaderModular({
           if (resolvedLoggedIn) setShowDeliveryModal(true)
           else router.push('/auth/login')
         }}
+        onOpenChat={() => {
+          setIsMobileMenuOpen(false)
+          setIsAnyChatOpen(true)
+        }}
         currency={systemPrefs.currency}
         onCurrencyChange={setCurrency}
         cartCount={cartItems}
         wishlistCount={wishlistItems}
         compareCount={compareListLength}
         deliveryCount={deliveriesInProgressCount}
+        unreadChatCount={unreadChatMessages}
       />
 
       {/* Navigation inférieure type app native (mobile seulement) */}
