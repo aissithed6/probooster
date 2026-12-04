@@ -219,7 +219,7 @@ export default function Footer() {
           {/* Support */}
           <div className="space-y-4 text-center md:text-left">
             <h3 className="font-semibold text-lg hover:text-[#ff6600] transition-colors duration-300 group-hover:text-shimmer">Support</h3>
-            <ul className="flex flex-col items-center space-y-2 text-sm md:items-start">
+            <ul className="footer-support-links flex flex-wrap justify-center gap-x-5 gap-y-2 text-sm md:flex-col md:items-start md:gap-0 md:space-y-2">
               <li className="group">
                 <Link href="/help" className="inline-block text-gray-300 transition-all duration-300 hover:text-[#ff6600] md:group-hover:translate-x-1">
                   Centre d'aide
@@ -246,7 +246,7 @@ export default function Footer() {
                 </Link>
               </li>
             </ul>
-            <div className="flex flex-col items-center gap-2 text-sm md:items-start">
+            <div className="footer-support-contact flex flex-wrap items-center justify-center gap-x-4 gap-y-2 text-sm md:flex-col md:items-start md:gap-0 md:space-y-2">
               <a 
                 href={`https://wa.me/${resolvedSupportPhone.replace(/\D/g, '')}`} 
                 target="_blank" 

@@ -3144,6 +3144,28 @@ table {
     height: 0.875rem;
     margin: 0 0.15rem !important;
   }
+  .main-content:has(> .faq-page) {
+    padding-bottom: 0;
+  }
+  .faq-page > .container {
+    padding-bottom: 0.75rem !important;
+  }
+  .fixed-footer-bottom > .container {
+    padding-top: 1.25rem !important;
+    padding-bottom: 1.25rem !important;
+  }
+  .footer-support-links {
+    gap: 0.375rem 0.875rem !important;
+  }
+  .footer-support-links a {
+    font-size: 0.8125rem !important;
+  }
+  .footer-support-contact {
+    gap: 0.375rem 0.875rem !important;
+  }
+  .footer-support-contact a {
+    font-size: 0.8125rem !important;
+  }
 }
 
 @keyframes support-faq-reveal {

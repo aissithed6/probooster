@@ -276,7 +276,7 @@ export default function FAQPage() {
     : faqs[activeCategory as keyof typeof faqs] || []
 
   return (
-    <div className="min-h-screen bg-gradient-to-b from-gray-50 to-white">
+    <div className="faq-page min-h-screen bg-gradient-to-b from-gray-50 to-white">
       <div className="container mx-auto px-4 py-8">
         {/* Header */}
         <div className="text-center mb-12">
