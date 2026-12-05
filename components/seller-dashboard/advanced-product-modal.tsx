@@ -2501,22 +2501,22 @@ function AdvancedProductModal({
         <div className="min-w-0 w-full space-y-6">
           {/* Barre d'onglets principale */}
           <Tabs value={activeTab} onValueChange={setActiveTab} className="w-full min-w-0">
-            <div className="overflow-x-auto">
-              <TabsList className="grid w-full grid-cols-9 bg-gray-100 p-1 min-w-max">
-                <TabsTrigger value="general" className="text-xs whitespace-nowrap text-gray-600 hover:text-gray-800">Général</TabsTrigger>
+            <div className="w-full min-w-0 touch-pan-x overflow-x-auto overscroll-x-contain scrollbar-hide">
+              <TabsList className="inline-flex h-auto w-max min-w-full justify-start gap-1 bg-gray-100 p-1">
+                <TabsTrigger value="general" className="shrink-0 whitespace-nowrap px-3 py-2 text-xs text-gray-600 hover:text-gray-800">Général</TabsTrigger>
                 <TabsTrigger 
                   value="pricing" 
-                  className="text-xs whitespace-nowrap bg-gradient-to-r from-orange-100 to-orange-200 border-orange-300 text-orange-800 font-medium data-[state=active]:bg-gradient-to-r data-[state=active]:from-orange-500 data-[state=active]:to-orange-600 data-[state=active]:text-white data-[state=active]:border-orange-600"
+                  className="shrink-0 whitespace-nowrap px-3 py-2 text-xs bg-gradient-to-r from-orange-100 to-orange-200 border-orange-300 text-orange-800 font-medium data-[state=active]:bg-gradient-to-r data-[state=active]:from-orange-500 data-[state=active]:to-orange-600 data-[state=active]:text-white data-[state=active]:border-orange-600"
                 >
                   Prix et Paiements
                 </TabsTrigger>
-                <TabsTrigger value="inventory" className="text-xs whitespace-nowrap">Inventaire</TabsTrigger>
-                <TabsTrigger value="shipping" className="text-xs whitespace-nowrap">Livraison</TabsTrigger>
-                <TabsTrigger value="seo" className="text-xs whitespace-nowrap">SEO</TabsTrigger>
-                <TabsTrigger value="advanced" className="text-xs whitespace-nowrap">Avancé</TabsTrigger>
-                <TabsTrigger value="related" className="text-xs whitespace-nowrap">Produits Liés</TabsTrigger>
-                <TabsTrigger value="social" className="text-xs whitespace-nowrap">Social</TabsTrigger>
-                <TabsTrigger value="ai-seo" className="text-xs whitespace-nowrap">IA & SEO</TabsTrigger>
+                <TabsTrigger value="inventory" className="shrink-0 whitespace-nowrap px-3 py-2 text-xs">Inventaire</TabsTrigger>
+                <TabsTrigger value="shipping" className="shrink-0 whitespace-nowrap px-3 py-2 text-xs">Livraison</TabsTrigger>
+                <TabsTrigger value="seo" className="shrink-0 whitespace-nowrap px-3 py-2 text-xs">SEO</TabsTrigger>
+                <TabsTrigger value="advanced" className="shrink-0 whitespace-nowrap px-3 py-2 text-xs">Avancé</TabsTrigger>
+                <TabsTrigger value="related" className="shrink-0 whitespace-nowrap px-3 py-2 text-xs">Produits Liés</TabsTrigger>
+                <TabsTrigger value="social" className="shrink-0 whitespace-nowrap px-3 py-2 text-xs">Social</TabsTrigger>
+                <TabsTrigger value="ai-seo" className="shrink-0 whitespace-nowrap px-3 py-2 text-xs">IA & SEO</TabsTrigger>
               </TabsList>
             </div>
 

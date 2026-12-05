@@ -270,26 +270,27 @@ export default function Footer() {
           <div className="space-y-4 text-center md:text-left">
             <h3 className="font-semibold text-lg hover:text-[#ff6600] transition-colors duration-300 group-hover:text-shimmer">Newsletter</h3>
             <p className="text-gray-300 text-sm hover:text-white transition-colors duration-300">Restez informé des dernières offres et nouveautés</p>
-            <div className="space-y-2">
+            <div className="flex min-w-0 items-stretch gap-2 md:flex-col">
               <Input
                 type="tel"
                 placeholder="Votre WhatsApp (+229 XX XX XX XX)"
                 value={whatsappNumber}
                 onChange={(e) => setWhatsappNumber(e.target.value)}
-                className="bg-gray-600 border-gray-500 text-white placeholder:text-gray-400 focus:border-[#ff6600] transition-all duration-300 hover:bg-gray-500"
+                className="min-w-0 flex-1 bg-gray-600 border-gray-500 text-white placeholder:text-gray-400 focus:border-[#ff6600] transition-all duration-300 hover:bg-gray-500 md:w-full md:flex-none"
               />
               <Button 
                 onClick={handleSubscribe}
                 disabled={isSubmitting || !whatsappNumber.trim()}
-                className="w-full bg-[#ff6600] hover:bg-[#e55a00] group transition-all duration-300 hover:scale-105 disabled:opacity-50 disabled:cursor-not-allowed"
+                className="w-auto shrink-0 whitespace-nowrap bg-[#ff6600] hover:bg-[#e55a00] group transition-all duration-300 hover:scale-105 disabled:opacity-50 disabled:cursor-not-allowed md:w-full"
               >
                 {isSubmitting ? (
-                  <div className="flex items-center space-x-2">
+                  <div className="flex items-center space-x-2 whitespace-nowrap">
                     <div className="w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin"></div>
-                    <span>Envoi en cours...</span>
+                    <span className="hidden sm:inline">Envoi en cours...</span>
+                    <span className="sm:hidden">Envoi...</span>
                   </div>
                 ) : (
-                  <div className="flex items-center space-x-2">
+                  <div className="flex items-center space-x-2 whitespace-nowrap">
                     <MessageCircle className="h-4 w-4" />
                     <span className="group-hover:translate-x-1 transition-transform duration-300">S'abonner</span>
                   </div>
