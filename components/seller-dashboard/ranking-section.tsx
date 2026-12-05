@@ -1180,9 +1180,9 @@ export default function RankingSection() {
       {/* Filtres et contrôles */}
       <Card>
         <CardHeader>
-          <CardTitle className="flex items-center justify-between">
+          <CardTitle className="flex flex-col items-stretch gap-3 sm:flex-row sm:items-center sm:justify-between">
             <span>Filtres et Contrôles</span>
-            <div className="flex items-center space-x-2">
+            <div className="flex flex-wrap items-center gap-2">
               <Button
                 variant="outline"
                 size="sm"
@@ -1343,7 +1343,7 @@ export default function RankingSection() {
 
       {/* Onglets de classement */}
       <Tabs value={activeTab} onValueChange={setActiveTab} className="w-full">
-        <div className="w-full overflow-x-auto scrollbar-hide">
+        <div className="w-full touch-pan-x overflow-x-auto overscroll-x-contain scrollbar-hide">
           <TabsList className="inline-flex w-max min-w-max justify-start gap-1">
             <TabsTrigger value="overall" className="flex shrink-0 items-center space-x-2 whitespace-nowrap">
               <Trophy className="w-4 h-4" />

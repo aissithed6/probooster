@@ -424,20 +424,17 @@ export default function ReviewsSection({
       {/* Filtres et recherche */}
       <Card>
         <CardContent className="p-4">
-          <div className="flex flex-col gap-4">
-            <div className="flex-1">
-              <div className="relative">
-                <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400 w-4 h-4" />
-                <Input
-                  placeholder="Rechercher dans les avis..."
-                  value={searchQuery}
-                  onChange={(e) => setSearchQuery(e.target.value)}
-                  className="pl-10"
-                />
-              </div>
+          <div className="grid min-w-0 grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
+            <div className="relative min-w-0">
+              <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400 w-4 h-4" />
+              <Input
+                placeholder="Rechercher dans les avis..."
+                value={searchQuery}
+                onChange={(e) => setSearchQuery(e.target.value)}
+                className="min-w-0 pl-10"
+              />
             </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-3">
               <Select value={filterRating} onValueChange={setFilterRating}>
                 <SelectTrigger>
                   <SelectValue placeholder="Note" />
@@ -514,7 +511,6 @@ export default function ReviewsSection({
                   <SelectItem value="helpful">Utilité</SelectItem>
                 </SelectContent>
               </Select>
-            </div>
           </div>
         </CardContent>
       </Card>
@@ -979,4 +975,3 @@ export default function ReviewsSection({
     </div>
   )
 }
-

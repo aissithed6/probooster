@@ -29,6 +29,7 @@ import AdvancedAnalytics from './advanced-analytics'
 import AnalyticsActions from './analytics-actions'
 import { ClientAuthService } from '@/lib/services/client-auth-service'
 import { useVendorAnalytics } from '@/lib/hooks/use-vendor-analytics'
+import { useMoney } from '@/lib/hooks/use-money'
 import { supabase } from '@/lib/supabase'
 import type { SellerOrder, SellerProduct, SellerRevenue, SellerStats } from '@/lib/services/seller-dashboard-service'
 import {

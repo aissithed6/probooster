@@ -447,7 +447,7 @@ export default function ProfileSection({
       {/* En-tête avec avatar et infos principales */}
              <Card className="bg-gradient-to-br from-[#ff6600]/10 to-[#ff6600]/20 border-[#ff6600]/30">
         <CardContent className="p-6">
-          <div className="flex items-start space-x-6">
+          <div className="flex min-w-0 flex-col gap-4 sm:flex-row sm:items-start">
             <div className="relative">
               <Avatar className="w-24 h-24 border-4 border-white shadow-lg">
                 <AvatarImage src={profile.avatar} />
@@ -465,8 +465,8 @@ export default function ProfileSection({
               </Button>
             </div>
             
-            <div className="flex-1">
-              <div className="flex items-center space-x-3 mb-2">
+            <div className="min-w-0 flex-1">
+              <div className="mb-2 flex min-w-0 flex-wrap items-center gap-2">
                 {isEditing ? (
                   <Input
                     value={formData.name}
@@ -475,7 +475,7 @@ export default function ProfileSection({
                     placeholder="Votre nom"
                   />
                 ) : (
-                  <h2 className="text-2xl font-bold text-gray-900">{profile.name}</h2>
+                  <h2 className="break-words text-2xl font-bold text-gray-900">{profile.name}</h2>
                 )}
                 {!isEditing && profile.verification.isVerified && (
                   <Badge className="bg-[#ff6600]/10 text-[#ff6600] border-[#ff6600]/20">
@@ -501,23 +501,23 @@ export default function ProfileSection({
                 <p className="text-gray-600 mb-4">{profile.bio || 'Aucune bio renseignée'}</p>
               )}
               
-              <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-                 <div className="text-center">
-                   <p className="text-2xl font-bold text-[#ff6600]">{profile.statistics.totalSales}</p>
-                   <p className="text-sm text-gray-600">Ventes totales</p>
+              <div className="grid grid-cols-3 gap-2 sm:gap-4">
+                 <div className="min-w-0 text-center">
+                   <p className="text-lg font-bold text-[#ff6600] sm:text-2xl">{profile.statistics.totalSales}</p>
+                   <p className="text-xs leading-tight text-gray-600 sm:text-sm">Ventes totales</p>
                  </div>
-                 <div className="text-center">
-                   <p className="text-2xl font-bold text-[#ff6600]">{profile.statistics.averageRating}★</p>
-                   <p className="text-sm text-gray-600">Note moyenne</p>
+                 <div className="min-w-0 text-center">
+                   <p className="text-lg font-bold text-[#ff6600] sm:text-2xl">{profile.statistics.averageRating}★</p>
+                   <p className="text-xs leading-tight text-gray-600 sm:text-sm">Note moyenne</p>
                  </div>
-                 <div className="text-center">
-                   <p className="text-2xl font-bold text-[#ff6600]">{profile.statistics.responseRate}%</p>
-                   <p className="text-sm text-gray-600">Taux de réponse</p>
+                 <div className="min-w-0 text-center">
+                   <p className="text-lg font-bold text-[#ff6600] sm:text-2xl">{profile.statistics.responseRate}%</p>
+                   <p className="text-xs leading-tight text-gray-600 sm:text-sm">Taux de réponse</p>
                  </div>
                </div>
             </div>
             
-            <div className="flex flex-col space-y-2">
+            <div className="flex w-full flex-row justify-end gap-2 sm:w-auto sm:flex-col">
               <Button
                 variant="outline"
                 size="sm"
@@ -545,50 +545,52 @@ export default function ProfileSection({
       {/* Navigation par onglets */}
       <Tabs value={activeTab} onValueChange={setActiveTab} className="space-y-6">
         {!hideNavigation && (
-          <TabsList className="grid w-full grid-cols-6 bg-gray-100 p-1 rounded-xl">
+          <div className="w-full touch-pan-x overflow-x-auto overscroll-x-contain scrollbar-hide">
+          <TabsList className="inline-flex w-max min-w-max justify-start gap-1 bg-gray-100 p-1 rounded-xl">
             <TabsTrigger 
               value="profile" 
-              className="data-[state=active]:bg-white data-[state=active]:text-[#ff6600] data-[state=active]:shadow-sm"
+              className="shrink-0 data-[state=active]:bg-white data-[state=active]:text-[#ff6600] data-[state=active]:shadow-sm"
             >
               <User className="w-4 h-4 mr-2" />
               Profil
             </TabsTrigger>
                        <TabsTrigger 
                value="social"
-               className="data-[state=active]:bg-white data-[state=active]:text-[#ff6600] data-[state=active]:shadow-sm"
+               className="shrink-0 data-[state=active]:bg-white data-[state=active]:text-[#ff6600] data-[state=active]:shadow-sm"
              >
               <Globe className="w-4 h-4 mr-2" />
               Réseaux
             </TabsTrigger>
                        <TabsTrigger 
                value="security"
-               className="data-[state=active]:bg-white data-[state=active]:text-[#ff6600] data-[state=active]:shadow-sm"
+               className="shrink-0 data-[state=active]:bg-white data-[state=active]:text-[#ff6600] data-[state=active]:shadow-sm"
              >
               <Shield className="w-4 h-4 mr-2" />
               Sécurité
             </TabsTrigger>
                        <TabsTrigger 
                value="preferences"
-               className="data-[state=active]:bg-white data-[state=active]:text-[#ff6600] data-[state=active]:shadow-sm"
+               className="shrink-0 data-[state=active]:bg-white data-[state=active]:text-[#ff6600] data-[state=active]:shadow-sm"
              >
               <Settings className="w-4 h-4 mr-2" />
               Préférences
             </TabsTrigger>
                        <TabsTrigger 
                value="documents"
-               className="data-[state=active]:bg-white data-[state=active]:text-[#ff6600] data-[state=active]:shadow-sm"
+              className="shrink-0 data-[state=active]:bg-white data-[state=active]:text-[#ff6600] data-[state=active]:shadow-sm"
              >
               <FileText className="w-4 h-4 mr-2" />
               Documents
             </TabsTrigger>
                        <TabsTrigger 
                value="analytics"
-               className="data-[state=active]:bg-white data-[state=active]:text-[#ff6600] data-[state=active]:shadow-sm"
+              className="shrink-0 data-[state=active]:bg-white data-[state=active]:text-[#ff6600] data-[state=active]:shadow-sm"
              >
               <BarChart3 className="w-4 h-4 mr-2" />
               Statistiques
             </TabsTrigger>
           </TabsList>
+          </div>
         )}
 
         {/* Onglet Profil */}
@@ -951,8 +953,8 @@ export default function ProfileSection({
               <CardDescription>Personnalisez votre expérience sur la plateforme</CardDescription>
             </CardHeader>
             <CardContent className="space-y-6">
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                <div>
+              <div className="flex gap-4 touch-pan-x overflow-x-auto overscroll-x-contain scrollbar-hide lg:grid lg:grid-cols-4 lg:overflow-visible">
+                <div className="min-w-[10rem] shrink-0 lg:min-w-0">
                   <Label htmlFor="language">Langue</Label>
                   <Select value={preferencesData.language} onValueChange={handleLanguageChange}>
                     <SelectTrigger>
@@ -965,7 +967,7 @@ export default function ProfileSection({
                     </SelectContent>
                   </Select>
                 </div>
-                <div>
+                <div className="min-w-[10rem] shrink-0 lg:min-w-0">
                   <Label htmlFor="theme">Thème</Label>
                   <Select value={preferencesData.theme} onValueChange={handleThemeChange}>
                     <SelectTrigger>
@@ -979,7 +981,7 @@ export default function ProfileSection({
                   </Select>
                 </div>
 
-                <div>
+                <div className="min-w-[10rem] shrink-0 lg:min-w-0">
                   <Label htmlFor="currency">Devise</Label>
                   <Select value={preferencesData.currency} onValueChange={handleCurrencyChange}>
                     <SelectTrigger>
@@ -994,7 +996,7 @@ export default function ProfileSection({
                   </Select>
                 </div>
 
-                <div>
+                <div className="min-w-[10rem] shrink-0 lg:min-w-0">
                   <Label htmlFor="timezone">Fuseau horaire</Label>
                   <Select value={preferencesData.timezone} onValueChange={handleTimezoneChange}>
                     <SelectTrigger>
@@ -1150,20 +1152,20 @@ export default function ProfileSection({
               <CardDescription>Suivez vos performances et votre progression</CardDescription>
             </CardHeader>
             <CardContent className="space-y-6">
-                             <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-                 <div className="text-center p-4 bg-gradient-to-br from-[#ff6600]/10 to-[#ff6600]/20 rounded-lg border border-[#ff6600]/30">
-                   <div className="text-2xl font-bold text-[#ff6600]">{profile.statistics.totalSales.toLocaleString()}</div>
-                   <p className="text-sm text-[#ff6600]/80">Ventes totales</p>
+                             <div className="grid grid-cols-3 gap-2 sm:gap-4">
+                 <div className="min-w-0 text-center p-2 sm:p-4 bg-gradient-to-br from-[#ff6600]/10 to-[#ff6600]/20 rounded-lg border border-[#ff6600]/30">
+                   <div className="text-lg font-bold text-[#ff6600] sm:text-2xl">{profile.statistics.totalSales.toLocaleString()}</div>
+                   <p className="text-xs leading-tight text-[#ff6600]/80 sm:text-sm">Ventes totales</p>
                    <Progress value={75} className="mt-2" />
                  </div>
-                 <div className="text-center p-4 bg-gradient-to-br from-[#ff6600]/10 to-[#ff6600]/20 rounded-lg border border-[#ff6600]/30">
-                   <div className="text-2xl font-bold text-[#ff6600]">{profile.statistics.averageRating}★</div>
-                   <p className="text-sm text-[#ff6600]/80">Note moyenne</p>
+                 <div className="min-w-0 text-center p-2 sm:p-4 bg-gradient-to-br from-[#ff6600]/10 to-[#ff6600]/20 rounded-lg border border-[#ff6600]/30">
+                   <div className="text-lg font-bold text-[#ff6600] sm:text-2xl">{profile.statistics.averageRating}★</div>
+                   <p className="text-xs leading-tight text-[#ff6600]/80 sm:text-sm">Note moyenne</p>
                    <Progress value={profile.statistics.averageRating * 20} className="mt-2" />
                  </div>
-                 <div className="text-center p-4 bg-gradient-to-br from-[#ff6600]/10 to-[#ff6600]/20 rounded-lg border border-[#ff6600]/30">
-                   <div className="text-2xl font-bold text-[#ff6600]">{profile.statistics.responseRate}%</div>
-                   <p className="text-sm text-[#ff6600]/80">Taux de réponse</p>
+                 <div className="min-w-0 text-center p-2 sm:p-4 bg-gradient-to-br from-[#ff6600]/10 to-[#ff6600]/20 rounded-lg border border-[#ff6600]/30">
+                   <div className="text-lg font-bold text-[#ff6600] sm:text-2xl">{profile.statistics.responseRate}%</div>
+                   <p className="text-xs leading-tight text-[#ff6600]/80 sm:text-sm">Taux de réponse</p>
                    <Progress value={profile.statistics.responseRate} className="mt-2" />
                  </div>
                </div>

@@ -1655,7 +1655,7 @@ export default function MarketingPromotionsSection() {
   }
 
   return (
-    <div className="space-y-6 p-6 bg-gradient-to-br from-gray-50 to-white min-h-screen">
+    <div className="min-h-screen space-y-6 bg-gradient-to-br from-gray-50 to-white px-3 py-4 sm:p-6">
       {/* En-tête avec statistiques globales */}
       <div className="grid grid-cols-1 md:grid-cols-4 gap-6">
         <Card className="text-white" style={{ background: 'linear-gradient(135deg, #ff6600, #e55a00)' }}>
@@ -1719,15 +1719,15 @@ export default function MarketingPromotionsSection() {
       </div>
 
       {/* Titre et actions principales */}
-      <div className="flex items-center justify-between">
-        <div>
-          <h1 className="text-3xl font-bold text-gray-900">Marketing & Promotions</h1>
+      <div className="flex min-w-0 flex-col gap-4 xl:flex-row xl:items-center xl:justify-between">
+        <div className="min-w-0">
+          <h1 className="text-2xl font-bold text-gray-900 sm:text-3xl">Marketing & Promotions</h1>
           <p className="text-gray-600 mt-2">Gérez vos promotions, campagnes et services publicitaires</p>
         </div>
-        <div className="flex space-x-3">
+        <div className="flex w-full flex-wrap gap-2 xl:w-auto">
           <Button
             onClick={() => setShowCreatePromotion(true)}
-            className="text-white" style={{ background: 'linear-gradient(135deg, #ff6600, #e55a00)' }}
+            className="basis-[10rem] whitespace-nowrap text-white xl:flex-none" style={{ background: 'linear-gradient(135deg, #ff6600, #e55a00)' }}
             disabled={isLoading}
           >
             <Plus className="w-4 h-4 mr-2" />
@@ -1736,7 +1736,7 @@ export default function MarketingPromotionsSection() {
           <Button
             onClick={() => setActiveTab('boosting-pro')}
             variant="outline"
-            className="border-orange-500 text-orange-600 hover:bg-orange-50"
+            className="basis-[10rem] whitespace-nowrap border-orange-500 text-orange-600 hover:bg-orange-50 xl:flex-none"
             disabled={isLoading}
           >
             <Zap className="w-4 h-4 mr-2" />
@@ -1745,7 +1745,7 @@ export default function MarketingPromotionsSection() {
           <Button
             onClick={() => setShowAdvertisingServices(true)}
             variant="outline"
-            className="border-gray-500 text-gray-600 hover:bg-gray-50"
+            className="basis-[10rem] whitespace-nowrap border-gray-500 text-gray-600 hover:bg-gray-50 xl:flex-none"
           >
             <Globe className="w-4 h-4 mr-2" />
             Services Publicitaires
@@ -1755,22 +1755,24 @@ export default function MarketingPromotionsSection() {
 
       {/* Onglets principaux */}
       <Tabs value={activeTab} onValueChange={setActiveTab} className="space-y-6">
-        <TabsList className="grid w-full grid-cols-3">
-          <TabsTrigger value="promotions" className="flex items-center space-x-2">
+        <div className="w-full touch-pan-x overflow-x-auto overscroll-x-contain scrollbar-hide">
+        <TabsList className="inline-flex w-max min-w-max justify-start gap-1">
+          <TabsTrigger value="promotions" className="flex shrink-0 items-center space-x-2 whitespace-nowrap">
             <Gift className="w-4 h-4" />
             <span>Promotions</span>
             <Badge variant="secondary">{promotions.length}</Badge>
           </TabsTrigger>
-          <TabsTrigger value="campaigns" className="flex items-center space-x-2">
+          <TabsTrigger value="campaigns" className="flex shrink-0 items-center space-x-2 whitespace-nowrap">
             <Target className="w-4 h-4" />
             <span>Campagnes</span>
             <Badge variant="secondary">{campaigns.length}</Badge>
           </TabsTrigger>
-          <TabsTrigger value="analytics" className="flex items-center space-x-2">
+          <TabsTrigger value="analytics" className="flex shrink-0 items-center space-x-2 whitespace-nowrap">
             <BarChart3 className="w-4 h-4" />
             <span>Analytics</span>
           </TabsTrigger>
         </TabsList>
+        </div>
 
         {/* Onglet Promotions */}
         <TabsContent value="promotions" className="space-y-6">

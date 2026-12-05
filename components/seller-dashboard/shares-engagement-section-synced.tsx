@@ -1066,12 +1066,14 @@ export default function SharesEngagementSectionSynced({ vendorId }: SharesEngage
       {headerProvider}
 
       <Tabs value={activeTab} onValueChange={(v) => setActiveTab(v as any)} className="w-full">
-        <TabsList className="w-full justify-start">
-          <TabsTrigger value="plateformes">Partages par Plateforme</TabsTrigger>
-          <TabsTrigger value="impact">Impact de vos Partages</TabsTrigger>
-          <TabsTrigger value="historique">Historique des Partages</TabsTrigger>
-          {privacyPrefs.shareStats ? <TabsTrigger value="insights">Analyses & Classements</TabsTrigger> : null}
-        </TabsList>
+        <div className="w-full touch-pan-x overflow-x-auto overscroll-x-contain scrollbar-hide">
+          <TabsList className="inline-flex w-max min-w-max justify-start gap-1">
+            <TabsTrigger className="shrink-0 whitespace-nowrap" value="plateformes">Partages par Plateforme</TabsTrigger>
+            <TabsTrigger className="shrink-0 whitespace-nowrap" value="impact">Impact de vos Partages</TabsTrigger>
+            <TabsTrigger className="shrink-0 whitespace-nowrap" value="historique">Historique des Partages</TabsTrigger>
+            {privacyPrefs.shareStats ? <TabsTrigger className="shrink-0 whitespace-nowrap" value="insights">Analyses & Classements</TabsTrigger> : null}
+          </TabsList>
+        </div>
 
         <TabsContent value="plateformes" className="space-y-6">
           <ShareEngagementProvider userId={vendorId} mode="user">

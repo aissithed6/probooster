@@ -1029,8 +1029,8 @@ export default function PaymentRequestsSection({
           </div>
         </CardHeader>
         <CardContent>
-          <div className="mb-6 flex min-w-0 flex-col gap-3 sm:flex-row sm:items-center">
-            <div className="relative flex-1">
+          <div className="mb-6 grid min-w-0 grid-cols-[minmax(0,1fr)_minmax(8rem,0.9fr)] items-center gap-2 sm:gap-3">
+            <div className="relative min-w-0">
               <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-[#ff6600] w-4 h-4" />
               <Input 
                 placeholder="Rechercher par client ou numéro de commande (éligibles)..." 
@@ -1040,7 +1040,7 @@ export default function PaymentRequestsSection({
               />
             </div>
             <Select value={filterStatus} onValueChange={setFilterStatus}>
-              <SelectTrigger className="w-full border-[#ff6600] focus:border-[#ff6600] focus:ring-[#ff6600] focus:ring-2 sm:w-48">
+              <SelectTrigger className="min-w-0 w-full border-[#ff6600] focus:border-[#ff6600] focus:ring-[#ff6600] focus:ring-2">
                 <SelectValue placeholder="Filtrer par statut" />
               </SelectTrigger>
               <SelectContent>

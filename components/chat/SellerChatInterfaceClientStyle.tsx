@@ -12,6 +12,7 @@ import { SellerDashboardApi } from '@/lib/services/seller-dashboard-service.api'
 import type { SharedProduct } from '@/lib/types/shared-product'
 import {
   Archive,
+  ArrowLeft,
   Check,
   Coins,
   Info,
@@ -64,6 +65,7 @@ export const SellerChatInterfaceClientStyle: React.FC = () => {
   const { toast } = useToast()
 
   const [chatInput, setChatInput] = useState('')
+  const [mobileShowConversation, setMobileShowConversation] = useState(false)
   const [showMoreMenu, setShowMoreMenu] = useState(false)
   const [showEmojiPicker, setShowEmojiPicker] = useState(false)
   const [showAttachmentMenu, setShowAttachmentMenu] = useState(false)
@@ -95,6 +97,12 @@ export const SellerChatInterfaceClientStyle: React.FC = () => {
 
   const fileInputRef = useRef<HTMLInputElement>(null)
   const messagesEndRef = useRef<HTMLDivElement | null>(null)
+
+  useEffect(() => {
+    if (activeTab !== 'conversations' || !activeChatSession) {
+      setMobileShowConversation(false)
+    }
+  }, [activeTab, activeChatSession?.id])
 
   const formatRecordingTime = (seconds: number) => {
     const s = Math.max(0, Number(seconds) || 0)
@@ -531,7 +539,7 @@ export const SellerChatInterfaceClientStyle: React.FC = () => {
   return (
     <div className="flex h-full min-h-0 w-full overflow-hidden rounded-lg border border-gray-200 bg-white">
       {/* Colonne gauche */}
-      <div className="w-[360px] min-w-[320px] max-w-[420px] border-r border-gray-200 bg-white flex flex-col min-h-0">
+      <div className={`w-full min-w-0 border-r border-gray-200 bg-white flex-col min-h-0 md:w-[360px] md:min-w-[320px] md:max-w-[420px] ${mobileShowConversation ? 'hidden md:flex' : 'flex'}`}>
         {/* Header gauche */}
         <div className="p-4 border-b border-gray-100">
           <div className="flex items-center justify-between">
@@ -596,7 +604,10 @@ export const SellerChatInterfaceClientStyle: React.FC = () => {
                     <button
                       key={session.id}
                       type="button"
-                      onClick={() => openChatSession(session.id)}
+                      onClick={() => {
+                        openChatSession(session.id)
+                        setMobileShowConversation(true)
+                      }}
                       className={`w-full text-left p-3 rounded-xl border transition-all ${
                         isActive
                           ? 'bg-orange-50 border-orange-200'
@@ -707,13 +718,23 @@ export const SellerChatInterfaceClientStyle: React.FC = () => {
       </div>
 
       {/* Panneau droit */}
-      <div className="flex-1 min-w-0 flex flex-col min-h-0 bg-white">
+      <div className={`flex-1 min-w-0 flex-col min-h-0 bg-white ${mobileShowConversation ? 'flex' : 'hidden md:flex'}`}>
         {activeChatSession ? (
           <>
             {/* Header conversation */}
             <div className="p-4 border-b border-gray-200 bg-gradient-to-r from-orange-50 to-white">
               <div className="flex items-center justify-between gap-3">
                 <div className="flex items-center gap-3 min-w-0">
+                  <Button
+                    type="button"
+                    variant="ghost"
+                    size="icon"
+                    className="h-9 w-9 shrink-0 md:hidden"
+                    onClick={() => setMobileShowConversation(false)}
+                    aria-label="Retour aux conversations"
+                  >
+                    <ArrowLeft className="h-4 w-4" />
+                  </Button>
                   <Avatar className="h-10 w-10 border-2 border-orange-200 bg-gradient-to-br from-orange-100 to-orange-200 text-orange-700 font-semibold">
                     <AvatarImage src={activeChatSession.sellerAvatar} />
                     <AvatarFallback>{String(activeChatSession.sellerName || 'C').charAt(0)}</AvatarFallback>
