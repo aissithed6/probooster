@@ -339,7 +339,7 @@ const DownloadableSettingsPanel = ({ files, onAddFile, onRemoveFile, onUpdateFil
 
       {files.map((file) => (
         <div key={file.id} className="space-y-4 rounded-lg border border-blue-200 bg-white p-4">
-          <div className="grid grid-cols-1 md:grid-cols-[repeat(2,minmax(0,1fr))_auto] md:items-end gap-3">
+  <div className="grid min-w-0 grid-cols-2 gap-3 md:grid-cols-[repeat(2,minmax(0,1fr))_auto] md:items-end">
             <div>
               <Label htmlFor={`download-name-${file.id}`} className="text-xs uppercase text-blue-600">Nom du fichier</Label>
               <Input
@@ -434,7 +434,7 @@ const DownloadableSettingsPanel = ({ files, onAddFile, onRemoveFile, onUpdateFil
             </div>
           )}
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
+          <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
             <div>
               <Label htmlFor={`download-expiration-${file.id}`} className="text-xs uppercase text-blue-600">Date d’expiration</Label>
               <Input
@@ -494,12 +494,12 @@ interface ProductOptionToggleProps {
  */
 const ProductOptionToggle = ({ icon: Icon, title, description, checked, onChange, footer, children }: ProductOptionToggleProps) => (
   <div className={`space-y-3 rounded-lg border p-4 transition-colors ${checked ? 'border-orange-400 bg-orange-50/70' : 'border-gray-200 bg-white hover:border-orange-200'}`}>
-    <div className="flex items-start justify-between gap-3">
-      <div className="flex items-start gap-3">
+    <div className="flex min-w-0 items-start justify-between gap-3">
+      <div className="flex min-w-0 items-start gap-3">
         <div className={`p-2 rounded-md ${checked ? 'bg-orange-500 text-white' : 'bg-orange-100 text-orange-600'}`}>
           <Icon className="h-4 w-4" />
         </div>
-        <div>
+        <div className="min-w-0 break-words">
           <div className="font-semibold text-gray-900">{title}</div>
           <p className="text-sm text-gray-600 leading-snug">{description}</p>
         </div>
@@ -558,7 +558,7 @@ const DeferredPaymentConfigurator = ({ fees, onChange }: DeferredPaymentConfigur
 
   return (
     <div className="space-y-3 rounded-lg border border-orange-200 bg-orange-50/70 p-4">
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+      <div className="grid grid-cols-2 gap-3">
         <div>
           <Label className="text-xs uppercase text-orange-700">Type de frais</Label>
           <Select value={fees.type} onValueChange={(value) => handleFeesChange('type', value as DeferredPaymentFees['type'])}>
@@ -586,7 +586,7 @@ const DeferredPaymentConfigurator = ({ fees, onChange }: DeferredPaymentConfigur
         </div>
       </div>
 
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+      <div className="grid grid-cols-2 gap-3">
         <div>
           <Label className="text-xs uppercase text-orange-700">Période</Label>
           <Select value={fees.period} onValueChange={(value) => handleFeesChange('period', value as DeferredPaymentFees['period'])}>
@@ -615,7 +615,7 @@ const DeferredPaymentConfigurator = ({ fees, onChange }: DeferredPaymentConfigur
         </div>
       </div>
 
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+      <div className="grid grid-cols-2 gap-3">
         <div>
           <Label className="text-xs uppercase text-orange-700">Périodes maximum</Label>
           <Input
@@ -2369,7 +2369,7 @@ function AdvancedProductModal({
 
   return (
     <Dialog open={isOpen} onOpenChange={onClose}>
-      <DialogContent className="max-w-7xl max-h-[90vh] overflow-y-auto">
+      <DialogContent className="w-[calc(100vw-1rem)] max-w-7xl max-h-[90dvh] overflow-x-hidden overflow-y-auto p-3 break-words sm:p-6 [&_*]:min-w-0 [&_div]:break-words [&_h1]:break-words [&_h2]:break-words [&_h3]:break-words [&_h4]:break-words [&_label]:break-words [&_li]:break-words [&_p]:break-words [&_span]:break-words [&_input]:max-w-full [&_textarea]:max-w-full [&_button_svg]:shrink-0">
         <DialogHeader>
           <DialogTitle className="sr-only">
             {mode === 'create' ? 'Créer un Nouveau Produit' : 'Modifier le Produit'}
@@ -2377,21 +2377,21 @@ function AdvancedProductModal({
         </DialogHeader>
         
         {/* Barre d'outils principale */}
-        <div className="flex items-center justify-between p-4 border-b bg-gradient-to-r from-gray-50 to-blue-50">
-          <div className="flex items-center gap-2">
+        <div className="flex min-w-0 flex-col gap-3 border-b bg-gradient-to-r from-gray-50 to-blue-50 p-3 sm:flex-row sm:items-center sm:justify-between sm:p-4">
+          <div className="flex min-w-0 items-center gap-2">
             <Package className="h-5 w-5 text-blue-600" />
-            <h2 className="text-xl font-bold text-gray-900">
+            <h2 className="min-w-0 text-base font-bold text-gray-900 sm:text-xl">
               {mode === 'create' ? 'Créer un Nouveau Produit' : 'Modifier le Produit'}
             </h2>
           </div>
           
-          <div className="flex items-center gap-2">
+          <div className="grid w-full min-w-0 grid-cols-2 gap-2 sm:flex sm:w-auto sm:flex-wrap sm:justify-end">
             {/* Bouton Aperçu */}
             <Button
               variant="outline"
               size="sm"
               onClick={handlePreview}
-              className="border-[#535455] text-[#535455] hover:bg-[#535455] hover:text-white transition-colors"
+              className="w-full min-w-0 whitespace-normal px-2 text-xs sm:w-auto sm:text-sm border-[#535455] text-[#535455] hover:bg-[#535455] hover:text-white transition-colors"
             >
               <Eye className="h-4 w-4 mr-2" />
               Aperçu
@@ -2403,7 +2403,7 @@ function AdvancedProductModal({
                 variant="outline"
                 size="sm"
                 onClick={() => handleSaveWithStatus('active')}
-                className="border-emerald-500 text-emerald-600 hover:bg-emerald-500 hover:text-white transition-colors"
+                className="w-full min-w-0 whitespace-normal px-2 text-xs sm:w-auto sm:text-sm border-emerald-500 text-emerald-600 hover:bg-emerald-500 hover:text-white transition-colors"
               >
                 <CheckCircle className="h-4 w-4 mr-2" />
                 Rendre actif
@@ -2413,7 +2413,7 @@ function AdvancedProductModal({
                 variant="outline"
                 size="sm"
                 onClick={handleSaveDraft}
-                className="border-[#ff6600] text-[#ff6600] hover:bg-[#ff6600] hover:text-white transition-colors"
+                className="w-full min-w-0 whitespace-normal px-2 text-xs sm:w-auto sm:text-sm border-[#ff6600] text-[#ff6600] hover:bg-[#ff6600] hover:text-white transition-colors"
               >
                 <Save className="h-4 w-4 mr-2" />
                 Brouillon
@@ -2425,7 +2425,7 @@ function AdvancedProductModal({
               variant="outline"
               size="sm"
               onClick={() => handleSaveWithStatus('inactive')}
-              className="border-[#535455] text-[#535455] hover:bg-[#535455] hover:text-white transition-colors"
+              className="w-full min-w-0 whitespace-normal px-2 text-xs sm:w-auto sm:text-sm border-[#535455] text-[#535455] hover:bg-[#535455] hover:text-white transition-colors"
             >
               <EyeOff className="h-4 w-4 mr-2" />
               Inactif
@@ -2436,7 +2436,7 @@ function AdvancedProductModal({
               variant="outline"
               size="sm"
               onClick={() => handleSaveWithStatus('pending_review')}
-              className="border-yellow-500 text-yellow-600 hover:bg-yellow-500 hover:text-white transition-colors"
+              className="w-full min-w-0 whitespace-normal px-2 text-xs sm:w-auto sm:text-sm border-yellow-500 text-yellow-600 hover:bg-yellow-500 hover:text-white transition-colors"
             >
               <Clock className="h-4 w-4 mr-2" />
               En Attente
@@ -2448,7 +2448,7 @@ function AdvancedProductModal({
                 variant="outline"
                 size="sm"
                 onClick={handleLoadDraft}
-                className="border-[#ff6600] text-[#ff6600] hover:bg-[#ff6600] hover:text-white transition-colors"
+                className="w-full min-w-0 whitespace-normal px-2 text-xs sm:w-auto sm:text-sm border-[#ff6600] text-[#ff6600] hover:bg-[#ff6600] hover:text-white transition-colors"
               >
                 <RefreshCw className="h-4 w-4 mr-2" />
                 Charger
@@ -2460,7 +2460,7 @@ function AdvancedProductModal({
               variant="outline"
               size="sm"
               onClick={handleDuplicate}
-              className="border-[#ff6600] text-[#ff6600] hover:bg-[#ff6600] hover:text-white transition-colors"
+              className="w-full min-w-0 whitespace-normal px-2 text-xs sm:w-auto sm:text-sm border-[#ff6600] text-[#ff6600] hover:bg-[#ff6600] hover:text-white transition-colors"
             >
               <Copy className="h-4 w-4 mr-2" />
               Dupliquer
@@ -2471,7 +2471,7 @@ function AdvancedProductModal({
               variant="outline"
               size="sm"
               onClick={onClose}
-              className="border-[#535455] text-[#535455] hover:bg-[#535455] hover:text-white transition-colors"
+              className="w-full min-w-0 whitespace-normal px-2 text-xs sm:w-auto sm:text-sm border-[#535455] text-[#535455] hover:bg-[#535455] hover:text-white transition-colors"
             >
               <X className="h-4 w-4 mr-2" />
               Annuler
@@ -2481,7 +2481,7 @@ function AdvancedProductModal({
             <Button 
               onClick={() => handleSaveWithStatus('active')} 
               disabled={isLoading}
-              className="bg-[#ff6600] hover:bg-[#ff6600]/90 text-white"
+              className="w-full min-w-0 whitespace-normal px-2 text-xs sm:w-auto sm:text-sm bg-[#ff6600] hover:bg-[#ff6600]/90 text-white"
             >
               {isLoading ? (
                 <>
@@ -2498,9 +2498,9 @@ function AdvancedProductModal({
           </div>
         </div>
 
-        <div className="space-y-6">
+        <div className="min-w-0 w-full space-y-6">
           {/* Barre d'onglets principale */}
-          <Tabs value={activeTab} onValueChange={setActiveTab} className="w-full">
+          <Tabs value={activeTab} onValueChange={setActiveTab} className="w-full min-w-0">
             <div className="overflow-x-auto">
               <TabsList className="grid w-full grid-cols-9 bg-gray-100 p-1 min-w-max">
                 <TabsTrigger value="general" className="text-xs whitespace-nowrap text-gray-600 hover:text-gray-800">Général</TabsTrigger>
@@ -2521,16 +2521,16 @@ function AdvancedProductModal({
             </div>
 
             {/* Onglet Général */}
-            <TabsContent value="general" className="space-y-6">
-              <div className="grid grid-cols-1 xl:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] gap-6">
+            <TabsContent value="general" className="min-w-0 space-y-6 break-words">
+              <div className="grid min-w-0 grid-cols-1 gap-6 xl:grid-cols-[minmax(0,7fr)_minmax(0,5fr)]">
                 {/* Informations de base */}
-                <div className="space-y-4">
+                <div className="min-w-0 space-y-4">
                   <div className="flex items-center gap-2">
                     <Package className="h-5 w-5 text-blue-500" />
                     <h3 className="text-lg font-semibold text-gray-900">Informations de Base</h3>
                   </div>
 
-                  <div className="grid grid-cols-2 gap-3">
+                  <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
                     <div>
                       <Label htmlFor="name">Nom du produit *</Label>
                       <Input
@@ -2554,7 +2554,7 @@ function AdvancedProductModal({
                       />
                     </div>
 
-                    <div className="col-span-2">
+                    <div className="col-span-2 sm:col-span-3">
                       <Label htmlFor="description">Description complète</Label>
                       <Textarea
                         id="description"
@@ -2566,7 +2566,7 @@ function AdvancedProductModal({
                       />
                     </div>
 
-                    <div className="col-span-2 space-y-2">
+                    <div className="col-span-2 space-y-2 sm:col-span-3">
                       <Label>Suggestions de tags populaires</Label>
                       <div className="flex flex-wrap gap-2">
                         {SUGGESTED_TAGS.map((suggestion) => (
@@ -2583,7 +2583,7 @@ function AdvancedProductModal({
                       </div>
                     </div>
 
-                    <div className="col-span-2">
+                    <div className="col-span-2 sm:col-span-3">
                       <Label htmlFor="tagInput">Tags et mots-clés</Label>
                       <div className="flex gap-2">
                         <Input
@@ -2626,7 +2626,7 @@ function AdvancedProductModal({
                 </div>
 
                 {/* Catégorisation */}
-                <div className="space-y-5">
+                <div className="min-w-0 space-y-5">
                   <div className="flex items-center gap-2">
                     <Tag className="h-5 w-5 text-green-500" />
                     <h3 className="text-lg font-semibold text-gray-900">Catégorisation & Identifiants</h3>
@@ -2815,7 +2815,7 @@ function AdvancedProductModal({
               <Separator />
 
               {/* Typologies & Options */}
-              <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+              <div className="grid min-w-0 grid-cols-1 gap-6 lg:grid-cols-2">
                 {/* Typologies de produit */}
                 <div className="space-y-4">
                   <div className="flex items-center justify-between">
@@ -2828,7 +2828,7 @@ function AdvancedProductModal({
                     </Badge>
                   </div>
 
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  <div className="grid grid-cols-2 gap-3">
                     {PRODUCT_TYPE_OPTIONS.map((option) => (
                       <ProductTypologyCard
                         key={option.value}
@@ -2871,7 +2871,7 @@ function AdvancedProductModal({
                     <h3 className="text-lg font-semibold text-gray-900">Options avancées</h3>
                   </div>
 
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
                     <ProductOptionToggle
                       icon={Users}
                       title="Produit groupé"
@@ -2885,10 +2885,10 @@ function AdvancedProductModal({
 
                         <div className="grid gap-2">
                           <Label className="text-xs uppercase text-purple-700">Rechercher un produit</Label>
-                          <div className="flex gap-2">
+                      <div className="flex min-w-0 gap-2">
                             <Input
                               placeholder="Nom ou SKU du produit"
-                              className="border-purple-300 focus:border-purple-500"
+                          className="min-w-0 border-purple-300 focus:border-purple-500"
                               value={groupedProductInput}
                               onChange={(event) => setGroupedProductInput(event.target.value)}
                               onKeyDown={(event) => {
@@ -2901,7 +2901,7 @@ function AdvancedProductModal({
                             <Button
                               type="button"
                               variant="outline"
-                              className="border-purple-300 text-purple-700 hover:bg-purple-100"
+                              className="shrink-0 border-purple-300 text-purple-700 hover:bg-purple-100"
                               onClick={handleAddGroupedProduct}
                             >
                               Ajouter
@@ -2914,8 +2914,8 @@ function AdvancedProductModal({
                             <div className="text-xs font-medium text-purple-700 uppercase">Produits sélectionnés</div>
                             <div className="space-y-2">
                               {productData.groupedProducts.map((product) => (
-                                <div key={product.id} className="flex items-center justify-between rounded border border-purple-200 bg-white px-3 py-2 text-sm text-purple-800">
-                                  <div>
+                                <div key={product.id} className="flex min-w-0 items-center justify-between gap-2 rounded border border-purple-200 bg-white px-3 py-2 text-sm text-purple-800">
+                                  <div className="min-w-0 break-words">
                                     <div className="font-medium">{product.name}</div>
                                     {product.sku && <div className="text-xs text-purple-600">SKU : {product.sku}</div>}
                                   </div>
@@ -2944,7 +2944,7 @@ function AdvancedProductModal({
                       onChange={(checked) => setProductData(prev => ({ ...prev, external: checked }))}
                     >
                       <div className="space-y-3 rounded-md border border-sky-200 bg-sky-50/70 p-3">
-                        <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+                        <div className="grid grid-cols-2 gap-3">
                           <div>
                             <Label htmlFor="external-url" className="text-xs uppercase text-sky-700">URL d’affiliation *</Label>
                             <Input
@@ -2995,7 +2995,7 @@ function AdvancedProductModal({
                       onChange={(checked) => setProductData(prev => ({ ...prev, featured: checked }))}
                     >
                       <div className="space-y-3 rounded-md border border-amber-200 bg-amber-50/70 p-3">
-                        <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+                        <div className="grid grid-cols-2 gap-3">
                           <div>
                             <Label htmlFor="featured-badge" className="text-xs uppercase text-amber-700">Badge personnalisé</Label>
                             <Input
@@ -3007,7 +3007,7 @@ function AdvancedProductModal({
                             />
                           </div>
 
-                          <div>
+                          <div className="col-span-2 min-w-0">
                             <Label className="text-xs uppercase text-amber-700">Durée de mise en avant</Label>
                             <div className="grid grid-cols-2 gap-2">
                               <Input
@@ -3037,7 +3037,7 @@ function AdvancedProductModal({
                       onChange={(checked) => setProductData(prev => ({ ...prev, onSale: checked }))}
                     >
                       <div className="space-y-3 rounded-md border border-rose-200 bg-rose-50/70 p-3">
-                        <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
+                    <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
                           <div>
                             <Label htmlFor="sale-price" className="text-xs uppercase text-rose-700">Prix promotionnel</Label>
                             <Input
@@ -3125,8 +3125,8 @@ function AdvancedProductModal({
             </TabsContent>
 
             {/* Onglet Inventaire */}
-            <TabsContent value="inventory" className="space-y-6">
-              <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+            <TabsContent value="inventory" className="min-w-0 space-y-6 break-words">
+              <div className="grid min-w-0 grid-cols-1 gap-6 lg:grid-cols-2">
                 {/* Gestion du stock */}
                 <div className="space-y-4">
                   <div className="flex items-center gap-2">
@@ -3134,8 +3134,8 @@ function AdvancedProductModal({
                     <h3 className="text-lg font-semibold text-gray-900">Gestion du Stock</h3>
                   </div>
                   
-                  <div className="space-y-3">
-                    <div className="flex items-center space-x-2">
+                  <div className="grid grid-cols-2 gap-3">
+                    <div className="col-span-2 flex min-w-0 items-center space-x-2">
                       <Switch
                         id="manageStock"
                         checked={productData.manageStock}
@@ -3145,8 +3145,8 @@ function AdvancedProductModal({
                     </div>
                     
                     {productData.manageStock && (
-                      <div className="space-y-3 p-3 bg-blue-50 rounded-lg border border-blue-200">
-                        <div>
+                      <div className="col-span-2 grid grid-cols-2 gap-3 p-3 bg-blue-50 rounded-lg border border-blue-200">
+                        <div className="min-w-0">
                           <Label htmlFor="stockQuantity">Quantité en stock</Label>
                           <Input
                             id="stockQuantity"
@@ -3157,7 +3157,7 @@ function AdvancedProductModal({
                           />
                         </div>
                         
-                        <div>
+                        <div className="min-w-0">
                           <Label htmlFor="lowStockThreshold">Seuil d'alerte de stock</Label>
                           <Input
                             id="lowStockThreshold"
@@ -3168,7 +3168,7 @@ function AdvancedProductModal({
                           />
                         </div>
                         
-                        <div className="flex items-center space-x-2">
+                        <div className="col-span-2 flex min-w-0 items-center space-x-2">
                           <Switch
                             id="allowBackorders"
                             checked={productData.allowBackorders}
@@ -3179,7 +3179,7 @@ function AdvancedProductModal({
                       </div>
                     )}
                     
-                    <div>
+                    <div className="col-span-2">
                       <Label htmlFor="stockStatus">Statut du stock</Label>
                       <Select 
                         value={productData.stockStatus} 
@@ -3204,7 +3204,7 @@ function AdvancedProductModal({
                   
                   {/* Alertes de stock */}
                   <div className="space-y-3">
-                    <div className="flex items-center justify-between">
+                    <div className="flex min-w-0 flex-wrap items-center justify-between gap-2">
                       <h4 className="font-medium text-gray-900">Alertes de stock</h4>
                       <Button
                         variant="outline"
@@ -3220,13 +3220,13 @@ function AdvancedProductModal({
                     {stockAlerts.length > 0 && (
                       <div className="space-y-2">
                         {stockAlerts.map((alert) => (
-                          <div key={alert.id} className="flex items-center justify-between p-2 bg-yellow-50 rounded border border-yellow-200">
-                            <div className="flex items-center gap-2">
+                          <div key={alert.id} className="flex min-w-0 items-center justify-between gap-2 p-2 bg-yellow-50 rounded border border-yellow-200">
+                            <div className="flex min-w-0 items-center gap-2">
                               <Switch
                                 checked={alert.active}
                                 onCheckedChange={() => handleToggleStockAlert(alert.id)}
                               />
-                              <span className="text-sm text-yellow-800">
+                              <span className="min-w-0 text-sm text-yellow-800">
                                 Alerte à {alert.threshold} unités
                               </span>
                             </div>
@@ -3341,8 +3341,8 @@ function AdvancedProductModal({
             </TabsContent>
 
             {/* Onglet Livraison */}
-            <TabsContent value="shipping" className="space-y-6">
-              <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+            <TabsContent value="shipping" className="min-w-0 space-y-6 break-words">
+              <div className="grid min-w-0 grid-cols-1 gap-6 lg:grid-cols-2">
                 {/* Dimensions et poids */}
                 <div className="space-y-4">
                   <div className="flex items-center gap-2">
@@ -3350,10 +3350,10 @@ function AdvancedProductModal({
                     <h3 className="text-lg font-semibold text-gray-900">Dimensions et Poids</h3>
                   </div>
                   
-                  <div className="space-y-3">
-                    <div>
+                  <div className="grid grid-cols-2 gap-3">
+                    <div className="col-span-2">
                       <Label htmlFor="weight">Poids (kg)</Label>
-                      <div className="flex gap-2">
+                      <div className="flex min-w-0 gap-2">
                         <Input
                           id="weight"
                           type="number"
@@ -3367,7 +3367,7 @@ function AdvancedProductModal({
                           variant="outline"
                           size="sm"
                           onClick={calculateDimensions}
-                          className="border-blue-300 text-blue-700 hover:bg-blue-50"
+                          className="shrink-0 border-blue-300 text-blue-700 hover:bg-blue-50"
                         >
                           <RefreshCw className="h-4 w-4 mr-1" />
                           Calculer
@@ -3375,7 +3375,7 @@ function AdvancedProductModal({
                       </div>
                     </div>
                     
-                    <div className="grid grid-cols-3 gap-3">
+                    <div className="col-span-2 grid grid-cols-2 gap-3 min-[480px]:grid-cols-3">
                       <div>
                         <Label htmlFor="length">Longueur (cm)</Label>
                         <Input
@@ -3421,7 +3421,7 @@ function AdvancedProductModal({
                     
                     {/* Calcul du volume */}
                     {productData.dimensions.length > 0 && productData.dimensions.width > 0 && productData.dimensions.height > 0 && (
-                      <div className="p-3 bg-blue-50 rounded-lg border border-blue-200">
+                      <div className="col-span-2 p-3 bg-blue-50 rounded-lg border border-blue-200">
                         <div className="text-sm font-medium text-blue-800 mb-2">Calculs automatiques :</div>
                         <div className="space-y-1 text-sm text-blue-700">
                           <div>Volume: {(productData.dimensions.length * productData.dimensions.width * productData.dimensions.height / 1000000).toFixed(3)} m³</div>
@@ -3439,8 +3439,8 @@ function AdvancedProductModal({
                     <h3 className="text-lg font-semibold text-gray-900">Options de Livraison</h3>
                   </div>
                   
-                  <div className="space-y-3">
-                    <div className="flex items-center space-x-2">
+                  <div className="grid grid-cols-2 gap-3">
+                    <div className="col-span-2 flex min-w-0 items-center space-x-2">
                       <Switch
                         id="freeShipping"
                         checked={productData.freeShipping}
@@ -3454,7 +3454,7 @@ function AdvancedProductModal({
                     </div>
                     
                     {!productData.freeShipping && (
-                      <div>
+                      <div className="min-w-0">
                         <Label htmlFor="shippingCost">Coût de livraison (FCFA)</Label>
                         <Input
                           id="shippingCost"
@@ -3474,7 +3474,7 @@ function AdvancedProductModal({
                       </div>
                     )}
                     
-                    <div>
+                    <div className="min-w-0">
                       <Label htmlFor="shippingClass">Classe de livraison</Label>
                       <Select 
                         value={productData.shippingClass} 
@@ -3508,7 +3508,7 @@ function AdvancedProductModal({
                   <h3 className="text-lg font-semibold text-gray-900">Zones de Livraison</h3>
                 </div>
                 
-                <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+                <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4">
                   {[
                     { name: 'Local', cost: 0, time: '1-2 jours', color: 'green' },
                     { name: 'Régional', cost: 500, time: '2-4 jours', color: 'blue' },
@@ -3517,7 +3517,7 @@ function AdvancedProductModal({
                     { name: 'Express', cost: 2000, time: '1-3 jours', color: 'red' },
                     { name: 'Économique', cost: 300, time: '5-10 jours', color: 'gray' }
                   ].map((zone) => (
-                    <div key={zone.name} className={`p-3 bg-${zone.color}-50 rounded-lg border border-${zone.color}-200`}>
+                    <div key={zone.name} className={`min-w-0 p-3 bg-${zone.color}-50 rounded-lg border border-${zone.color}-200`}>
                       <div className="flex items-center justify-between mb-2">
                         <h4 className={`font-medium text-${zone.color}-800`}>{zone.name}</h4>
                         <Switch
@@ -3545,7 +3545,7 @@ function AdvancedProductModal({
                   <h3 className="text-lg font-semibold text-gray-900">Restrictions de Livraison</h3>
                 </div>
                 
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div className="grid grid-cols-2 gap-3 sm:gap-4">
                   <div className="p-3 bg-orange-50 rounded-lg border border-orange-200">
                     <h4 className="font-medium text-orange-800 mb-2">Produits interdits</h4>
                     <div className="space-y-1 text-sm text-orange-700">
@@ -3570,7 +3570,7 @@ function AdvancedProductModal({
             </TabsContent>
 
             {/* Onglet SEO */}
-            <TabsContent value="seo" className="space-y-6">
+            <TabsContent value="seo" className="min-w-0 space-y-6 break-words">
               <Card>
                 <CardHeader>
                   <CardTitle className="flex items-center gap-2">
@@ -3585,8 +3585,8 @@ function AdvancedProductModal({
                   </CardDescription>
                 </CardHeader>
                 <CardContent className="space-y-4">
-                  <div className="flex items-center justify-between p-4 bg-gradient-to-r from-blue-50 to-purple-50 rounded-lg">
-                    <div className="flex items-center gap-2">
+                  <div className="flex min-w-0 flex-wrap items-center justify-between gap-3 p-4 bg-gradient-to-r from-blue-50 to-purple-50 rounded-lg">
+                    <div className="flex min-w-0 items-center gap-2">
                       <Zap className="h-5 w-5 text-blue-600" />
                       <span className="font-medium">Génération Automatique SEO</span>
                     </div>
@@ -3596,55 +3596,56 @@ function AdvancedProductModal({
                     </Button>
                   </div>
 
-                  <div className="space-y-2">
-                    <Label htmlFor="seoTitle">Titre SEO</Label>
-                    <Input
-                      id="seoTitle"
-                      value={productData.seoTitle}
-                      onChange={(e) => setProductData(prev => ({ ...prev, seoTitle: e.target.value }))}
-                      placeholder="Titre optimisé pour le SEO"
-                      maxLength={60}
-                    />
-                    <div className="text-xs text-gray-500">
-                      {productData.seoTitle.length}/60 caractères
+                  <div className="grid min-w-0 grid-cols-2 gap-3">
+                    <div className="min-w-0 space-y-2">
+                      <Label htmlFor="seoTitle">Titre SEO</Label>
+                      <Input
+                        id="seoTitle"
+                        value={productData.seoTitle}
+                        onChange={(e) => setProductData(prev => ({ ...prev, seoTitle: e.target.value }))}
+                        placeholder="Titre optimisé pour le SEO"
+                        maxLength={60}
+                      />
+                      <div className="text-xs text-gray-500">
+                        {productData.seoTitle.length}/60 caractères
+                      </div>
+                    </div>
+
+                    <div className="col-span-2 min-w-0 space-y-2">
+                      <Label htmlFor="seoDescription">Description SEO</Label>
+                      <Textarea
+                        id="seoDescription"
+                        value={productData.seoDescription}
+                        onChange={(e) => setProductData(prev => ({ ...prev, seoDescription: e.target.value }))}
+                        placeholder="Description optimisée pour le SEO"
+                        rows={3}
+                        maxLength={160}
+                      />
+                      <div className="text-xs text-gray-500">
+                        {productData.seoDescription.length}/160 caractères
+                      </div>
+                    </div>
+
+                    <div className="min-w-0 space-y-2">
+                      <Label htmlFor="seoKeywords">Mots-clés SEO</Label>
+                      <Input
+                        id="seoKeywords"
+                        value={productData.seoKeywords}
+                        onChange={(e) => setProductData(prev => ({ ...prev, seoKeywords: e.target.value }))}
+                        placeholder="Mots-clés séparés par des virgules"
+                      />
+                    </div>
+
+                    <div className="min-w-0 space-y-2">
+                      <Label htmlFor="seoSlug">Slug URL</Label>
+                      <Input
+                        id="seoSlug"
+                        value={productData.seoSlug}
+                        onChange={(e) => setProductData(prev => ({ ...prev, seoSlug: e.target.value }))}
+                        placeholder="url-du-produit"
+                      />
                     </div>
                   </div>
-
-                  <div className="space-y-2">
-                    <Label htmlFor="seoDescription">Description SEO</Label>
-                    <Textarea
-                      id="seoDescription"
-                      value={productData.seoDescription}
-                      onChange={(e) => setProductData(prev => ({ ...prev, seoDescription: e.target.value }))}
-                      placeholder="Description optimisée pour le SEO"
-                      rows={3}
-                      maxLength={160}
-                    />
-                    <div className="text-xs text-gray-500">
-                      {productData.seoDescription.length}/160 caractères
-                    </div>
-                  </div>
-
-                  <div className="space-y-2">
-                    <Label htmlFor="seoKeywords">Mots-clés SEO</Label>
-                    <Input
-                      id="seoKeywords"
-                      value={productData.seoKeywords}
-                      onChange={(e) => setProductData(prev => ({ ...prev, seoKeywords: e.target.value }))}
-                      placeholder="Mots-clés séparés par des virgules"
-                    />
-                  </div>
-
-                  <div className="space-y-2">
-                    <Label htmlFor="seoSlug">Slug URL</Label>
-                    <Input
-                      id="seoSlug"
-                      value={productData.seoSlug}
-                      onChange={(e) => setProductData(prev => ({ ...prev, seoSlug: e.target.value }))}
-                      placeholder="url-du-produit"
-                    />
-                  </div>
-
                   <Progress value={seoScore} className="w-full" />
                   
                   {/* Suggestions SEO */}
@@ -3662,8 +3663,8 @@ function AdvancedProductModal({
             </TabsContent>
 
             {/* Onglet Avancé */}
-            <TabsContent value="advanced" className="space-y-6">
-              <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+            <TabsContent value="advanced" className="min-w-0 space-y-6 break-words">
+              <div className="grid min-w-0 grid-cols-1 gap-6 lg:grid-cols-2">
                 {/* Attributs du produit */}
                 <div className="space-y-4">
                   <div className="flex items-center justify-between">
@@ -3683,7 +3684,7 @@ function AdvancedProductModal({
                   </div>
                   
                   {productData.attributes.length > 0 && (
-                    <div className="space-y-3">
+                    <div className="grid grid-cols-2 gap-3">
                       {productData.attributes.map((attribute: any, index: number) => (
                         <div key={index} className="p-3 bg-indigo-50 rounded-lg border border-indigo-200">
                           <div className="flex items-center justify-between mb-2">
@@ -3762,7 +3763,7 @@ function AdvancedProductModal({
                             </Button>
                           </div>
                           
-                          <div className="grid grid-cols-2 gap-2">
+                          <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
                             <div>
                               <Label className="text-sm">Prix</Label>
                               <Input
@@ -3828,7 +3829,7 @@ function AdvancedProductModal({
                 </div>
                 
                 {Object.keys(productData.customFields).length > 0 && (
-                  <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+                  <div className="grid grid-cols-2 gap-3">
                     {Object.entries(productData.customFields).map(([fieldName, fieldValue]) => (
                       <div key={fieldName} className="flex items-center justify-between p-3 bg-orange-50 rounded-lg border border-orange-200">
                         <div>
@@ -3851,12 +3852,12 @@ function AdvancedProductModal({
             </TabsContent>
 
             {/* Onglet Produits Liés */}
-            <TabsContent value="related" className="space-y-6">
-              <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+            <TabsContent value="related" className="min-w-0 space-y-6 break-words">
+              <div className="grid min-w-0 grid-cols-1 gap-6 sm:grid-cols-2">
                 {/* Produits de vente croisée */}
                 <div className="space-y-4">
-                  <div className="flex items-center justify-between">
-                    <div className="flex items-center gap-2">
+                  <div className="flex min-w-0 flex-wrap items-center justify-between gap-2">
+                    <div className="flex min-w-0 items-center gap-2">
                       <TrendingUp className="h-5 w-5 text-blue-500" />
                       <h3 className="text-lg font-semibold text-gray-900">Produits de Vente Croisée</h3>
                     </div>
@@ -3864,7 +3865,7 @@ function AdvancedProductModal({
                       variant="outline"
                       size="sm"
                       onClick={() => handleAddRelatedProduct('upsell')}
-                      className="border-blue-300 text-blue-700 hover:bg-blue-50"
+                      className="shrink-0 border-blue-300 text-blue-700 hover:bg-blue-50"
                     >
                       <Plus className="h-4 w-4 mr-1" />
                       Ajouter
@@ -3874,8 +3875,8 @@ function AdvancedProductModal({
                   {productData.upsells.length > 0 && (
                     <div className="space-y-2">
                       {productData.upsells.map((product: any, index: number) => (
-                        <div key={product.id} className="flex items-center justify-between p-2 bg-blue-50 rounded border border-blue-200">
-                          <div>
+                        <div key={product.id} className="flex min-w-0 items-center justify-between gap-2 p-2 bg-blue-50 rounded border border-blue-200">
+                          <div className="min-w-0 break-words">
                             <div className="font-medium text-blue-800">{product.name}</div>
                             <div className="text-sm text-blue-600">{formatPrice(product.price)}</div>
                           </div>
@@ -3895,8 +3896,8 @@ function AdvancedProductModal({
 
                 {/* Produits complémentaires */}
                 <div className="space-y-4">
-                  <div className="flex items-center justify-between">
-                    <div className="flex items-center gap-2">
+                  <div className="flex min-w-0 flex-wrap items-center justify-between gap-2">
+                    <div className="flex min-w-0 items-center gap-2">
                       <Gift className="h-5 w-5 text-green-500" />
                       <h3 className="text-lg font-semibold text-gray-900">Produits Complémentaires</h3>
                     </div>
@@ -3904,7 +3905,7 @@ function AdvancedProductModal({
                       variant="outline"
                       size="sm"
                       onClick={() => handleAddRelatedProduct('crossSell')}
-                      className="border-green-300 text-green-700 hover:bg-green-50"
+                      className="shrink-0 border-green-300 text-green-700 hover:bg-green-50"
                     >
                       <Plus className="h-4 w-4 mr-1" />
                       Ajouter
@@ -3914,8 +3915,8 @@ function AdvancedProductModal({
                   {productData.crossSells.length > 0 && (
                     <div className="space-y-2">
                       {productData.crossSells.map((product: any, index: number) => (
-                        <div key={product.id} className="flex items-center justify-between p-2 bg-green-50 rounded border border-green-200">
-                          <div>
+                        <div key={product.id} className="flex min-w-0 items-center justify-between gap-2 p-2 bg-green-50 rounded border border-green-200">
+                          <div className="min-w-0 break-words">
                             <div className="font-medium text-green-800">{product.name}</div>
                             <div className="text-sm text-green-600">{formatPrice(product.price)}</div>
                           </div>
@@ -3934,11 +3935,11 @@ function AdvancedProductModal({
                 </div>
               </div>
               
-              <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+              <div className="grid min-w-0 grid-cols-1 gap-6 sm:grid-cols-2">
                 {/* Produits groupés */}
                 <div className="space-y-4">
-                  <div className="flex items-center justify-between">
-                    <div className="flex items-center gap-2">
+                  <div className="flex min-w-0 flex-wrap items-center justify-between gap-2">
+                    <div className="flex min-w-0 items-center gap-2">
                       <Package className="h-5 w-5 text-purple-500" />
                       <h3 className="text-lg font-semibold text-gray-900">Produits Groupés</h3>
                     </div>
@@ -3946,7 +3947,7 @@ function AdvancedProductModal({
                       variant="outline"
                       size="sm"
                       onClick={() => handleAddRelatedProduct('grouped')}
-                      className="border-purple-300 text-purple-700 hover:bg-purple-50"
+                      className="shrink-0 border-purple-300 text-purple-700 hover:bg-purple-50"
                     >
                       <Plus className="h-4 w-4 mr-1" />
                       Ajouter
@@ -3956,8 +3957,8 @@ function AdvancedProductModal({
                   {productData.groupedProducts.length > 0 && (
                     <div className="space-y-2">
                       {productData.groupedProducts.map((product: any, index: number) => (
-                        <div key={product.id} className="flex items-center justify-between p-2 bg-purple-50 rounded border border-purple-200">
-                          <div>
+                        <div key={product.id} className="flex min-w-0 items-center justify-between gap-2 p-2 bg-purple-50 rounded border border-purple-200">
+                          <div className="min-w-0 break-words">
                             <div className="font-medium text-purple-800">{product.name}</div>
                             <div className="text-sm text-purple-600">{formatPrice(product.price)}</div>
                           </div>
@@ -3977,8 +3978,8 @@ function AdvancedProductModal({
 
                 {/* Produits similaires */}
                 <div className="space-y-4">
-                  <div className="flex items-center justify-between">
-                    <div className="flex items-center gap-2">
+                  <div className="flex min-w-0 flex-wrap items-center justify-between gap-2">
+                    <div className="flex min-w-0 items-center gap-2">
                       <Search className="h-5 w-5 text-orange-500" />
                       <h3 className="text-lg font-semibold text-gray-900">Produits Similaires</h3>
                     </div>
@@ -3986,7 +3987,7 @@ function AdvancedProductModal({
                       variant="outline"
                       size="sm"
                       onClick={() => handleAddRelatedProduct('similar')}
-                      className="border-orange-300 text-orange-700 hover:bg-orange-50"
+                      className="shrink-0 border-orange-300 text-orange-700 hover:bg-orange-50"
                     >
                       <Plus className="h-4 w-4 mr-1" />
                       Ajouter
@@ -3996,8 +3997,8 @@ function AdvancedProductModal({
                   {productData.similarProducts.length > 0 && (
                     <div className="space-y-2">
                       {productData.similarProducts.map((product: any, index: number) => (
-                        <div key={product.id} className="flex items-center justify-between p-2 bg-orange-50 rounded border border-orange-200">
-                          <div>
+                        <div key={product.id} className="flex min-w-0 items-center justify-between gap-2 p-2 bg-orange-50 rounded border border-orange-200">
+                          <div className="min-w-0 break-words">
                             <div className="font-medium text-orange-800">{product.name}</div>
                             <div className="text-sm text-orange-600">{formatPrice(product.price)}</div>
                           </div>
@@ -4034,8 +4035,8 @@ function AdvancedProductModal({
             </TabsContent>
 
             {/* Onglet Social */}
-            <TabsContent value="social" className="space-y-6">
-              <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+            <TabsContent value="social" className="min-w-0 space-y-6 break-words">
+              <div className="grid min-w-0 grid-cols-1 gap-6 lg:grid-cols-2">
                 {/* Partage social */}
                 <div className="space-y-4">
                   <div className="flex items-center gap-2">
@@ -4044,7 +4045,7 @@ function AdvancedProductModal({
                   </div>
                   
                   <div className="space-y-3">
-                    <div className="flex items-center space-x-2">
+                    <div className="col-span-2 flex min-w-0 items-center space-x-2">
                       <Switch
                         id="socialSharing"
                         checked={productData.socialSharing}
@@ -4054,7 +4055,7 @@ function AdvancedProductModal({
                     </div>
                     
                     {productData.socialSharing && (
-                      <div className="p-3 bg-blue-50 rounded-lg border border-blue-200">
+                      <div className="col-span-2 p-3 bg-blue-50 rounded-lg border border-blue-200">
                         <div className="text-sm text-blue-800 mb-2">Plateformes de partage :</div>
                         <div className="grid grid-cols-2 gap-2">
                           {['Facebook', 'Twitter', 'Instagram', 'LinkedIn', 'WhatsApp', 'Telegram'].map((platform) => (
@@ -4083,7 +4084,7 @@ function AdvancedProductModal({
                     <h3 className="text-lg font-semibold text-gray-900">Marketing et Engagement</h3>
                   </div>
                   
-                  <div className="space-y-3">
+                  <div className="grid grid-cols-2 gap-3">
                     <div>
                       <Label htmlFor="socialPoints">Points sociaux</Label>
                       <Input
@@ -4125,7 +4126,7 @@ function AdvancedProductModal({
                     <h3 className="text-lg font-semibold text-gray-900">Prévisualisation du Partage</h3>
                   </div>
                   
-                  <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                  <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
                     {/* Facebook */}
                     <div className="p-4 bg-blue-50 rounded-lg border border-blue-200">
                       <div className="flex items-center gap-2 mb-2">
@@ -4185,7 +4186,7 @@ function AdvancedProductModal({
                   <BarChart3 className="h-5 w-5 text-green-600" />
                   <h4 className="font-medium text-green-800">Statistiques Sociales</h4>
                 </div>
-                <div className="grid grid-cols-2 md:grid-cols-4 gap-4 text-center">
+                <div className="grid grid-cols-2 gap-4 text-center sm:grid-cols-4">
                   <div>
                     <div className="text-2xl font-bold text-green-600">0</div>
                     <div className="text-xs text-green-700">Partages</div>
@@ -4207,8 +4208,8 @@ function AdvancedProductModal({
             </TabsContent>
 
             {/* Onglet IA et SEO */}
-            <TabsContent value="ai-seo" className="space-y-6">
-              <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+            <TabsContent value="ai-seo" className="min-w-0 space-y-6 break-words">
+              <div className="grid min-w-0 grid-cols-1 gap-6 lg:grid-cols-2">
                 {/* Section IA */}
                 <div className="space-y-4">
                   <div className="flex items-center gap-2">
@@ -4277,7 +4278,7 @@ function AdvancedProductModal({
                     <h3 className="text-lg font-semibold text-gray-900">Analyse Prédictive IA</h3>
                   </div>
                   
-                  <div className="grid grid-cols-3 gap-3">
+                  <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
                     <div className="text-center p-3 bg-gradient-to-r from-green-50 to-emerald-50 rounded-lg border border-green-200">
                       <div className="text-lg font-bold text-green-600">+23%</div>
                       <div className="text-xs text-green-700">Conversion estimée</div>
@@ -4301,9 +4302,8 @@ function AdvancedProductModal({
                   <h3 className="text-lg font-semibold text-gray-900">SEO et Mots-clés</h3>
                 </div>
                 
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                  <div className="space-y-3">
-                    <div>
+                <div className="grid min-w-0 grid-cols-2 gap-3 sm:gap-4">
+                    <div className="min-w-0 space-y-2">
                       <Label htmlFor="seoTitle">Titre SEO</Label>
                       <Input
                         id="seoTitle"
@@ -4317,7 +4317,21 @@ function AdvancedProductModal({
                       </div>
                     </div>
                     
-                    <div>
+                    <div className="min-w-0 space-y-2">
+                      <Label htmlFor="seoKeywords">Mots-clés SEO</Label>
+                      <Input
+                        id="seoKeywords"
+                        value={productData.seoKeywords}
+                        onChange={(e) => setProductData(prev => ({ ...prev, seoKeywords: e.target.value }))}
+                        placeholder="Mots-clés séparés par des virgules"
+                        className="border-green-300 focus:border-green-500"
+                      />
+                      <div className="text-xs text-gray-500 mt-1">
+                        Mots-clés: {productData.seoKeywords.split(',').filter((k: string) => k.trim()).length}/10
+                      </div>
+                    </div>
+
+                    <div className="col-span-2 min-w-0 space-y-2">
                       <Label htmlFor="seoDescription">Description SEO</Label>
                       <Textarea
                         id="seoDescription"
@@ -4331,25 +4345,9 @@ function AdvancedProductModal({
                         {productData.seoDescription.length}/160 caractères
                       </div>
                     </div>
-                  </div>
-                  
-                  <div className="space-y-3">
-                    <div>
-                      <Label htmlFor="seoKeywords">Mots-clés SEO</Label>
-                      <Input
-                        id="seoKeywords"
-                        value={productData.seoKeywords}
-                        onChange={(e) => setProductData(prev => ({ ...prev, seoKeywords: e.target.value }))}
-                        placeholder="Mots-clés séparés par des virgules"
-                        className="border-green-300 focus:border-green-500"
-                      />
-                      <div className="text-xs text-gray-500 mt-1">
-                        Mots-clés: {productData.seoKeywords.split(',').filter((k: string) => k.trim()).length}/10
-                      </div>
-                    </div>
                     
                     {/* Score SEO */}
-                    <div className="p-3 bg-gradient-to-r from-green-50 to-blue-50 rounded-lg border border-green-200">
+                    <div className="col-span-2 min-w-0 p-3 bg-gradient-to-r from-green-50 to-blue-50 rounded-lg border border-green-200">
                       <div className="flex items-center justify-between mb-2">
                         <span className="font-medium text-green-800">Score SEO</span>
                         <span className="text-lg font-bold text-green-600">{calculateSEOScore()}%</span>
@@ -4359,13 +4357,12 @@ function AdvancedProductModal({
                         Score basé sur la complétude des informations SEO
                       </div>
                     </div>
-                  </div>
                 </div>
               </div>
             </TabsContent>
 
             {/* Onglet Prix et Paiements */}
-            <TabsContent value="pricing" className="space-y-6">
+            <TabsContent value="pricing" className="min-w-0 space-y-6 break-words">
               {/* En-tête spécial pour l'onglet Prix et Paiements */}
               <div className="bg-gradient-to-r from-orange-50 to-orange-100 border border-orange-200 rounded-lg p-4">
                 <div className="flex items-center gap-3">
@@ -4389,7 +4386,7 @@ function AdvancedProductModal({
                 </div>
               </div>
               
-              <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+              <div className="grid min-w-0 grid-cols-1 gap-6 lg:grid-cols-2">
                 {/* Prix de base */}
                 <div className="space-y-4">
                   <div className="flex items-center gap-2">
@@ -4397,7 +4394,7 @@ function AdvancedProductModal({
                     <h3 className="text-lg font-semibold text-gray-900">Prix de Base</h3>
                   </div>
                   
-                  <div className="space-y-3">
+                  <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
                     <div>
                       <Label htmlFor="price">Prix régulier *</Label>
                       <div className="relative">
@@ -4556,7 +4553,7 @@ function AdvancedProductModal({
                     
                     {productData.deferredPaymentFees.enabled && (
                       <div className="space-y-3 p-3 bg-orange-50 rounded-lg border border-orange-200">
-                        <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+                        <div className="grid grid-cols-2 gap-3">
                           <div>
                             <Label className="text-sm font-medium text-orange-800">Type de frais</Label>
                             <Select 
@@ -4593,7 +4590,7 @@ function AdvancedProductModal({
                           </div>
                         </div>
                         
-                        <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+                        <div className="grid grid-cols-2 gap-3">
                           <div>
                             <Label className="text-sm font-medium text-orange-800">Période de calcul</Label>
                             <Select 
@@ -4634,7 +4631,7 @@ function AdvancedProductModal({
                           </div>
                         </div>
                         
-                        <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+                        <div className="grid grid-cols-2 gap-3">
                           <div>
                             <Label className="text-sm font-medium text-orange-800">Périodes maximum</Label>
                             <Input
@@ -4709,7 +4706,7 @@ function AdvancedProductModal({
               {/* Résumé des prix avec les couleurs du site */}
               <div className="p-4 bg-gray-50 rounded-lg border border-gray-200">
                 <h4 className="text-sm font-medium text-gray-900 mb-3">Résumé des Prix</h4>
-                <div className="grid grid-cols-1 md:grid-cols-3 gap-4 text-sm">
+                <div className="grid grid-cols-2 gap-3 text-sm sm:grid-cols-3 sm:gap-4">
                   <div className="text-center p-3 bg-white rounded border border-gray-200">
                     <div className="text-lg font-bold text-orange-600">{formatPrice(productData.price)}</div>
                     <div className="text-xs text-gray-600">Prix régulier</div>
@@ -4735,27 +4732,27 @@ function AdvancedProductModal({
         </div>
 
         {/* Barre d'actions */}
-        <div className="flex items-center justify-between pt-6 border-t">
-          <div className="flex items-center gap-2">
-            <Button variant="outline" onClick={onClose}>
+        <div className="flex min-w-0 flex-col gap-3 border-t pt-6 sm:flex-row sm:items-center sm:justify-between">
+          <div className="grid grid-cols-2 gap-2 sm:flex sm:flex-wrap">
+            <Button className="min-w-0 whitespace-normal px-2 text-xs sm:text-sm" variant="outline" onClick={onClose}>
               <X className="h-4 w-4 mr-2" />
               Annuler
             </Button>
-            <Button variant="outline">
+            <Button className="min-w-0 whitespace-normal px-2 text-xs sm:text-sm" variant="outline">
               <Eye className="h-4 w-4 mr-2" />
               Aperçu
             </Button>
           </div>
           
-          <div className="flex items-center gap-2">
-            <Button variant="outline">
+          <div className="grid grid-cols-2 gap-2 sm:flex sm:flex-wrap">
+            <Button className="min-w-0 whitespace-normal px-2 text-xs sm:text-sm" variant="outline">
               <Save className="h-4 w-4 mr-2" />
               Brouillon
             </Button>
             <Button 
               onClick={handleSaveWithValidation} 
               disabled={isLoading}
-              className="bg-gradient-to-r from-orange-500 to-orange-600 hover:from-orange-600 hover:to-orange-700 text-white"
+              className="min-w-0 whitespace-normal px-2 text-xs sm:text-sm bg-gradient-to-r from-orange-500 to-orange-600 hover:from-orange-600 hover:to-orange-700 text-white"
             >
               {isLoading ? (
                 <>
