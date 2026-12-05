@@ -1,13 +1,13 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { getSupabaseAdmin } from '@/lib/supabase'
-import { assertSuperAdmin } from '@/app/api/super-admin/_helpers/auth'
+import { assertDashboardPermission, assertSuperAdmin } from '@/app/api/super-admin/_helpers/auth'
 
 /**
  * Flux de trésorerie (in/out) depuis la base.
  */
 export async function GET(request: NextRequest) {
   try {
-    await assertSuperAdmin(request)
+    await assertDashboardPermission(request, 'financial', 'view_transactions')
     const supabase = getSupabaseAdmin()
 
     const { searchParams } = new URL(request.url)
@@ -80,8 +80,10 @@ export async function GET(request: NextRequest) {
     }
 
     return NextResponse.json(rows)
-  } catch (_) {
-    return NextResponse.json([])
+  } catch (error) {
+    const message = error instanceof Error ? error.message : 'Accès refusé.'
+    const status = message.toLowerCase().includes('token') ? 401 : 403
+    return NextResponse.json({ error: message }, { status })
   }
 }
 
@@ -141,6 +143,12 @@ export async function POST(req: NextRequest) {
     return NextResponse.json(created, { status: 201 })
   } catch (e) {
     console.error('POST /api/finance/cash-flow failed:', e)
-    return NextResponse.json({ error: 'Erreur lors de la création du flux de trésorerie.' }, { status: 500 })
+    const message = e instanceof Error ? e.message : ''
+    const normalized = message.toLowerCase()
+    const status = normalized.includes('token') ? 401 : normalized.includes('accès') || normalized.includes('refus') ? 403 : 500
+    return NextResponse.json(
+      { error: status === 500 ? 'Erreur lors de la création du flux de trésorerie.' : message },
+      { status }
+    )
   }
 }

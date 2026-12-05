@@ -1,20 +1,13 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { getSupabaseAdmin } from '@/lib/supabase'
-import { assertSuperAdmin } from '@/app/api/super-admin/_helpers/auth'
+import { assertDashboardPermission } from '@/app/api/super-admin/_helpers/auth'
 
 /**
  * Calcule les statistiques financières globales à partir des tables réelles.
  */
 export async function GET(request: NextRequest) {
   try {
-    try {
-      await assertSuperAdmin(request)
-    } catch (e) {
-      return NextResponse.json(
-        { error: e instanceof Error ? e.message : 'Accès refusé.' },
-        { status: 401 }
-      )
-    }
+    await assertDashboardPermission(request, 'financial', 'view_financial')
 
     const supabase = getSupabaseAdmin()
 
@@ -232,7 +225,9 @@ export async function GET(request: NextRequest) {
         redemptionsTotal: pointsRedemptionsTotal
       }
     })
-  } catch (_) {
-    return NextResponse.json({})
+  } catch (error) {
+    const message = error instanceof Error ? error.message : 'Accès refusé.'
+    const status = message.toLowerCase().includes('token') ? 401 : 403
+    return NextResponse.json({ error: message }, { status })
   }
 }

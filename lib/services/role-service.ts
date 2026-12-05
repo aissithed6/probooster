@@ -58,7 +58,8 @@ export const ALL_SECTIONS = [
   { id: 'design', label: 'Design' },
   { id: 'messages-conseils', label: 'Messages Conseils' },
   { id: 'support-videos', label: 'Vidéos Support' },
-  { id: 'seller-applications', label: 'Candidatures Vendeurs' }
+  { id: 'seller-applications', label: 'Candidatures Vendeurs' },
+  { id: 'whatsapp', label: 'WhatsApp Pulse' }
 ]
 
 export const ALL_FEATURES = [

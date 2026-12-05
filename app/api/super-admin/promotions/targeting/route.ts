@@ -1,5 +1,6 @@
 import { NextResponse, type NextRequest } from 'next/server'
 
+import { assertSuperAdmin } from '@/app/api/super-admin/_helpers/auth'
 import { getSupabaseAdmin } from '@/lib/supabase'
 
 type TargetingVendor = {
@@ -21,9 +22,10 @@ type TargetingResponse = {
 }
 
 export async function GET(request: NextRequest) {
-  const supabase = getSupabaseAdmin()
-
   try {
+    await assertSuperAdmin(request)
+    const supabase = getSupabaseAdmin()
+
     const { data: vendorRows, error: vendorError } = await supabase
       .from('users')
       .select('id, email')

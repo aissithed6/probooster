@@ -1,7 +1,7 @@
 import { NextResponse } from 'next/server'
 import type { NextRequest } from 'next/server'
 
-import { assertSuperAdmin } from '../../_helpers/auth'
+import { assertDashboardPermission, assertSuperAdmin, getCallerRole } from '../../_helpers/auth'
 import { OrderRepository } from '../../../../../lib/repositories/order-repository'
 
 interface RouteParams {
@@ -15,7 +15,7 @@ interface RouteParams {
  */
 export async function GET(request: NextRequest, { params }: RouteParams) {
   try {
-    await assertSuperAdmin(request)
+    await assertDashboardPermission(request, 'orders', 'view_orders')
 
     const order = await OrderRepository.getOrderById(params.id)
 
@@ -37,8 +37,15 @@ export async function GET(request: NextRequest, { params }: RouteParams) {
  */
 export async function PATCH(request: NextRequest, { params }: RouteParams) {
   try {
-    const actorId = await assertSuperAdmin(request)
+    const actorId = await assertDashboardPermission(request, 'orders', 'edit_orders')
+    const actorRole = await getCallerRole(request)
     const payload = await request.json().catch(() => ({}))
+    if (
+      Object.prototype.hasOwnProperty.call(payload, 'paymentStatus') ||
+      Object.prototype.hasOwnProperty.call(payload, 'paymentMethod')
+    ) {
+      await assertDashboardPermission(request, 'financial', 'manage_payouts')
+    }
 
     const allowedFields = [
       'status',
@@ -78,7 +85,7 @@ export async function PATCH(request: NextRequest, { params }: RouteParams) {
         billingAddress?: any
         deliveryDate?: string | null
       },
-      { actorId, actorRole: 'super_admin' }
+      { actorId, actorRole: actorRole ?? 'unknown' }
     )
 
     return NextResponse.json({ data: order }, { status: 200 })

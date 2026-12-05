@@ -1,13 +1,13 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { getSupabaseAdmin } from '@/lib/supabase'
-import { assertSuperAdmin } from '@/app/api/super-admin/_helpers/auth'
+import { assertDashboardPermission } from '@/app/api/super-admin/_helpers/auth'
 
 /**
  * Métriques par vendeur (agrégations sur demandes, transactions et remboursements).
  */
 export async function GET(request: NextRequest) {
   try {
-    await assertSuperAdmin(request)
+    await assertDashboardPermission(request, 'financial', 'view_reports')
     const supabase = getSupabaseAdmin()
 
     // Récupère demandes et transactions et remboursements en une passe
@@ -72,7 +72,9 @@ export async function GET(request: NextRequest) {
     })
 
     return NextResponse.json(rows)
-  } catch (_) {
-    return NextResponse.json([])
+  } catch (error) {
+    const message = error instanceof Error ? error.message : 'Accès refusé.'
+    const status = message.toLowerCase().includes('token') ? 401 : 403
+    return NextResponse.json({ error: message }, { status })
   }
 }

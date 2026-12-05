@@ -1,4 +1,5 @@
-import { NextResponse } from 'next/server'
+import { NextResponse, type NextRequest } from 'next/server'
+import { assertSuperAdmin } from '@/app/api/super-admin/_helpers/auth'
 import { getSupabaseAdmin } from '@/lib/supabase'
 
 /**
@@ -13,8 +14,13 @@ import { getSupabaseAdmin } from '@/lib/supabase'
  * La fonction Postgres `exec(sql text)` doit exister dans le projet.
  * Si elle n’existe pas, on renvoie une instruction précise pour la créer.
  */
-export async function POST(req: Request) {
+export async function POST(req: NextRequest) {
   try {
+    if (process.env.ENABLE_ADMIN_SQL_ENDPOINT !== 'true') {
+      return NextResponse.json({ error: 'Not found.' }, { status: 404 })
+    }
+    await assertSuperAdmin(req)
+
     const body = await req.json().catch(() => ({}))
     const sql: string | undefined = body?.sql
 

@@ -3,7 +3,7 @@
 import type { NextRequest } from 'next/server'
 import { NextResponse } from 'next/server'
 
-import { assertOpsOrSuperAdmin } from '@/app/api/super-admin/_helpers/auth'
+import { assertOpsOrDashboardPermission, assertOpsOrSuperAdmin, assertDashboardPermission, assertSuperAdmin, getCallerRole } from '@/app/api/super-admin/_helpers/auth'
 import { getSupabaseAdmin } from '@/lib/supabase'
 
 type JsonRecord = Record<string, unknown>
@@ -55,7 +55,8 @@ interface DeliveryPatchPayload {
  */
 export async function PATCH(request: NextRequest, { params }: RouteParams) {
   try {
-    const superAdminId = await assertOpsOrSuperAdmin(request)
+    const actorId = await assertOpsOrDashboardPermission(request, 'deliveries', 'update_delivery_status')
+    const actorRole = await getCallerRole(request)
     const supabase = getSupabaseAdmin()
 
     const deliveryId = params.id
@@ -64,9 +65,23 @@ export async function PATCH(request: NextRequest, { params }: RouteParams) {
     }
 
     const payload = (await request.json()) as DeliveryPatchPayload
+    const assignmentFields: Array<keyof DeliveryPatchPayload> = [
+      'orderId',
+      'customerId',
+      'vendorId',
+      'driverId',
+      'driver',
+      'trackingNumber',
+      'shippingMethodId',
+      'carrierId',
+      'metadata'
+    ]
+    if (actorRole === 'admin' && assignmentFields.some((field) => payload[field] !== undefined)) {
+      await assertDashboardPermission(request, 'deliveries', 'assign_deliveries')
+    }
 
     const updateInput: JsonRecord = {
-      updated_by: superAdminId
+      updated_by: actorId
     }
 
     // Option C: si orderId change, customerId/vendorId sont recalculés depuis orders (source de vérité).
@@ -155,7 +170,7 @@ export async function PATCH(request: NextRequest, { params }: RouteParams) {
         status: (payload.status ?? (updated as any)?.status ?? null) as string | null,
         description: 'Livraison modifiée par le back-office.',
         occurred_at: new Date().toISOString(),
-        data: { actor: 'super_admin', updated_by: superAdminId, patch: payload }
+        data: { actor: actorRole ?? 'unknown', updated_by: actorId, patch: payload }
       })
     } catch (eventError) {
       console.warn('⚠️ Impossible d\'ajouter l\'event delivery_events (updated):', eventError)
@@ -174,7 +189,8 @@ export async function PATCH(request: NextRequest, { params }: RouteParams) {
  */
 export async function DELETE(request: NextRequest, { params }: RouteParams) {
   try {
-    const superAdminId = await assertOpsOrSuperAdmin(request)
+    const actorId = await assertSuperAdmin(request)
+    const actorRole = await getCallerRole(request)
     const supabase = getSupabaseAdmin()
 
     const deliveryId = params.id
@@ -203,7 +219,7 @@ export async function DELETE(request: NextRequest, { params }: RouteParams) {
         status: (existing as any)?.status ?? null,
         description: 'Livraison supprimée par le back-office.',
         occurred_at: new Date().toISOString(),
-        data: { actor: 'super_admin', deleted_by: superAdminId }
+        data: { actor: actorRole ?? 'unknown', deleted_by: actorId }
       })
     } catch (eventError) {
       console.warn('⚠️ Impossible d\'ajouter l\'event delivery_events (deleted):', eventError)

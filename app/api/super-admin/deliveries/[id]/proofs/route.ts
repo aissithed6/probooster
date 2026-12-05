@@ -1,7 +1,7 @@
 import type { NextRequest } from 'next/server'
 import { NextResponse } from 'next/server'
 
-import { assertOpsOrSuperAdmin } from '../../../_helpers/auth'
+import { assertOpsOrDashboardPermission } from '../../../_helpers/auth'
 import { getSupabaseAdmin } from '../../../../../../lib/supabase'
 
 /**
@@ -10,7 +10,7 @@ import { getSupabaseAdmin } from '../../../../../../lib/supabase'
  */
 export async function GET(request: NextRequest, { params }: { params: { id: string } }) {
   try {
-    await assertOpsOrSuperAdmin(request)
+    await assertOpsOrDashboardPermission(request, 'deliveries', 'view_deliveries')
     const deliveryId = String(params?.id ?? '').trim()
 
     if (!deliveryId) {

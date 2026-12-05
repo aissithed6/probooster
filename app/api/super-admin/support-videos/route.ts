@@ -1,4 +1,6 @@
 import { NextResponse } from 'next/server'
+import type { NextRequest } from 'next/server'
+import { assertSuperAdmin } from '@/app/api/super-admin/_helpers/auth'
 import { getSupabaseAdmin } from '@/lib/supabase'
 
 interface SupportVideo {
@@ -15,8 +17,9 @@ interface SupportVideo {
   updated_at: string
 }
 
-export async function GET(request: Request) {
+export async function GET(request: NextRequest) {
   try {
+    await assertSuperAdmin(request)
     const supabase = getSupabaseAdmin()
     const { searchParams } = new URL(request.url)
     const search = searchParams.get('search')?.trim()
@@ -55,8 +58,9 @@ export async function GET(request: Request) {
   }
 }
 
-export async function POST(request: Request) {
+export async function POST(request: NextRequest) {
   try {
+    await assertSuperAdmin(request)
     const supabase = getSupabaseAdmin()
     const body = await request.json()
     
@@ -107,8 +111,9 @@ export async function POST(request: Request) {
   }
 }
 
-export async function PUT(request: Request) {
+export async function PUT(request: NextRequest) {
   try {
+    await assertSuperAdmin(request)
     const supabase = getSupabaseAdmin()
     const body = await request.json()
     const { id, ...updates } = body
@@ -138,8 +143,9 @@ export async function PUT(request: Request) {
   }
 }
 
-export async function DELETE(request: Request) {
+export async function DELETE(request: NextRequest) {
   try {
+    await assertSuperAdmin(request)
     const supabase = getSupabaseAdmin()
     const body = await request.json()
     const { id } = body

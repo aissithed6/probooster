@@ -3,7 +3,7 @@
 import type { NextRequest } from 'next/server'
 import { NextResponse } from 'next/server'
 
-import { assertOpsOrSuperAdmin } from '@/app/api/super-admin/_helpers/auth'
+import { assertOpsOrDashboardPermission, getCallerRole } from '@/app/api/super-admin/_helpers/auth'
 import { getSupabaseAdmin } from '@/lib/supabase'
 
 type JsonRecord = Record<string, unknown>
@@ -338,7 +338,7 @@ const normalizeDelivery = (delivery: DeliveryRow, events: DeliveryEventRow[] = [
 
 export async function GET(request: NextRequest) {
   try {
-    await assertOpsOrSuperAdmin(request)
+    await assertOpsOrDashboardPermission(request, 'deliveries', 'view_deliveries')
     const supabase = getSupabaseAdmin()
     const url = new URL(request.url)
 
@@ -499,7 +499,8 @@ export async function GET(request: NextRequest) {
 
 export async function POST(request: NextRequest) {
   try {
-    const superAdminId = await assertOpsOrSuperAdmin(request)
+    const superAdminId = await assertOpsOrDashboardPermission(request, 'deliveries', 'assign_deliveries')
+    const actorRole = await getCallerRole(request)
     const supabase = getSupabaseAdmin()
     const payload = (await request.json()) as DeliveryCreatePayload
 
@@ -593,7 +594,7 @@ export async function POST(request: NextRequest) {
           status: payload.status,
           description: 'Livraison planifiée par le back-office.',
           occurred_at: new Date().toISOString(),
-          data: { actor: 'super_admin', created_by: superAdminId }
+          data: { actor: actorRole ?? 'unknown', created_by: superAdminId }
         })
       }
 

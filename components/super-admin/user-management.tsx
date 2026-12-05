@@ -515,8 +515,8 @@ export default function UserManagement({ prefetchedUsers }: UserManagementProps)
       features: ['view_products', 'edit_products', 'create_products', 'delete_products', 'view_orders', 'edit_orders', 'cancel_orders', 'view_deliveries', 'track_deliveries', 'manage_drivers', 'view_financial', 'view_reports', 'manage_payouts', 'export_reports', 'view_marketing', 'create_promotions', 'edit_promotions', 'delete_promotions', 'view_loyalty', 'manage_points', 'send_messages', 'view_notifications', 'send_notifications', 'view_reviews', 'respond_reviews', 'view_analytics', 'view_transactions', 'view_user_transactions']
     },
     admin: {
-      sections: ['overview', 'users', 'products', 'orders', 'analytics', 'system_health', 'performance', 'security', 'reports', 'insights', 'user_management', 'product_management', 'order_management', 'vendor_management', 'category_management', 'brand_management', 'content_moderation', 'dispute_resolution', 'settings', 'backup', 'logs', 'maintenance', 'updates', 'security', 'api_management', 'integrations', 'third_party_services', 'system_configuration', 'reports_financial', 'transactions', 'refunds', 'commissions', 'payouts', 'taxes', 'audit', 'compliance', 'fraud_detection', 'risk_management_financial', 'user_analytics', 'product_analytics', 'sales_analytics', 'performance_metrics', 'kpi_dashboard', 'custom_reports', 'data_export', 'trend_analysis'],
-      features: ['all_features', 'view_users', 'edit_users', 'delete_users', 'create_users', 'view_products', 'edit_products', 'delete_products', 'create_products', 'view_orders', 'edit_orders', 'cancel_orders', 'refund_orders', 'view_deliveries', 'assign_deliveries', 'track_deliveries', 'update_delivery_status', 'manage_drivers', 'view_financial', 'view_reports', 'manage_payouts', 'export_reports', 'view_marketing', 'create_promotions', 'edit_promotions', 'delete_promotions', 'view_loyalty', 'manage_points', 'view_shares', 'view_engagement', 'send_messages', 'view_notifications', 'send_notifications', 'view_reviews', 'respond_reviews', 'view_analytics', 'view_transactions', 'view_user_transactions']
+      sections: ['overview', 'users', 'products', 'orders', 'deliveries', 'reviews', 'messaging', 'notifications'],
+      features: ['view_users', 'edit_users', 'view_products', 'edit_products', 'view_orders', 'edit_orders', 'cancel_orders', 'view_deliveries', 'track_deliveries', 'view_reviews', 'respond_reviews', 'send_messages', 'view_notifications']
     },
     super_admin: {
       sections: ['overview', 'system_health', 'performance', 'security', 'global_analytics', 'user_insights', 'business_intelligence', 'real_time_monitoring', 'alerts', 'admin_notifications', 'all_features', 'role_management', 'permission_management', 'user_management', 'product_management', 'order_management', 'vendor_management', 'admin_management', 'content_management', 'system_administration', 'all_settings', 'database', 'api', 'integrations', 'infrastructure', 'cloud_services', 'backup_recovery', 'disaster_recovery', 'performance_tuning', 'scalability', 'security_audit', 'compliance_management', 'all_financial', 'audit', 'compliance', 'risk_management', 'global_financial_control', 'multi_currency', 'tax_management', 'fraud_prevention', 'financial_reporting', 'budget_management', 'access_control', 'authentication', 'authorization', 'encryption', 'vpn_management', 'firewall_configuration', 'intrusion_detection', 'security_monitoring', 'incident_response', 'vulnerability_management', 'code_management', 'version_control', 'deployment', 'testing', 'quality_assurance', 'documentation', 'api_development', 'third_party_integrations', 'custom_development', 'maintenance'],
@@ -5170,10 +5170,14 @@ export default function UserManagement({ prefetchedUsers }: UserManagementProps)
                     <SelectContent>
                       <SelectItem value="client">👤 Acheteur</SelectItem>
                       <SelectItem value="vendor">🏪 Vendeur</SelectItem>
-                      <SelectItem value="driver">🚚 Livreur</SelectItem>
-                      <SelectItem value="ops">🧭 Service commandes & livraisons</SelectItem>
-                      <SelectItem value="admin">👑 Administrateur</SelectItem>
-                      {canManageSuperAdmin && <SelectItem value="super_admin">⭐ Super Administrateur</SelectItem>}
+                      {canManageSuperAdmin && (
+                        <>
+                          <SelectItem value="driver">🚚 Livreur</SelectItem>
+                          <SelectItem value="ops">🧭 Service commandes & livraisons</SelectItem>
+                          <SelectItem value="admin">👑 Administrateur</SelectItem>
+                          <SelectItem value="super_admin">⭐ Super Administrateur</SelectItem>
+                        </>
+                      )}
                     </SelectContent>
                   </Select>
                   <p className="text-xs text-gray-500 mt-1">
@@ -5190,14 +5194,14 @@ export default function UserManagement({ prefetchedUsers }: UserManagementProps)
                     <SelectContent>
                       <SelectItem value="buyer">👤 Acheteur</SelectItem>
                       <SelectItem value="vendor">🏪 Vendeur</SelectItem>
-                      <SelectItem value="admin">👑 Administrateur</SelectItem>
+                      {canManageSuperAdmin && <SelectItem value="admin">👑 Administrateur</SelectItem>}
                     </SelectContent>
                   </Select>
                 </div>
               </div>
 
               {/* Section Rôles multiples */}
-              <div className="mt-6 p-4 bg-gradient-to-r from-blue-50 to-indigo-50 rounded-lg border border-blue-200">
+              {canManageSuperAdmin && <div className="mt-6 p-4 bg-gradient-to-r from-blue-50 to-indigo-50 rounded-lg border border-blue-200">
                 <h4 className="text-md font-semibold text-blue-800 mb-3 flex items-center gap-2">
                   <Users className="h-4 w-4" />
                   Rôles multiples et Permissions avancées
@@ -5238,7 +5242,7 @@ export default function UserManagement({ prefetchedUsers }: UserManagementProps)
                     </p>
                   </div>
                 </div>
-              </div>
+              </div>}
             </div>
 
             {/* Section Points de fidélité */}
@@ -5363,7 +5367,7 @@ export default function UserManagement({ prefetchedUsers }: UserManagementProps)
             </div>
 
             {/* Section Gestion des fonctionnalités par rôle */}
-            <div className="bg-gradient-to-r from-purple-50 to-indigo-50 p-6 rounded-lg border border-purple-200">
+            {canManageSuperAdmin && <div className="bg-gradient-to-r from-purple-50 to-indigo-50 p-6 rounded-lg border border-purple-200">
               <h3 className="text-lg font-semibold text-purple-700 mb-4 flex items-center gap-2">
                 <Settings className="h-5 w-5" />
                 Gestion Granulaire des Fonctionnalités
@@ -5479,7 +5483,7 @@ export default function UserManagement({ prefetchedUsers }: UserManagementProps)
                   </p>
                 </div>
               </div>
-            </div>
+            </div>}
 
             {/* Section Informations supplémentaires */}
             <div className="bg-gradient-to-r from-blue-50 to-cyan-50 p-6 rounded-lg border border-blue-200">
@@ -5752,17 +5756,21 @@ export default function UserManagement({ prefetchedUsers }: UserManagementProps)
               <div className="grid grid-cols-2 gap-6">
                 <div>
                   <Label htmlFor="edit-role" className="text-sm font-medium">Rôle principal *</Label>
-                  <Select value={userForm.role} onValueChange={handleFormRoleChange}>
+                  <Select value={userForm.role} onValueChange={handleFormRoleChange} disabled={!canManageSuperAdmin}>
                     <SelectTrigger className="mt-1">
                       <SelectValue placeholder="Sélectionner un rôle" />
                     </SelectTrigger>
                     <SelectContent>
                       <SelectItem value="client">👤 Acheteur</SelectItem>
                       <SelectItem value="vendor">🏪 Vendeur</SelectItem>
-                      <SelectItem value="driver">🚚 Livreur</SelectItem>
-                      <SelectItem value="ops">🧭 Service commandes & livraisons</SelectItem>
-                      <SelectItem value="admin">👑 Administrateur</SelectItem>
-                      {canManageSuperAdmin && <SelectItem value="super_admin">⭐ Super Administrateur</SelectItem>}
+                      {canManageSuperAdmin && (
+                        <>
+                          <SelectItem value="driver">🚚 Livreur</SelectItem>
+                          <SelectItem value="ops">🧭 Service commandes & livraisons</SelectItem>
+                          <SelectItem value="admin">👑 Administrateur</SelectItem>
+                          <SelectItem value="super_admin">⭐ Super Administrateur</SelectItem>
+                        </>
+                      )}
                     </SelectContent>
                   </Select>
                   <p className="text-xs text-gray-500 mt-1">
@@ -5772,21 +5780,21 @@ export default function UserManagement({ prefetchedUsers }: UserManagementProps)
                 
                 <div>
                   <Label htmlFor="edit-type" className="text-sm font-medium">Type de compte *</Label>
-                  <Select value={userForm.type} onValueChange={(value: User['type']) => setUserForm({...userForm, type: value})}>
+                  <Select value={userForm.type} onValueChange={(value: User['type']) => setUserForm({...userForm, type: value})} disabled={!canManageSuperAdmin}>
                     <SelectTrigger className="mt-1">
                       <SelectValue placeholder="Sélectionner un type" />
                     </SelectTrigger>
                     <SelectContent>
                       <SelectItem value="buyer">👤 Acheteur</SelectItem>
                       <SelectItem value="vendor">🏪 Vendeur</SelectItem>
-                      <SelectItem value="admin">👑 Administrateur</SelectItem>
+                      {canManageSuperAdmin && <SelectItem value="admin">👑 Administrateur</SelectItem>}
                     </SelectContent>
                   </Select>
                 </div>
               </div>
 
               {/* Section Rôles multiples */}
-              <div className="mt-6 p-4 bg-gradient-to-r from-blue-50 to-indigo-50 rounded-lg border border-blue-200">
+              {canManageSuperAdmin && <div className="mt-6 p-4 bg-gradient-to-r from-blue-50 to-indigo-50 rounded-lg border border-blue-200">
                 <h4 className="text-md font-semibold text-blue-800 mb-3 flex items-center gap-2">
                   <Users className="h-4 w-4" />
                   Rôles multiples et Permissions avancées
@@ -5827,11 +5835,11 @@ export default function UserManagement({ prefetchedUsers }: UserManagementProps)
                     </p>
                   </div>
                 </div>
-              </div>
+              </div>}
             </div>
 
             {/* Section Gestion des fonctionnalités par rôle */}
-            <div className="bg-gradient-to-r from-purple-50 to-indigo-50 p-6 rounded-lg border border-purple-200">
+            {canManageSuperAdmin && <div className="bg-gradient-to-r from-purple-50 to-indigo-50 p-6 rounded-lg border border-purple-200">
               <h3 className="text-lg font-semibold text-purple-700 mb-4 flex items-center gap-2">
                 <Settings className="h-5 w-5" />
                 Gestion Granulaire des Fonctionnalités
@@ -5947,7 +5955,7 @@ export default function UserManagement({ prefetchedUsers }: UserManagementProps)
                   </p>
                 </div>
               </div>
-            </div>
+            </div>}
 
             {/* Section Informations supplémentaires */}
             <div className="bg-gradient-to-r from-blue-50 to-cyan-50 p-6 rounded-lg border border-blue-200">

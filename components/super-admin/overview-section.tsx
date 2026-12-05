@@ -15,6 +15,7 @@ import { useMoney } from '@/lib/hooks/use-money'
 
 type OverviewProps = {
   stats: SuperAdminOverviewStats | null
+  canViewFinancial?: boolean
 }
 
 const DEFAULT_STATS: SuperAdminOverviewStats = {
@@ -37,7 +38,7 @@ const DEFAULT_STATS: SuperAdminOverviewStats = {
 /**
  * Affiche la synthèse temps réel du super administrateur (stats, activités, alertes, messages).
  */
-export default function SuperAdminOverview({ stats }: OverviewProps) {
+export default function SuperAdminOverview({ stats, canViewFinancial = true }: OverviewProps) {
   const { user } = useAuth()
   const { formatMoney } = useMoney()
   const [activities, setActivities] = useState<SuperAdminActivity[]>([])
@@ -170,7 +171,7 @@ export default function SuperAdminOverview({ stats }: OverviewProps) {
           </CardContent>
         </Card>
 
-        <Card className="border-[#535455]/20">
+        {canViewFinancial && <Card className="border-[#535455]/20">
           <CardContent className="p-5">
             <div className="flex items-center justify-between">
               <div>
@@ -185,7 +186,7 @@ export default function SuperAdminOverview({ stats }: OverviewProps) {
               </div>
             </div>
           </CardContent>
-        </Card>
+        </Card>}
 
         <Card className="border-[#ff6600]/20">
           <CardContent className="p-5">

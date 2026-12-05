@@ -134,6 +134,43 @@ function SuperAdminDashboardClient() {
   const { formatDateTime } = useDateTime()
   const [activeSection, setActiveSection] = useState('overview')
   const [isLoading, setIsLoading] = useState(false)
+  const [dashboardAccess, setDashboardAccess] = useState<{ role: string; sections: string[]; features: string[] } | null>(null)
+
+  useEffect(() => {
+    let cancelled = false
+    if (!user?.id) {
+      setDashboardAccess(null)
+      return
+    }
+
+    const loadAccess = async () => {
+      try {
+        const response = await fetch('/api/auth/access', { credentials: 'include', cache: 'no-store' })
+        if (!response.ok) throw new Error('Access check failed')
+        const access = await response.json()
+        if (!cancelled) {
+          setDashboardAccess({
+            role: typeof access.role === 'string' ? access.role : '',
+            sections: Array.isArray(access.sections) ? access.sections : [],
+            features: Array.isArray(access.features) ? access.features : []
+          })
+        }
+      } catch {
+        if (!cancelled) {
+          setDashboardAccess({
+            role: String(user.role ?? ''),
+            sections: user.role === 'super_admin' ? ['all_features'] : ['overview'],
+            features: []
+          })
+        }
+      }
+    }
+
+    void loadAccess()
+    return () => {
+      cancelled = true
+    }
+  }, [user?.id, user?.role])
 
   useEffect(() => {
     let active = true
@@ -339,6 +376,14 @@ function SuperAdminDashboardClient() {
   }, [])
 
   useEffect(() => {
+    if (user?.role !== 'super_admin' && !dashboardAccess) return
+    const financeAllowed = dashboardAccess?.role === 'super_admin' ||
+      (dashboardAccess?.sections.includes('financial') === true &&
+        (dashboardAccess.features.includes('all_features') || dashboardAccess.features.includes('view_financial')))
+    if (!financeAllowed) {
+      setPrefetchedFinanceStats(null)
+      return
+    }
     let cancelled = false
 
     const prefetchFinanceStats = async () => {
@@ -360,11 +405,21 @@ function SuperAdminDashboardClient() {
     return () => {
       cancelled = true
     }
-  }, [])
+  }, [dashboardAccess, user?.role])
 
   useEffect(() => {
     const loadData = async () => {
       if (!user?.id) return
+      const isSuperAdmin = dashboardAccess?.role === 'super_admin' || user.role === 'super_admin'
+      if (!isSuperAdmin && !dashboardAccess) return
+
+      const sections = dashboardAccess?.sections ?? []
+      const features = dashboardAccess?.features ?? []
+      const canAccess = (section: string, feature?: string) =>
+        isSuperAdmin ||
+        ((sections.includes('all_features') || sections.includes(section)) &&
+          (!feature || features.includes('all_features') || features.includes(feature)))
+
       setIsLoading(true)
       setLoadingError(null)
 
@@ -372,22 +427,30 @@ function SuperAdminDashboardClient() {
         // Les statistiques sont récupérées en mode "strict" afin de détecter les échecs silencieux
         // (le rôle admin peut se voir refuser l'accès) sans empêcher le reste du tableau de bord de charger.
         const [statsResult, alerts, messages, contacts, users, productsPayload] = await Promise.all([
-          SuperAdminDashboardService.getOverviewStatsStrict()
-            .then((value) => ({ ok: true as const, value }))
-            .catch((error) => ({ ok: false as const, error })),
-          SuperAdminDashboardService.getSystemAlerts(100),
-          SuperAdminDashboardService.getInboxMessages(user.id, 50),
-          SuperAdminDashboardService.getAdminContacts(),
-          SuperAdminDashboardService.getUsers({ limit: 200 }),
-          SuperAdminDashboardService.getProducts({ limit: 50, offset: 0 })
+          canAccess('overview')
+            ? SuperAdminDashboardService.getOverviewStatsStrict()
+                .then((value) => ({ ok: true as const, value }))
+                .catch((error) => ({ ok: false as const, error }))
+            : Promise.resolve({ ok: true as const, value: emptyStats }),
+          isSuperAdmin ? SuperAdminDashboardService.getSystemAlerts(100).catch(() => []) : Promise.resolve([]),
+          isSuperAdmin ? SuperAdminDashboardService.getInboxMessages(user.id, 50).catch(() => []) : Promise.resolve([]),
+          isSuperAdmin ? SuperAdminDashboardService.getAdminContacts().catch(() => []) : Promise.resolve([]),
+          canAccess('users', 'view_users')
+            ? SuperAdminDashboardService.getUsers({ limit: 200 }).catch(() => [])
+            : Promise.resolve([]),
+          canAccess('products', 'view_products')
+            ? SuperAdminDashboardService.getProducts({ limit: 50, offset: 0 }).catch(() => null)
+            : Promise.resolve(null)
         ])
 
         if (statsResult.ok) {
           setStats(statsResult.value ?? emptyStats)
-        } else {
+        } else if (canAccess('overview')) {
           console.error('Erreur lors du chargement des statistiques du tableau de bord:', statsResult.error)
           setStats(emptyStats)
           setLoadingError("Impossible de charger les statistiques du tableau de bord. Vérifiez vos droits d'accès ou réessayez.")
+        } else {
+          setStats(emptyStats)
         }
 
         setSystemAlerts((alerts ?? []).filter((alert) => alert.status === 'active'))
@@ -400,7 +463,7 @@ function SuperAdminDashboardClient() {
         })
 
         // Préchargement en arrière-plan des commandes: ne doit pas ralentir l'UI.
-        setTimeout(() => {
+        if (canAccess('orders', 'view_orders')) setTimeout(() => {
           void SuperAdminOrderService.list({ limit: 200 })
             .then((orders) => {
               setPrefetchedOrders((previous) => {
@@ -421,7 +484,7 @@ function SuperAdminDashboardClient() {
     }
 
     void loadData()
-  }, [user?.id, reloadToken])
+  }, [dashboardAccess, emptyStats, reloadToken, user?.id, user?.role])
 
   useEffect(() => {
     const loadConfig = async () => {
@@ -836,32 +899,33 @@ function SuperAdminDashboardClient() {
     admin: { label: 'Administrateur', subtitle: 'Mode Administrateur - accès limité aux sections et fonctionnalités configurées' },
     ops: { label: 'Exploitation', subtitle: 'Mode Exploitation - supervision des opérations' }
   }
-  const userMode = ROLE_MODE_LABELS[String(user?.role ?? '').trim()] ?? ROLE_MODE_LABELS.super_admin
-
-  // Restrictions de sections par rôle (alignées sur role_definitions)
-  const ROLE_SECTION_ALLOW: Record<string, string[] | 'all'> = {
-    super_admin: 'all',
-    ops: 'all',
-    admin: ['overview', 'users', 'products', 'orders', 'deliveries', 'reviews', 'messaging', 'notifications']
-  }
-  const perRoleAllow = ROLE_SECTION_ALLOW[String(user?.role ?? '').trim()] ?? ['overview']
-  const allowedSections = perRoleAllow === 'all'
+  // La configuration des rôles en base pilote la navigation. L'éditeur de rôles
+  // reste exclusivement réservé au super-admin.
+  const currentRole = String(dashboardAccess?.role ?? user?.role ?? '').trim().toLowerCase()
+  const userMode = ROLE_MODE_LABELS[currentRole] ?? ROLE_MODE_LABELS.admin
+  const accessSections = dashboardAccess?.sections ?? (currentRole === 'super_admin' ? ['all_features'] : ['overview'])
+  const allowedSections = currentRole === 'super_admin'
     ? sections
-    : sections.filter(s => perRoleAllow.includes(s.id))
+    : sections.filter(s => s.id !== 'roles' && (accessSections.includes('all_features') || accessSections.includes(s.id)))
+  const allowedSectionIds = allowedSections.map((section) => section.id)
+  const accessFeatures = dashboardAccess?.features ?? []
+  const canViewFinancial = currentRole === 'super_admin' ||
+    (accessSections.includes('financial') && (accessFeatures.includes('all_features') || accessFeatures.includes('view_financial')))
+  const canViewLoyalty = currentRole === 'super_admin' ||
+    (accessSections.includes('loyalty') && (accessFeatures.includes('all_features') || accessFeatures.includes('view_loyalty')))
 
   // Sécurité : si la section active n'est pas autorisée pour ce rôle, revenir à la vue d'ensemble.
   useEffect(() => {
-    const allowList = Array.isArray(perRoleAllow) ? perRoleAllow : null
-    if (allowList && activeSection !== 'overview' && !allowList.includes(activeSection)) {
+    if (activeSection !== 'overview' && !allowedSectionIds.includes(activeSection)) {
       setActiveSection('overview')
     }
-  }, [activeSection, user?.role])
+  }, [activeSection, allowedSectionIds.join('|')])
 
   // Fonction pour rendre le contenu de la section active
   const renderSectionContent = () => {
     switch (activeSection) {
       case 'overview':
-        return <SuperAdminOverview stats={stats} />
+        return <SuperAdminOverview stats={stats} canViewFinancial={canViewFinancial} />
       case 'users':
         return <UserManagement prefetchedUsers={prefetchedUsers ?? undefined} />
       case 'roles':
@@ -947,7 +1011,7 @@ function SuperAdminDashboardClient() {
             </div>
             
             <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
-              <Button 
+              {currentRole === 'super_admin' && <Button
                 variant="outline" 
                 size="sm"
                 onClick={() => setShowAlertsModal(true)}
@@ -957,8 +1021,8 @@ function SuperAdminDashboardClient() {
                 <AlertTriangle className="h-3 w-3 sm:mr-1" />
                 <span className="hidden sm:inline">{stats.systemAlerts} Alertes</span>
                 <span className="sm:hidden text-xs font-semibold">{stats.systemAlerts}</span>
-              </Button>
-              <Button 
+              </Button>}
+              {currentRole === 'super_admin' && <Button
                 variant="outline" 
                 size="sm"
                 onClick={() => setShowMessagesModal(true)}
@@ -968,8 +1032,8 @@ function SuperAdminDashboardClient() {
                 <MessageSquare className="h-3 w-3 sm:mr-1" />
                 <span className="hidden sm:inline">{stats.unreadMessages} Messages</span>
                 <span className="sm:hidden text-xs font-semibold">{stats.unreadMessages}</span>
-              </Button>
-              <Button 
+              </Button>}
+              {currentRole === 'super_admin' && <Button
                 variant="outline" 
                 size="sm"
                 onClick={() => setShowConfigModal(true)}
@@ -978,7 +1042,7 @@ function SuperAdminDashboardClient() {
               >
                 <Settings className="h-4 w-4 sm:mr-2" />
                 <span className="hidden sm:inline">Configuration</span>
-              </Button>
+              </Button>}
             </div>
           </div>
         </div>
@@ -1027,7 +1091,7 @@ function SuperAdminDashboardClient() {
           className="auto-scroll-rail--grid2 grid grid-cols-2 lg:grid-cols-5 gap-3 sm:gap-4 mb-6"
           itemClassName="auto-scroll-rail-item--stat"
         >
-          <Card className="bg-gradient-to-r from-blue-50 to-blue-100 border-blue-200">
+          {(currentRole === 'super_admin' || accessSections.includes('users') || accessSections.includes('all_features')) && <Card className="bg-gradient-to-r from-blue-50 to-blue-100 border-blue-200">
             <CardContent className="p-4">
               <div className="flex items-center justify-between">
                 <div>
@@ -1038,9 +1102,9 @@ function SuperAdminDashboardClient() {
                 <Users className="h-8 w-8 text-blue-600" />
               </div>
             </CardContent>
-          </Card>
+          </Card>}
 
-          <Card className="bg-gradient-to-r from-green-50 to-green-100 border-green-200">
+          {canViewFinancial && <Card className="bg-gradient-to-r from-green-50 to-green-100 border-green-200">
             <CardContent className="p-4">
               <div className="flex items-center justify-between">
                 <div>
@@ -1053,9 +1117,9 @@ function SuperAdminDashboardClient() {
                 <TrendingUp className="h-8 w-8 text-green-600" />
               </div>
             </CardContent>
-          </Card>
+          </Card>}
 
-          <Card className="bg-gradient-to-r from-orange-50 to-orange-100 border-orange-200">
+          {canViewLoyalty && <Card className="bg-gradient-to-r from-orange-50 to-orange-100 border-orange-200">
             <CardContent className="p-4">
               <div className="flex items-center justify-between">
                 <div>
@@ -1070,9 +1134,9 @@ function SuperAdminDashboardClient() {
                 <Star className="h-8 w-8 text-orange-600" />
               </div>
             </CardContent>
-          </Card>
+          </Card>}
 
-          <Card className="bg-gradient-to-r from-purple-50 to-purple-100 border-purple-200">
+          {(currentRole === 'super_admin' || accessSections.includes('orders') || accessSections.includes('all_features')) && <Card className="bg-gradient-to-r from-purple-50 to-purple-100 border-purple-200">
             <CardContent className="p-4">
               <div className="flex items-center justify-between">
                 <div>
@@ -1083,9 +1147,9 @@ function SuperAdminDashboardClient() {
                 <ShoppingCart className="h-8 w-8 text-purple-600" />
               </div>
             </CardContent>
-          </Card>
+          </Card>}
 
-          <Card
+          {(currentRole === 'super_admin' || accessSections.includes('seller-applications') || accessSections.includes('all_features')) && <Card
             className="bg-gradient-to-r from-red-50 to-red-100 border-red-200 cursor-pointer transition-shadow hover:shadow-md"
             role="button"
             tabIndex={0}
@@ -1107,7 +1171,7 @@ function SuperAdminDashboardClient() {
                 <Package className="h-8 w-8 text-red-600" />
               </div>
             </CardContent>
-          </Card>
+          </Card>}
         </AutoScrollRail>
       </div>
 

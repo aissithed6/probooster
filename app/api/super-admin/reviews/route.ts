@@ -1,7 +1,7 @@
 import type { NextRequest } from 'next/server'
 import { NextResponse } from 'next/server'
 
-import { assertSuperAdmin } from '../_helpers/auth'
+import { assertDashboardPermission } from '../_helpers/auth'
 import {
   deriveReviewSentiment,
   fetchLatestModerationByReviewId,
@@ -16,7 +16,7 @@ import { getSupabaseAdmin } from '@/lib/supabase'
  */
 export async function GET(request: NextRequest) {
   try {
-    await assertSuperAdmin(request)
+    await assertDashboardPermission(request, 'reviews', 'view_reviews')
     const supabase = getSupabaseAdmin()
 
     const { searchParams } = new URL(request.url)

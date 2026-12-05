@@ -1029,6 +1029,10 @@ export async function createUserAdmin(payload: CreateSuperAdminUserInput): Promi
     }
   }
 
+  if (!authUserId) {
+    throw new Error('Création utilisateur échouée: identifiant Supabase Auth introuvable.')
+  }
+
   if (existingUser?.id) {
     if (existingUser.id !== authUserId) {
       throw new Error(
@@ -1053,17 +1057,40 @@ export async function createUserAdmin(payload: CreateSuperAdminUserInput): Promi
   }
 
   if (!userId) {
-    const { data: userRow, error: userError } = await supabase
+    const { data: authLinkedUser, error: authLinkedUserError } = await supabase
       .from('users')
-      .insert({ id: authUserId, ...insertPayload })
       .select('id')
-      .single()
+      .eq('id', authUserId)
+      .maybeSingle()
 
-    if (userError || !userRow) {
-      throw new Error(`Création utilisateur échouée: ${userError?.message ?? 'erreur inconnue'}`)
+    if (authLinkedUserError) {
+      throw new Error(`Création utilisateur échouée: ${authLinkedUserError.message}`)
     }
 
-    userId = userRow.id
+    if (authLinkedUser?.id) {
+      const { error: userUpdateError } = await supabase
+        .from('users')
+        .update(insertPayload)
+        .eq('id', authLinkedUser.id)
+
+      if (userUpdateError) {
+        throw new Error(`Création utilisateur échouée: ${userUpdateError.message}`)
+      }
+
+      userId = authLinkedUser.id
+    } else {
+      const { data: userRow, error: userError } = await supabase
+        .from('users')
+        .insert({ id: authUserId, ...insertPayload })
+        .select('id')
+        .single()
+
+      if (userError || !userRow) {
+        throw new Error(`Création utilisateur échouée: ${userError?.message ?? 'erreur inconnue'}`)
+      }
+
+      userId = userRow.id
+    }
   }
 
   const resolvedUserId: string = userId as string
@@ -1122,13 +1149,13 @@ export async function updateUserAdmin(payload: UpdateSuperAdminUserInput): Promi
   await syncUserProfile(supabase, id, {
     name: updates.name,
     email: updates.email,
-    phone: updates.phone ?? null,
-    location: updates.location ?? null,
-    avatar: updates.avatar ?? null,
-    bio: updates.bio ?? null,
-    website: updates.website ?? null,
-    socialMedia: updates.socialMedia ?? null,
-    preferences: updates.preferences ?? null
+    phone: updates.phone,
+    location: updates.location,
+    avatar: updates.avatar,
+    bio: updates.bio,
+    website: updates.website,
+    socialMedia: updates.socialMedia,
+    preferences: updates.preferences
   })
 
   if (updates.role !== undefined) {

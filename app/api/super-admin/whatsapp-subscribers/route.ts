@@ -1,4 +1,5 @@
-import { NextResponse } from "next/server"
+import { NextRequest, NextResponse } from "next/server"
+import { assertSuperAdmin } from "../_helpers/auth"
 import { getSupabaseAdmin } from "@/lib/supabase"
 
 /**
@@ -6,8 +7,9 @@ import { getSupabaseAdmin } from "@/lib/supabase"
  * GET: Liste paginée avec filtres + export CSV/Excel/POST: Actions groupées
  */
 
-export async function GET(request: Request) {
+export async function GET(request: NextRequest) {
   try {
+    await assertSuperAdmin(request)
     const { searchParams } = new URL(request.url)
     const format = searchParams.get('format')
     const page = parseInt(searchParams.get('page') || '1')
@@ -135,8 +137,9 @@ tr:nth-child(even){background:#f2f2f2;}
  * - updateStatus: Changement de statut en lot
  * - merge: Fusionner les intérêts de doublons
  */
-export async function POST(request: Request) {
+export async function POST(request: NextRequest) {
   try {
+    await assertSuperAdmin(request)
     const body = await request.json()
     const { action, ids, status } = body
 

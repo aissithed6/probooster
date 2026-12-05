@@ -12,7 +12,7 @@ type ListProductsQuery = {
 import { NextRequest, NextResponse } from 'next/server'
 import { z } from 'zod'
 
-import { assertSuperAdmin } from '@/app/api/super-admin/_helpers/auth'
+import { assertDashboardPermission } from '@/app/api/super-admin/_helpers/auth'
 import type { DuplicateProductOverrides } from '@/app/api/super-admin/_helpers/products'
 import {
   buildProductSelect,
@@ -64,10 +64,11 @@ export async function GET(request: NextRequest) {
     const query: ListProductsQuery = Object.fromEntries(searchParams.entries())
 
     try {
-      await assertSuperAdmin(request)
+      await assertDashboardPermission(request, 'products', 'view_products')
     } catch (error) {
       const message = error instanceof Error ? error.message : 'Accès non autorisé.'
-      return NextResponse.json({ error: message }, { status: 401 })
+      const status = message.toLowerCase().includes('token') ? 401 : 403
+      return NextResponse.json({ error: message }, { status })
     }
 
     const supabase = getSupabaseAdmin()
@@ -194,10 +195,11 @@ export async function GET(request: NextRequest) {
 export async function POST(request: NextRequest) {
   let userId: string
   try {
-    userId = await assertSuperAdmin(request)
+    userId = await assertDashboardPermission(request, 'products', 'create_products')
   } catch (error) {
     const message = error instanceof Error ? error.message : 'Accès non autorisé.'
-    return NextResponse.json({ error: message }, { status: 401 })
+    const status = message.toLowerCase().includes('token') ? 401 : 403
+    return NextResponse.json({ error: message }, { status })
   }
 
   const supabase = getSupabaseAdmin()
@@ -264,10 +266,11 @@ export async function POST(request: NextRequest) {
 export async function PUT(request: NextRequest) {
   let userId: string
   try {
-    userId = await assertSuperAdmin(request)
+    userId = await assertDashboardPermission(request, 'products', 'edit_products')
   } catch (error) {
     const message = error instanceof Error ? error.message : 'Accès non autorisé.'
-    return NextResponse.json({ error: message }, { status: 401 })
+    const status = message.toLowerCase().includes('token') ? 401 : 403
+    return NextResponse.json({ error: message }, { status })
   }
 
   const supabase = getSupabaseAdmin()
@@ -401,17 +404,7 @@ export async function PUT(request: NextRequest) {
 /**
  * Actions avancées sur les produits (bulk, duplication, signalement).
  */
-export async function PATCH(request: Request) {
-  let userId: string
-  try {
-    userId = await assertSuperAdmin()
-  } catch (error) {
-    const message = error instanceof Error ? error.message : 'Accès non autorisé.'
-    return NextResponse.json({ error: message }, { status: 401 })
-  }
-
-  const supabase = getSupabaseAdmin()
-
+export async function PATCH(request: NextRequest) {
   const body = await request.json().catch(() => undefined)
   const parseResult = productPatchSchema.safeParse(body)
 
@@ -420,6 +413,20 @@ export async function PATCH(request: Request) {
   }
 
   const payload = parseResult.data
+  let userId: string
+  const requiredFeature = payload.type === 'duplicate'
+    ? 'create_products'
+    : payload.type === 'bulk' && payload.action === 'delete'
+      ? 'delete_products'
+      : 'edit_products'
+  try {
+    userId = await assertDashboardPermission(request, 'products', requiredFeature)
+  } catch (error) {
+    const message = error instanceof Error ? error.message : 'Accès non autorisé.'
+    return NextResponse.json({ error: message }, { status: 403 })
+  }
+
+  const supabase = getSupabaseAdmin()
 
   try {
     switch (payload.type) {
@@ -462,7 +469,7 @@ export async function PATCH(request: Request) {
 /**
  * Supprime définitivement un produit et ses dépendances.
  */
-export async function DELETE(request: Request) {
+export async function DELETE(request: NextRequest) {
   const { searchParams } = new URL(request.url)
   const id = searchParams.get('id')
 
@@ -471,10 +478,11 @@ export async function DELETE(request: Request) {
   }
 
   try {
-    await assertSuperAdmin()
+    await assertDashboardPermission(request, 'products', 'delete_products')
   } catch (error) {
     const message = error instanceof Error ? error.message : 'Accès non autorisé.'
-    return NextResponse.json({ error: message }, { status: 401 })
+    const status = message.toLowerCase().includes('token') ? 401 : 403
+    return NextResponse.json({ error: message }, { status })
   }
 
   const supabase = getSupabaseAdmin()

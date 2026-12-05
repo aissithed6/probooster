@@ -4,8 +4,7 @@ import type { NextRequest } from 'next/server'
 import { getSupabaseAdmin } from '@/lib/supabase'
 
 /**
- * Vérifie que l'utilisateur courant est un super administrateur.
- * Retourne l'identifiant utilisateur si la vérification réussit.
+ * Vérifie le rôle privilégié depuis public.users, seule source d'autorité.
  */
 export async function assertSuperAdmin(request?: NextRequest): Promise<string> {
   const supabase = getSupabaseAdmin()
@@ -23,49 +22,20 @@ export async function assertSuperAdmin(request?: NextRequest): Promise<string> {
 
   const userId = authData.user.id
 
-  const roleCandidates: string[] = []
-
   const { data: roleRow, error: roleError } = await supabase
     .from('users')
     .select('role')
     .eq('id', userId)
     .maybeSingle()
 
-  if (roleError) {
-    console.warn(`⚠️ Vérification du rôle (table users) échouée pour ${userId}:`, roleError)
-  }
-
-  if (roleRow?.role) {
-    roleCandidates.push(roleRow.role)
-  }
-
-  const appMeta = authData.user.app_metadata ?? {}
-  const userMeta = authData.user.user_metadata ?? {}
-
-  const candidateValues = [
-    appMeta.role,
-    userMeta.role,
-    userMeta.account_type,
-    userMeta.primary_role,
-    ...(Array.isArray(appMeta.roles) ? appMeta.roles : [])
-  ]
-
-  candidateValues.forEach((value) => {
-    if (typeof value === 'string' && value.length > 0) {
-      roleCandidates.push(value)
-    }
-  })
-
-  const normalizedRole = roleCandidates
-    .map((role) => role.toLowerCase().replace(/-/g, '_'))
-    .find((role) => role === 'super_admin' || role === 'admin')
-
-  if (!normalizedRole) {
+  if (roleError || !roleRow?.role) {
+    console.error(`Vérification du rôle échouée pour ${userId}:`, roleError)
     throw new Error("Impossible de vérifier le rôle de l'utilisateur.")
   }
 
-  if (normalizedRole !== 'super_admin' && normalizedRole !== 'admin') {
-    throw new Error('Accès réservé au super administrateur.')
+  const role = String(roleRow.role).trim().toLowerCase().replace(/-/g, '_')
+  if (role !== 'super_admin') {
+    throw new Error('Action réservée au super administrateur.')
   }
 
   return userId
@@ -74,7 +44,7 @@ export async function assertSuperAdmin(request?: NextRequest): Promise<string> {
 /**
  * Détermine le rôle réel de l'appelant ('super_admin' | 'admin' | null).
  */
-export async function getCallerRole(request?: NextRequest): Promise<'super_admin' | 'admin' | null> {
+export async function getCallerRole(request?: NextRequest): Promise<string | null> {
   const supabase = getSupabaseAdmin()
   const accessToken = await extractAccessToken(request)
 
@@ -85,29 +55,143 @@ export async function getCallerRole(request?: NextRequest): Promise<'super_admin
 
   const userId = authData.user.id
 
-  const { data: roleRow } = await supabase
+  const { data: roleRow, error: roleError } = await supabase
     .from('users')
     .select('role')
     .eq('id', userId)
     .maybeSingle()
+  if (roleError || !roleRow?.role) return null
+  const role = String(roleRow.role).trim().toLowerCase().replace(/-/g, '_')
+  return role
+}
 
-  const candidates: string[] = []
-  if (roleRow?.role) candidates.push(roleRow.role)
+export type CallerAccess = {
+  userId: string
+  role: string
+  sections: string[]
+  features: string[]
+}
 
-  const appMeta = authData.user.app_metadata ?? {}
-  const userMeta = authData.user.user_metadata ?? {}
-  ;[appMeta.role, userMeta.role, userMeta.account_type, userMeta.primary_role].forEach((value) => {
-    if (typeof value === 'string') candidates.push(value)
-  })
-  if (Array.isArray(appMeta.roles)) appMeta.roles.forEach((value) => {
-    if (typeof value === 'string') candidates.push(value)
-  })
+const DASHBOARD_SECTIONS = new Set([
+  'overview', 'users', 'roles', 'products', 'orders', 'deliveries', 'financial',
+  'marketing', 'loyalty', 'shares-engagement', 'messaging', 'reviews', 'notifications',
+  'settings', 'automation', 'analytics', 'design', 'messages-conseils',
+  'support-videos', 'seller-applications', 'whatsapp'
+])
 
-  const normalized = candidates
-    .map((role) => role.toLowerCase().replace(/-/g, '_'))
-    .find((role) => role === 'super_admin' || role === 'admin')
+/**
+ * Résout les droits du rôle principal, des rôles additionnels et des
+ * fonctionnalités accordées directement à l'utilisateur.
+ */
+export async function getCallerAccess(request?: NextRequest): Promise<CallerAccess> {
+  const supabase = getSupabaseAdmin()
+  const accessToken = await extractAccessToken(request)
+  if (!accessToken) throw new Error('Token Supabase manquant, accès refusé.')
 
-  return normalized ?? null
+  const { data: authData, error: authError } = await supabase.auth.getUser(accessToken)
+  if (authError || !authData?.user) throw new Error('Utilisateur introuvable ou token invalide.')
+
+  const userId = authData.user.id
+  const { data: userRow, error: userError } = await supabase
+    .from('users')
+    .select('role')
+    .eq('id', userId)
+    .maybeSingle()
+  if (userError || !userRow?.role) throw new Error("Impossible de vérifier le rôle de l'utilisateur.")
+
+  const role = String(userRow.role).trim().toLowerCase().replace(/-/g, '_')
+  if (role === 'super_admin') {
+    return { userId, role, sections: ['all_features'], features: ['all_features'] }
+  }
+
+  const roleCodes = new Set<string>([role])
+  const { data: assignments, error: assignmentError } = await supabase
+    .from('user_role_code_assignments')
+    .select('role_code')
+    .eq('user_id', userId)
+    .eq('is_active', true)
+  if (assignmentError) throw new Error("Impossible de charger les rôles attribués.")
+  for (const assignment of assignments ?? []) {
+    if (typeof assignment.role_code === 'string' && assignment.role_code !== 'super_admin') {
+      roleCodes.add(assignment.role_code)
+    }
+  }
+
+  const { data: roleDefinitions, error: definitionsError } = await supabase
+    .from('role_definitions')
+    .select('sections, features')
+    .in('role_code', [...roleCodes])
+    .eq('is_active', true)
+  if (definitionsError) throw new Error("Impossible de charger les permissions des rôles.")
+
+  const sections = new Set<string>()
+  const features = new Set<string>()
+  for (const definition of roleDefinitions ?? []) {
+    for (const section of definition.sections ?? []) sections.add(section)
+    for (const feature of definition.features ?? []) features.add(feature)
+  }
+
+  const { data: individualFeatures, error: featuresError } = await supabase
+    .from('user_features')
+    .select('feature_code, scope')
+    .eq('user_id', userId)
+    .eq('enabled', true)
+  if (featuresError) throw new Error("Impossible de charger les permissions individuelles.")
+
+  const { data: customPermissions, error: permissionsError } = await supabase
+    .from('user_custom_permissions')
+    .select('permission_code')
+    .eq('user_id', userId)
+  if (permissionsError) throw new Error("Impossible de charger les permissions personnalisées.")
+
+  for (const item of individualFeatures ?? []) {
+    const scope = typeof item.scope === 'string' ? item.scope.trim() : ''
+    if (scope && !roleCodes.has(scope)) continue
+    const code = typeof item.feature_code === 'string' ? item.feature_code.trim() : ''
+    if (!code) continue
+    if (DASHBOARD_SECTIONS.has(code)) sections.add(code)
+    else features.add(code)
+  }
+  for (const permission of customPermissions ?? []) {
+    if (typeof permission.permission_code === 'string' && permission.permission_code.trim()) {
+      features.add(permission.permission_code.trim())
+    }
+  }
+
+  return { userId, role, sections: [...sections], features: [...features] }
+}
+
+/**
+ * Autorise le super-admin, ou un admin possédant explicitement la section et
+ * la fonctionnalité demandées. Les autres rôles échouent par défaut.
+ */
+export async function assertDashboardPermission(
+  request: NextRequest,
+  section: string,
+  feature?: string
+): Promise<string> {
+  const access = await getCallerAccess(request)
+  if (access.role === 'super_admin') return access.userId
+  if (access.role !== 'admin') throw new Error('Accès réservé aux comptes autorisés.')
+  if (!access.sections.includes('all_features') && !access.sections.includes(section)) {
+    throw new Error('Accès refusé à cette section.')
+  }
+  if (feature && !access.features.includes('all_features') && !access.features.includes(feature)) {
+    throw new Error('Permission insuffisante pour cette action.')
+  }
+  return access.userId
+}
+
+export async function assertOpsOrDashboardPermission(
+  request: NextRequest,
+  section: string,
+  feature: string
+): Promise<string> {
+  const callerRole = await getCallerRole(request)
+  if (callerRole === 'admin') {
+    return assertDashboardPermission(request, section, feature)
+  }
+  return assertOpsOrSuperAdmin(request)
 }
 
 /**
@@ -121,6 +205,16 @@ export async function isSuperAdminTarget(userId: string): Promise<boolean> {
     .eq('id', userId)
     .maybeSingle()
   return data?.role === 'super_admin'
+}
+
+export async function isPrivilegedTarget(userId: string): Promise<boolean> {
+  const supabase = getSupabaseAdmin()
+  const { data } = await supabase
+    .from('users')
+    .select('role')
+    .eq('id', userId)
+    .maybeSingle()
+  return data?.role === 'admin' || data?.role === 'super_admin'
 }
 
 /**
@@ -142,48 +236,19 @@ export async function assertOpsOrSuperAdmin(request?: NextRequest): Promise<stri
   }
 
   const userId = authData.user.id
-  const roleCandidates: string[] = []
-
   const { data: roleRow, error: roleError } = await supabase
     .from('users')
     .select('role')
     .eq('id', userId)
     .maybeSingle()
 
-  if (roleError) {
-    console.warn(`⚠️ Vérification du rôle (table users) échouée pour ${userId}:`, roleError)
-  }
-
-  if (roleRow?.role) {
-    roleCandidates.push(roleRow.role)
-  }
-
-  const appMeta = authData.user.app_metadata ?? {}
-  const userMeta = authData.user.user_metadata ?? {}
-
-  const candidateValues = [
-    appMeta.role,
-    userMeta.role,
-    userMeta.account_type,
-    userMeta.primary_role,
-    ...(Array.isArray(appMeta.roles) ? appMeta.roles : [])
-  ]
-
-  candidateValues.forEach((value) => {
-    if (typeof value === 'string' && value.length > 0) {
-      roleCandidates.push(value)
-    }
-  })
-
-  const normalizedRole = roleCandidates
-    .map((role) => role.toLowerCase().replace(/-/g, '_'))
-    .find((role) => role === 'super_admin' || role === 'ops')
-
-  if (!normalizedRole) {
+  if (roleError || !roleRow?.role) {
+    console.error(`Vérification du rôle échouée pour ${userId}:`, roleError)
     throw new Error("Impossible de vérifier le rôle de l'utilisateur.")
   }
 
-  if (normalizedRole !== 'super_admin' && normalizedRole !== 'ops') {
+  const role = String(roleRow.role).trim().toLowerCase().replace(/-/g, '_')
+  if (role !== 'super_admin' && role !== 'ops') {
     throw new Error('Accès réservé au super administrateur ou au service commandes & livraisons.')
   }
 

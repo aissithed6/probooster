@@ -1,6 +1,12 @@
 import { NextRequest, NextResponse } from 'next/server'
 
-import { assertSuperAdmin, getCallerRole, isSuperAdminTarget } from '../_helpers/auth'
+import {
+  assertDashboardPermission,
+  assertSuperAdmin,
+  getCallerRole,
+  isPrivilegedTarget,
+  isSuperAdminTarget
+} from '../_helpers/auth'
 import {
   createUserAdmin,
   deleteUserAdmin,
@@ -22,7 +28,7 @@ import type {
  */
 export async function GET(request: NextRequest) {
   try {
-    await assertSuperAdmin(request)
+    await assertDashboardPermission(request, 'users', 'view_users')
 
     const { searchParams } = new URL(request.url)
     const options: GetUsersOptions = {
@@ -50,18 +56,39 @@ export async function GET(request: NextRequest) {
 
 export async function PUT(request: NextRequest) {
   try {
-    await assertSuperAdmin(request)
-    const body = (await request.json()) as Partial<UpdateSuperAdminUserInput>
+    const callerRole = await getCallerRole(request)
+    const submitted = (await request.json()) as Partial<UpdateSuperAdminUserInput>
+    let body = submitted
+
+    if (callerRole === 'admin') {
+      await assertDashboardPermission(request, 'users', 'edit_users')
+      if (!submitted.id || await isPrivilegedTarget(submitted.id)) {
+        return NextResponse.json({ error: 'Un admin ne peut pas modifier un compte admin ou super-admin.' }, { status: 403 })
+      }
+      body = {
+        id: submitted.id,
+        name: submitted.name,
+        phone: submitted.phone,
+        location: submitted.location,
+        avatar: submitted.avatar,
+        bio: submitted.bio,
+        website: submitted.website,
+        socialMedia: submitted.socialMedia,
+        preferences: submitted.preferences
+      }
+      if (Object.entries(body).every(([key, value]) => key === 'id' || value === undefined)) {
+        return NextResponse.json({ error: 'Aucun champ de profil valide fourni.' }, { status: 400 })
+      }
+    } else {
+      await assertSuperAdmin(request)
+    }
 
     if (!body?.id) {
       return NextResponse.json({ error: "Identifiant utilisateur manquant." }, { status: 400 })
     }
 
-    if (await isSuperAdminTarget(body.id)) {
-      const callerRole = await getCallerRole(request)
-      if (callerRole !== 'super_admin') {
-        return NextResponse.json({ error: "Action non autorisée : un administrateur ne peut pas modifier un super administrateur." }, { status: 403 })
-      }
+    if (callerRole !== 'admin' && await isSuperAdminTarget(body.id) && callerRole !== 'super_admin') {
+      return NextResponse.json({ error: "Action non autorisée : un administrateur ne peut pas modifier un super administrateur." }, { status: 403 })
     }
 
     const updated = await updateUserAdmin(body as UpdateSuperAdminUserInput)
@@ -69,13 +96,20 @@ export async function PUT(request: NextRequest) {
   } catch (error) {
     console.error('PUT /api/super-admin/users failed:', error)
     const message = error instanceof Error ? error.message : "Erreur lors de la mise à jour de l'utilisateur."
-    return NextResponse.json({ error: message }, { status: 500 })
+    const lower = message.toLowerCase()
+    const status = lower.includes('token') ? 401 : lower.includes('accès') || lower.includes('permission') ? 403 : 500
+    return NextResponse.json({ error: message }, { status })
   }
 }
 
 export async function DELETE(request: NextRequest) {
   try {
-    await assertSuperAdmin(request)
+    const callerRole = await getCallerRole(request)
+    if (callerRole === 'admin') {
+      await assertDashboardPermission(request, 'users', 'delete_users')
+    } else {
+      await assertSuperAdmin(request)
+    }
     const { searchParams } = new URL(request.url)
     const userId = searchParams.get('id')
 
@@ -83,35 +117,52 @@ export async function DELETE(request: NextRequest) {
       return NextResponse.json({ error: "Identifiant utilisateur requis." }, { status: 400 })
     }
 
-    if (await isSuperAdminTarget(userId)) {
-      const callerRole = await getCallerRole(request)
-      if (callerRole !== 'super_admin') {
-        return NextResponse.json({ error: "Action non autorisée : un administrateur ne peut pas supprimer un super administrateur." }, { status: 403 })
-      }
+    if (callerRole === 'admin' && await isPrivilegedTarget(userId)) {
+      return NextResponse.json({ error: 'Un admin ne peut pas supprimer un compte admin ou super-admin.' }, { status: 403 })
     }
 
     await deleteUserAdmin(userId)
     return NextResponse.json({ success: true })
   } catch (error) {
     console.error('DELETE /api/super-admin/users failed:', error)
-    return NextResponse.json({ error: 'Erreur lors de la suppression de l’utilisateur.' }, { status: 500 })
+    const message = error instanceof Error ? error.message : 'Erreur lors de la suppression de l’utilisateur.'
+    const lower = message.toLowerCase()
+    const status = lower.includes('token') ? 401 : lower.includes('accès') || lower.includes('permission') ? 403 : 500
+    return NextResponse.json({ error: message }, { status })
   }
 }
 
 export async function PATCH(request: NextRequest) {
   try {
-    await assertSuperAdmin(request)
+    const callerRole = await getCallerRole(request)
     const body = (await request.json()) as {
       id?: string
       status?: SuperAdminUserStatus
       role?: SuperAdminUserSummary['role']
     }
 
+    if (callerRole === 'admin') {
+      await assertDashboardPermission(request, 'users', 'edit_users')
+      if (body.role !== undefined) {
+        return NextResponse.json({ error: 'Seul le super-admin peut modifier les rôles.' }, { status: 403 })
+      }
+      if (!body.id || !body.status) {
+        return NextResponse.json({ error: 'Identifiant et statut requis.' }, { status: 400 })
+      }
+      if (!['active', 'inactive', 'pending', 'suspended', 'verified'].includes(body.status)) {
+        return NextResponse.json({ error: 'Statut invalide.' }, { status: 400 })
+      }
+      if (await isPrivilegedTarget(body.id)) {
+        return NextResponse.json({ error: 'Un admin ne peut pas modifier un compte admin ou super-admin.' }, { status: 403 })
+      }
+      await updateUserStatusAdmin(body.id, body.status)
+      return NextResponse.json({ success: true })
+    }
+
+    await assertSuperAdmin(request)
     if (!body?.id) {
       return NextResponse.json({ error: "Identifiant utilisateur requis." }, { status: 400 })
     }
-
-    const callerRole = await getCallerRole(request)
 
     if (body.role) {
       const normalizedRole = typeof body.role === 'string' ? body.role : (body.role as { value?: string })?.value
@@ -136,7 +187,9 @@ export async function PATCH(request: NextRequest) {
   } catch (error) {
     console.error('PATCH /api/super-admin/users failed:', error)
     const message = error instanceof Error ? error.message : "Erreur lors de la mise à jour partielle de l'utilisateur."
-    return NextResponse.json({ error: message }, { status: 500 })
+    const lower = message.toLowerCase()
+    const status = lower.includes('token') ? 401 : lower.includes('accès') || lower.includes('permission') ? 403 : 500
+    return NextResponse.json({ error: message }, { status })
   }
 }
 
@@ -145,8 +198,36 @@ export async function PATCH(request: NextRequest) {
  */
 export async function POST(request: NextRequest) {
   try {
-    await assertSuperAdmin(request)
-    const body = (await request.json()) as Partial<CreateSuperAdminUserInput>
+    const callerRole = await getCallerRole(request)
+    const submitted = (await request.json()) as Partial<CreateSuperAdminUserInput>
+    let body = submitted
+
+    if (callerRole === 'admin') {
+      await assertDashboardPermission(request, 'users', 'create_users')
+      const normalizedRole = typeof submitted.role === 'string'
+        ? submitted.role.toLowerCase().replace(/-/g, '_')
+        : (submitted.role as { value?: string } | undefined)?.value?.toLowerCase().replace(/-/g, '_')
+      if (normalizedRole !== 'client' && normalizedRole !== 'vendor') {
+        return NextResponse.json({ error: 'Un admin ne peut créer que des comptes client ou vendeur.' }, { status: 403 })
+      }
+      body = {
+        email: submitted.email,
+        role: normalizedRole as CreateSuperAdminUserInput['role'],
+        type: normalizedRole === 'vendor' ? 'vendor' : 'buyer',
+        name: submitted.name,
+        password: submitted.password,
+        phone: submitted.phone,
+        location: submitted.location,
+        avatar: submitted.avatar,
+        bio: submitted.bio,
+        website: submitted.website,
+        socialMedia: submitted.socialMedia,
+        preferences: submitted.preferences,
+        status: 'pending'
+      }
+    } else {
+      await assertSuperAdmin(request)
+    }
 
     if (!body?.email || !body.role || !body.type) {
       return NextResponse.json({ error: "Champs requis manquants (email, role, type)." }, { status: 400 })
@@ -169,7 +250,8 @@ export async function POST(request: NextRequest) {
     const responseMessage = isDuplicateEmail
       ? "Cette adresse e-mail est déjà utilisée. Veuillez en choisir une autre."
       : rawMessage || "Erreur lors de la création de l'utilisateur."
-    const statusCode = isDuplicateEmail ? 409 : 500
+    const lower = responseMessage.toLowerCase()
+    const statusCode = isDuplicateEmail ? 409 : lower.includes('token') ? 401 : lower.includes('accès') || lower.includes('permission') ? 403 : 500
     return NextResponse.json({ error: responseMessage }, { status: statusCode })
   }
 }
