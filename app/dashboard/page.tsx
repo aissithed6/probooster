@@ -2670,7 +2670,6 @@ function DashboardPageContent() {
     const userId = user.id
     const loadId = ++dashboardLoadIdRef.current
     setLoading(true)
-    setIsLoading(true)
     setError(null)
 
     const promise = (async () => {
@@ -6389,7 +6388,7 @@ function DashboardPageContent() {
   }, [showNotificationsDropdown])
 
   // Affichage du chargement
-  if (loading) {
+  if (loading && !dashboardDataRaw) {
     return (
       <div className="min-h-screen bg-gradient-to-br from-gray-900 via-gray-800 to-[#535455] flex items-center justify-center">
         <div className="text-center">
@@ -6401,7 +6400,7 @@ function DashboardPageContent() {
   }
 
   // Affichage des erreurs
-  if (error) {
+  if (error && !dashboardDataRaw) {
     return (
       <div className="min-h-screen bg-gradient-to-br from-gray-900 via-gray-800 to-[#535455] flex items-center justify-center">
         <div className="text-center max-w-md">

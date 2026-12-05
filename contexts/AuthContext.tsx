@@ -643,6 +643,24 @@ export const AuthProvider: React.FC<AuthProviderProps> = ({ children, initialSta
 
   // Écouter les changements d'authentification
   useEffect(() => {
+    const syncAuthUser = (authUser: SupabaseAuthUser) => {
+      const fallbackRole = (authUser.user_metadata?.role as User['role'] | undefined) ?? 'client'
+
+      setUser(current => ({
+        id: authUser.id,
+        email: authUser.email || '',
+        role: current?.id === authUser.id ? current.role : fallbackRole,
+        created_at: authUser.created_at,
+        updated_at: authUser.updated_at || authUser.created_at
+      }))
+      hasInitialUserRef.current = true
+
+      // Resolve the authoritative role after the auth callback has returned.
+      void Promise.resolve().then(() => resolveUserRole(authUser)).then(resolvedRole => {
+        setUser(current => current?.id === authUser.id ? { ...current, role: resolvedRole } : current)
+      })
+    }
+
     /**
      * Objectif:
      * - Empêcher le flicker SSR (connecté) -> client (invité) -> client (connecté)
@@ -661,15 +679,7 @@ export const AuthProvider: React.FC<AuthProviderProps> = ({ children, initialSta
         if (session?.user) {
           // Enregistre la session dans user_sessions (Appareils connectés)
           void registerUserSession(session.user.id, session)
-
-          const resolvedRole = await resolveUserRole(session.user)
-          setUser({
-            id: session.user.id,
-            email: session.user.email || '',
-            role: resolvedRole,
-            created_at: session.user.created_at,
-            updated_at: session.user.updated_at || session.user.created_at
-          })
+          syncAuthUser(session.user)
         } else {
           // Ne pas écraser un user SSR par null tant qu'on n'a pas de preuve de logout.
           if (!hasInitialUserRef.current) {
@@ -687,7 +697,7 @@ export const AuthProvider: React.FC<AuthProviderProps> = ({ children, initialSta
     getSession()
 
     const { data: { subscription } } = supabase.auth.onAuthStateChange(
-      async (event, session) => {
+      (event, session) => {
         console.log('🔄 Changement d\'état d\'authentification:', event, session?.user?.email)
         
         setSession(session)
@@ -699,15 +709,7 @@ export const AuthProvider: React.FC<AuthProviderProps> = ({ children, initialSta
           if (event === 'SIGNED_IN') {
             void registerUserSession(session.user.id, session)
           }
-          const resolvedRole = await resolveUserRole(session.user)
-          setUser({
-            id: session.user.id,
-            email: session.user.email || '',
-            role: resolvedRole,
-            created_at: session.user.created_at,
-            updated_at: session.user.updated_at || session.user.created_at
-          })
-          hasInitialUserRef.current = true
+          syncAuthUser(session.user)
         } else {
           // Ici on a un event officiel Supabase => on peut nettoyer.
           setUser(null)
