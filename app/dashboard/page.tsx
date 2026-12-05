@@ -2594,6 +2594,14 @@ function DashboardPageContent() {
   }, [activeTab, loadActiveSessions])
 
   useEffect(() => {
+    const navigateToTab = (event: Event) => {
+      const detail = (event as CustomEvent<string | { section?: string; openAction?: string }>).detail
+      const requestedTab = normalizeDashboardTab(typeof detail === 'string' ? detail : detail?.section)
+      if (requestedTab) setActiveTab(requestedTab)
+      if (detail && typeof detail !== 'string' && detail.openAction === 'points-purchase') {
+        setShowPointsPurchaseModal(true)
+      }
+    }
     const openChat = () => setActiveTab('chat')
     const openMessages = () => setActiveTab('messaging')
     const openWithdrawal = () => {
@@ -2613,6 +2621,7 @@ function DashboardPageContent() {
       setShowExchangePointsModal(true)
     }
 
+    window.addEventListener('dashboard:navigate', navigateToTab)
     window.addEventListener('openChatModal', openChat)
     window.addEventListener('openInternalMessageModal', openMessages)
     window.addEventListener('openPointsWithdrawalModal', openWithdrawal)
@@ -2621,6 +2630,7 @@ function DashboardPageContent() {
     window.addEventListener('openPointsExchangeModal', openExchange)
 
     return () => {
+      window.removeEventListener('dashboard:navigate', navigateToTab)
       window.removeEventListener('openChatModal', openChat)
       window.removeEventListener('openInternalMessageModal', openMessages)
       window.removeEventListener('openPointsWithdrawalModal', openWithdrawal)
@@ -2629,6 +2639,17 @@ function DashboardPageContent() {
       window.removeEventListener('openPointsExchangeModal', openExchange)
     }
   }, [])
+
+  useEffect(() => {
+    if (searchParams?.get('open') !== 'points-purchase') return
+
+    setActiveTab('points')
+    setShowPointsPurchaseModal(true)
+
+    const nextUrl = new URL(window.location.href)
+    nextUrl.searchParams.delete('open')
+    window.history.replaceState(window.history.state, '', `${nextUrl.pathname}${nextUrl.search}${nextUrl.hash}`)
+  }, [searchParams])
 
   useEffect(() => {
     setUserPoints(resolvedPointsBalance)
@@ -17739,6 +17760,54 @@ Pro Booster - Votre marketplace de confiance
                   )}
                 </Button>
               </div>
+            </div>
+          )}
+
+          {!selectedPointsOffer && (
+            <div className="flex-1 overflow-y-auto space-y-4 px-6 pb-6">
+              <p className="text-sm text-gray-600">
+                Sélectionnez une offre pour continuer vers le paiement.
+              </p>
+              {Array.isArray((dashboardData as any)?.pointsOffers) && (dashboardData as any).pointsOffers.length > 0 ? (
+                <div className="space-y-3">
+                  {(dashboardData as any).pointsOffers.map((offer: any, index: number) => (
+                    <div
+                      key={`${offer.points}-${offer.price}-${index}`}
+                      className="flex items-center justify-between gap-3 rounded-lg border p-4"
+                    >
+                      <div>
+                        <p className="font-medium">{Number(offer.points).toLocaleString()} points</p>
+                        {Number(offer.bonus) > 0 && (
+                          <p className="text-sm text-green-600">+{Number(offer.bonus).toLocaleString()} points bonus</p>
+                        )}
+                        <p className="text-sm text-muted-foreground">{formatCurrency(Number(offer.price))}</p>
+                      </div>
+                      <Button
+                        type="button"
+                        size="sm"
+                        className="bg-[#ff6600] text-white hover:bg-[#e55a00]"
+                        onClick={() => setSelectedPointsOffer(offer)}
+                      >
+                        Choisir
+                      </Button>
+                    </div>
+                  ))}
+                </div>
+              ) : (
+                <div className="rounded-lg border border-dashed p-4 text-sm text-muted-foreground">
+                  {dashboardData
+                    ? "Aucune offre prédéfinie n'est disponible. Fermez cette fenêtre pour saisir un montant personnalisé dans la section Points."
+                    : 'Chargement des offres...'}
+                </div>
+              )}
+              <Button
+                type="button"
+                variant="outline"
+                className="w-full"
+                onClick={() => setShowPointsPurchaseModal(false)}
+              >
+                Fermer
+              </Button>
             </div>
           )}
         </DialogContent>

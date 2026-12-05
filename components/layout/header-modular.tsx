@@ -738,9 +738,19 @@ export default function HeaderModular({
     return section ? `${basePath}?tab=${section}` : basePath
   }
 
-  const navigateToDashboardSection = (section: string) => {
-    const targetUrl = getDashboardPath(userRole, section)
-    router.push(targetUrl)
+  const navigateToDashboardSection = (section: string, openAction?: string) => {
+    let targetUrl = getDashboardPath(userRole, section)
+    if (openAction) targetUrl += `&open=${encodeURIComponent(openAction)}`
+    const currentPath = String(pathname ?? '').replace(/\/+$/, '') || '/'
+    const targetPath = targetUrl.split('?')[0].replace(/\/+$/, '') || '/'
+
+    if (userRole === 'client' && currentPath === targetPath && targetPath === '/dashboard') {
+      window.dispatchEvent(new CustomEvent('dashboard:navigate', {
+        detail: { section, openAction }
+      }))
+    } else {
+      router.push(targetUrl)
+    }
     setShowUserDropdown(false)
   }
 
@@ -748,8 +758,12 @@ export default function HeaderModular({
     if (typeof window !== 'undefined' && userRole === 'client') {
       window.dispatchEvent(new CustomEvent(eventName))
     }
-    const targetUrl = getDashboardPath(userRole, section)
-    router.push(targetUrl)
+    if (section) {
+      const openAction = eventName === 'openPointsPurchaseModal' ? 'points-purchase' : undefined
+      navigateToDashboardSection(section, openAction)
+      return
+    }
+    router.push(getDashboardPath(userRole))
     setShowUserDropdown(false)
   }
 
