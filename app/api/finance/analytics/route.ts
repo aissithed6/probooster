@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { getSupabaseAdmin } from '@/lib/supabase'
-import { assertSuperAdmin } from '@/app/api/super-admin/_helpers/auth'
+import { assertDashboardPermission } from '@/app/api/super-admin/_helpers/auth'
 
 type CommissionRuleRow = {
   id: string
@@ -38,7 +38,7 @@ function computeCommissionAmount(params: { totalAmount: number; rule: Commission
  */
 export async function GET(request: NextRequest) {
   try {
-    await assertSuperAdmin(request)
+    await assertDashboardPermission(request, 'financial', 'view_reports')
     const supabase = getSupabaseAdmin()
 
     const now = new Date()
@@ -318,7 +318,10 @@ export async function GET(request: NextRequest) {
       productRevenues,
       userRevenues
     })
-  } catch (_) {
-    return NextResponse.json({})
+  } catch (error) {
+    const message = error instanceof Error ? error.message : 'Accès refusé.'
+    const lower = message.toLowerCase()
+    const status = lower.includes('token') ? 401 : lower.includes('accès') || lower.includes('permission') ? 403 : 500
+    return NextResponse.json({ error: message }, { status })
   }
 }

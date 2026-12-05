@@ -1,10 +1,10 @@
 import { NextResponse, NextRequest } from 'next/server'
 import { getSupabaseAdmin } from '@/lib/supabase'
-import { assertSuperAdmin } from '@/app/api/super-admin/_helpers/auth'
+import { assertSuperAdmin, assertDashboardPermission } from '@/app/api/super-admin/_helpers/auth'
 
 export async function GET(request: NextRequest) {
   try {
-    await assertSuperAdmin(request)
+    await assertDashboardPermission(request, 'financial', 'view_reports')
     const supabase = getSupabaseAdmin()
     const { data, error } = await supabase
       .from('finance_commission_rules')
