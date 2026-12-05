@@ -902,14 +902,14 @@ Action requise immédiatement !`
         </div>
 
         {/* Actions rapides avec design moderne */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-8">
+        <div className="grid grid-cols-3 gap-2 sm:gap-4 mb-8">
           <Button
             variant="outline"
             onClick={refreshDeliveryData}
-            className="h-16 bg-white/80 backdrop-blur-sm border-orange-200 text-orange-600 hover:bg-orange-50 hover:border-orange-300 transform hover:scale-105 active:scale-95 transition-all duration-300 group shadow-lg"
+            className="h-12 gap-0 px-1 sm:h-16 sm:gap-2 sm:px-4 bg-white/80 backdrop-blur-sm border-orange-200 text-orange-600 hover:bg-orange-50 hover:border-orange-300 transform hover:scale-105 active:scale-95 transition-all duration-300 group shadow-lg"
           >
-            <RefreshCw className="h-5 w-5 mr-3 group-hover:animate-spin transition-all duration-300" />
-            <span className="font-semibold">Actualiser</span>
+            <RefreshCw className="h-3.5 w-3.5 mr-0.5 sm:h-5 sm:w-5 sm:mr-3 group-hover:animate-spin transition-all duration-300" />
+            <span className="text-[9px] min-[360px]:text-[10px] min-[400px]:text-xs sm:text-base font-semibold whitespace-nowrap">Actualiser</span>
           </Button>
           
           <Button
@@ -922,18 +922,18 @@ Action requise immédiatement !`
               }
               setShowLiveTrackingModal(true)
             }}
-            className="h-16 bg-gradient-to-r from-orange-500 to-yellow-500 hover:from-orange-600 hover:to-yellow-600 text-white transform hover:scale-105 active:scale-95 transition-all duration-300 group shadow-lg border-0"
+            className="h-12 gap-0 px-1 sm:h-16 sm:gap-2 sm:px-4 bg-gradient-to-r from-orange-500 to-yellow-500 hover:from-orange-600 hover:to-yellow-600 text-white transform hover:scale-105 active:scale-95 transition-all duration-300 group shadow-lg border-0"
           >
-            <Navigation className="h-5 w-5 mr-3 group-hover:animate-pulse transition-all duration-300" />
-            <span className="font-semibold">Suivi Live</span>
+            <Navigation className="h-3.5 w-3.5 mr-0.5 sm:h-5 sm:w-5 sm:mr-3 group-hover:animate-pulse transition-all duration-300" />
+            <span className="text-[9px] min-[360px]:text-[10px] min-[400px]:text-xs sm:text-base font-semibold whitespace-nowrap">Suivi Live</span>
           </Button>
           
           <Button
             onClick={saveSettings}
-            className="h-16 bg-gradient-to-r from-green-500 to-emerald-500 hover:from-green-600 hover:to-emerald-600 text-white transform hover:scale-105 active:scale-95 transition-all duration-300 group shadow-lg border-0"
+            className="h-12 gap-0 px-1 sm:h-16 sm:gap-2 sm:px-4 bg-gradient-to-r from-green-500 to-emerald-500 hover:from-green-600 hover:to-emerald-600 text-white transform hover:scale-105 active:scale-95 transition-all duration-300 group shadow-lg border-0"
           >
-            <Settings className="h-5 w-5 mr-3 group-hover:animate-spin transition-all duration-300" />
-            <span className="font-semibold">Sauvegarder</span>
+            <Settings className="h-3.5 w-3.5 mr-0.5 sm:h-5 sm:w-5 sm:mr-3 group-hover:animate-spin transition-all duration-300" />
+            <span className="text-[9px] min-[360px]:text-[10px] min-[400px]:text-xs sm:text-base font-semibold whitespace-nowrap">Sauvegarder</span>
           </Button>
         </div>
 

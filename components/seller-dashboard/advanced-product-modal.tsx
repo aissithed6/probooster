@@ -2530,7 +2530,7 @@ function AdvancedProductModal({
                     <h3 className="text-lg font-semibold text-gray-900">Informations de Base</h3>
                   </div>
 
-                  <div className="space-y-3">
+                  <div className="grid grid-cols-2 gap-3">
                     <div>
                       <Label htmlFor="name">Nom du produit *</Label>
                       <Input
@@ -2554,7 +2554,7 @@ function AdvancedProductModal({
                       />
                     </div>
 
-                    <div>
+                    <div className="col-span-2">
                       <Label htmlFor="description">Description complète</Label>
                       <Textarea
                         id="description"
@@ -2566,7 +2566,7 @@ function AdvancedProductModal({
                       />
                     </div>
 
-                    <div className="space-y-2">
+                    <div className="col-span-2 space-y-2">
                       <Label>Suggestions de tags populaires</Label>
                       <div className="flex flex-wrap gap-2">
                         {SUGGESTED_TAGS.map((suggestion) => (
@@ -2583,7 +2583,7 @@ function AdvancedProductModal({
                       </div>
                     </div>
 
-                    <div>
+                    <div className="col-span-2">
                       <Label htmlFor="tagInput">Tags et mots-clés</Label>
                       <div className="flex gap-2">
                         <Input
@@ -2632,7 +2632,7 @@ function AdvancedProductModal({
                     <h3 className="text-lg font-semibold text-gray-900">Catégorisation & Identifiants</h3>
                   </div>
 
-                  <div className="space-y-3">
+                  <div className="grid grid-cols-2 gap-3">
                     <div>
                       <Label htmlFor="category">Catégorie principale</Label>
                       <Select
@@ -2715,7 +2715,7 @@ function AdvancedProductModal({
                       </div>
                     </div>
 
-                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div className="col-span-2 grid grid-cols-2 gap-3">
                       <div>
                         <Label htmlFor="warranty">Garantie</Label>
                         <Input
