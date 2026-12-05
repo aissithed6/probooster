@@ -866,6 +866,7 @@ function DashboardPageContent() {
 
   // TOUS LES ÉTATS (useState) - REGROUPÉS
   const [activeTab, setActiveTab] = useState('overview')
+  const [tabUrlReady, setTabUrlReady] = useState(false)
   const [isLoading, setIsLoading] = useState(true)
   const [showPointsHistory, setShowPointsHistory] = useState(false)
   const [showProfileEdit, setShowProfileEdit] = useState(false)
@@ -955,24 +956,30 @@ function DashboardPageContent() {
   }
 
   useEffect(() => {
+    if (tabUrlReady) return
     if (typeof window === 'undefined') return
     const fromQuery = normalizeDashboardTab(searchParams?.get('tab'))
     const fromHash = normalizeDashboardTab((window.location.hash || '').replace(/^#/, ''))
     const next = fromQuery || fromHash
     if (next) setActiveTab(next)
-  }, [searchParams])
+    setTabUrlReady(true)
+  }, [searchParams, tabUrlReady])
 
   useEffect(() => {
+    if (!tabUrlReady) return
     if (typeof window === 'undefined') return
-    const nextHash = `#${String(activeTab || 'overview')}`
-    if (window.location.hash !== nextHash) {
-      try {
-        window.history.replaceState(null, '', `${window.location.pathname}${window.location.search}${nextHash}`)
-      } catch {
-        // ignore
-      }
+    const nextTab = String(activeTab || 'overview')
+    const nextUrl = new URL(window.location.href)
+    if (nextUrl.searchParams.get('tab') === nextTab && nextUrl.hash === `#${nextTab}`) return
+
+    try {
+      nextUrl.searchParams.set('tab', nextTab)
+      nextUrl.hash = nextTab
+      window.history.replaceState(null, '', `${nextUrl.pathname}${nextUrl.search}${nextUrl.hash}`)
+    } catch {
+      // ignore
     }
-  }, [activeTab])
+  }, [activeTab, tabUrlReady])
 
   useEffect(() => {
     let mounted = true
@@ -8226,10 +8233,10 @@ Pro Booster - Votre marketplace de confiance
                           variant="ghost" 
                           size="sm"
                           onClick={() => {
-                            setActiveTab('sellers')
+                            router.push('/sellers')
                             toast({
-                              title: "Navigation effectuée !",
-                              description: "Vous êtes maintenant dans la section Vendeurs",
+                              title: "Section vendeurs",
+                              description: "La liste des vendeurs s'ouvre.",
                               variant: "default",
                             })
                           }}
