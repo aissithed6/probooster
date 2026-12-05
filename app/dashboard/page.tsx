@@ -844,7 +844,7 @@ function DashboardPageContent() {
   }, [])
   
   // HOOKS SUPABASE - AU DÉBUT, AVANT TOUS LES ÉTATS
-  const { user, loyaltyPoints, updatePassword, signOut } = useAuth()
+  const { user, loyaltyPoints, updatePassword, signOut, loading: authLoading } = useAuth()
 
     // HOOK POUR LES NOTIFICATIONS
   const { toast } = useToast()
@@ -861,6 +861,8 @@ function DashboardPageContent() {
   const [recentPointTx, setRecentPointTx] = useState<Array<{ type: string; points: number; createdAt: string }>>([])
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState<string | null>(null)
+  const dashboardLoadRef = useRef<{ userId: string; promise: Promise<void> } | null>(null)
+  const dashboardLoadIdRef = useRef(0)
 
   // TOUS LES ÉTATS (useState) - REGROUPÉS
   const [activeTab, setActiveTab] = useState('overview')
@@ -903,7 +905,6 @@ function DashboardPageContent() {
   const [newMessageAttachments, setNewMessageAttachments] = useState<Array<{ name: string; url: string }>>([])
   const [isUploadingNewMessageAttachment, setIsUploadingNewMessageAttachment] = useState(false)
   const internalMessageFileInputRef = useRef<HTMLInputElement | null>(null)
-  const hasAutoRefreshedAiRecommendationsRef = useRef(false)
   const prevActiveTabRef = useRef<string | null>(null)
   const [selectedNotificationCategory, setSelectedNotificationCategory] = useState('all')
   const [clientInAppNotificationCategory, setClientInAppNotificationCategory] = useState<string>('all')
@@ -911,7 +912,13 @@ function DashboardPageContent() {
   const [aiRecommendationFilter, setAiRecommendationFilter] = useState('all')
   const [isRefreshingAiRecommendations, setIsRefreshingAiRecommendations] = useState(false)
 
-  const { configuration: pointsConfiguration } = useClientPoints()
+  const {
+    balance: syncedBalance,
+    estimatedValue: syncedEstimatedValue,
+    conversionRate: syncedConversionRate,
+    configuration: syncedConfiguration
+  } = useClientPoints()
+  const pointsConfiguration = syncedConfiguration
 
   const purchaseValue = useMemo(() => {
     const raw = (pointsConfiguration?.settings as any)?.purchaseValue
@@ -2459,7 +2466,6 @@ function DashboardPageContent() {
   
   // HOOKS LOCALSTORAGE
   const { value: cartItems } = useLocalStorageArray<CartItem>('cart', [])
-  const { balance: syncedBalance, estimatedValue: syncedEstimatedValue, conversionRate: syncedConversionRate, configuration: syncedConfiguration } = useClientPoints()
   const [userPoints, setUserPoints] = useState(0)
   const [userTier, setUserTier] = useState('')
 
@@ -2585,45 +2591,76 @@ function DashboardPageContent() {
     setUserPoints(resolvedPointsBalance)
   }, [resolvedPointsBalance])
   
-  const loadDashboardData = useCallback(async () => {
+  const loadDashboardData = useCallback(() => {
     if (!user?.id) {
       setDashboardDataRaw(null)
       setLoading(false)
       setIsLoading(false)
       setError('Utilisateur non authentifié')
-      return
+      return Promise.resolve()
     }
 
-    try {
-      setLoading(true)
-      setIsLoading(true)
-      setError(null)
+    const currentLoad = dashboardLoadRef.current
+    if (currentLoad?.userId === user.id) return currentLoad.promise
 
-      const data = await DashboardService.getDashboardData(user.id)
-      setDashboardDataRaw(data)
+    const userId = user.id
+    const loadId = ++dashboardLoadIdRef.current
+    setLoading(true)
+    setIsLoading(true)
+    setError(null)
 
-      // Recharge fiable des points récents (contourne les policies RLS
-      // éventuelles sur point_transactions).
+    const promise = (async () => {
+      let timeoutId: number | undefined
       try {
-        const accessToken = await getClientAccessTokenSafe()
-        const res = await fetch('/api/client/points/today', {
-          cache: 'no-store',
-          headers: accessToken ? { Authorization: `Bearer ${accessToken}` } : undefined
-        })
-        const json = await res.json().catch(() => null)
-        if (res.ok && Array.isArray(json?.data?.rows)) {
-          setRecentPointTx(json.data.rows)
+        const data = await Promise.race([
+          DashboardService.getDashboardData(userId),
+          new Promise<never>((_resolve, reject) => {
+            timeoutId = window.setTimeout(
+              () => reject(new Error('Le chargement prend trop de temps. Vérifiez votre connexion puis réessayez.')),
+              20000
+            )
+          })
+        ])
+
+        if (dashboardLoadIdRef.current !== loadId) return
+        setDashboardDataRaw(data)
+
+        // Les points du jour sont secondaires et ne doivent pas retenir l'ouverture du dashboard.
+        void (async () => {
+          const controller = new AbortController()
+          const pointsTimeout = window.setTimeout(() => controller.abort(), 8000)
+          try {
+            const accessToken = await getClientAccessTokenSafe()
+            const res = await fetch('/api/client/points/today', {
+              cache: 'no-store',
+              signal: controller.signal,
+              headers: accessToken ? { Authorization: `Bearer ${accessToken}` } : undefined
+            })
+            const json = await res.json().catch(() => null)
+            if (res.ok && Array.isArray(json?.data?.rows)) setRecentPointTx(json.data.rows)
+          } catch {
+            // Le fallback pointsHistory reste disponible.
+          } finally {
+            window.clearTimeout(pointsTimeout)
+          }
+        })()
+      } catch (err) {
+        if (dashboardLoadIdRef.current === loadId) {
+          const message = err instanceof Error ? err.message : 'Erreur lors du chargement du tableau de bord'
+          setError(message)
         }
-      } catch {
-        // Silencieux : le fallback pointsHistory reste utilisé.
+      } finally {
+        if (timeoutId !== undefined) window.clearTimeout(timeoutId)
+        if (dashboardLoadIdRef.current === loadId) {
+          setLoading(false)
+          setIsLoading(false)
+          dashboardLoadRef.current = null
+        }
       }
-    } catch (err) {
-      const message = err instanceof Error ? err.message : 'Erreur lors du chargement du tableau de bord'
-      setError(message)
-    } finally {
-      setLoading(false)
-      setIsLoading(false)
-    }
+    })()
+
+    dashboardLoadRef.current = { userId, promise }
+    return promise
   }, [user?.id])
 
   /**
@@ -2714,17 +2751,15 @@ function DashboardPageContent() {
     const last = Number(window.localStorage.getItem(STORAGE_KEY) ?? '0')
     const isStale = !Number.isFinite(last) || now - last >= MIN_INTERVAL_MS
 
-    const isInitial = !hasAutoRefreshedAiRecommendationsRef.current
     const cameBackToRecommendations =
       prevActiveTabRef.current !== 'recommendations' && activeTab === 'recommendations'
 
     prevActiveTabRef.current = activeTab
 
     if (!isStale) return
-    if (!isInitial && !cameBackToRecommendations) return
+    if (!cameBackToRecommendations) return
     if (isRefreshingAiRecommendations) return
 
-    hasAutoRefreshedAiRecommendationsRef.current = true
     window.localStorage.setItem(STORAGE_KEY, String(now))
     void refreshAiRecommendations()
   }, [activeTab, isRefreshingAiRecommendations, refreshAiRecommendations, user?.id])
@@ -2790,13 +2825,14 @@ function DashboardPageContent() {
   }, [realChatSessions, user?.id])
 
   useEffect(() => {
+    if (authLoading) return
     if (!user?.id) {
       router.replace('/auth/login?redirect=/dashboard')
       return
     }
 
     void loadDashboardData()
-  }, [loadDashboardData, router, user?.id])
+  }, [authLoading, loadDashboardData, router, user?.id])
 
   const handleRefreshDashboard = useCallback(async () => {
     await Promise.all([loadDashboardData(), refreshPointsData()])
@@ -7628,20 +7664,23 @@ Pro Booster - Votre marketplace de confiance
 
         {/* Profil compact mobile (caché sur desktop) */}
         <div className="lg:hidden mb-3">
-          <Card className="shadow-sm">
-            <CardContent className="p-3">
+          <Card className="relative overflow-hidden border-orange-200/80 bg-gradient-to-r from-orange-50 via-white to-rose-50 shadow-sm">
+            <div className="pointer-events-none absolute -right-8 -top-10 h-28 w-28 rounded-full bg-orange-200/30 blur-2xl" />
+            <CardContent className="relative z-10 p-3">
               <div className="flex items-center space-x-3">
-                <Avatar className="w-10 h-10 shrink-0">
+                <Avatar className="w-11 h-11 shrink-0 border-2 border-white shadow ring-2 ring-orange-200">
                   <AvatarImage src={profileData.avatar || undefined} alt={profileData.fullName || user?.email || 'Utilisateur'} />
-                  <AvatarFallback>
+                  <AvatarFallback className="bg-gradient-to-br from-orange-500 to-red-500 font-semibold text-white">
                     {(profileData.fullName || user?.email || 'U').slice(0, 2).toUpperCase()}
                   </AvatarFallback>
                 </Avatar>
                 <div className="min-w-0 flex-1">
-                  <h3 className="font-semibold text-sm truncate">{profileData.fullName || user?.email || 'Utilisateur'}</h3>
-                  <p className="text-xs text-gray-600 truncate">{profileData.country || 'Compte client'}</p>
-                  <div className="flex items-center space-x-1 mt-0.5 text-xs text-gray-600">
-                    <Star className="w-3 h-3 text-yellow-500 fill-current" />
+                  <h3 className="truncate text-sm font-bold text-slate-900">{profileData.fullName || user?.email || 'Utilisateur'}</h3>
+                  <p className="mt-0.5 w-fit max-w-full truncate rounded-full border border-orange-200 bg-white/80 px-2 py-0.5 text-[10px] font-medium text-orange-700">
+                    {profileData.country || 'Compte client'}
+                  </p>
+                  <div className="mt-1 flex items-center space-x-1 text-xs text-slate-600">
+                    <Star className="w-3 h-3 fill-amber-400 text-amber-500" />
                     <span>{stats.totalOrders} cmd • {formatCurrency(stats.totalSpent)}</span>
                   </div>
                 </div>
@@ -7651,20 +7690,20 @@ Pro Booster - Votre marketplace de confiance
         </div>
 
         {/* Rail horizontal des sections - MOBILE (sticky, type app native) */}
-        <div className="lg:hidden sticky top-[var(--app-header-h)] z-30 -mx-4 sm:-mx-6 px-4 sm:px-6 py-2 bg-gradient-to-br from-orange-50 via-white to-red-50/95 backdrop-blur-sm border-b border-orange-100/60">
+        <div className="lg:hidden sticky top-[var(--app-header-h)] z-30 -mx-4 sm:-mx-6 border-b border-orange-200/70 bg-gradient-to-r from-orange-50 via-white to-rose-50/95 px-4 py-2 shadow-sm backdrop-blur-sm sm:px-6">
           <div className="flex gap-2 overflow-x-auto pb-1 -mx-1 px-1 snap-x snap-mandatory scrollbar-hide">
             {[
-              { id: 'overview', label: 'Vue d\'ensemble', icon: Activity },
-              { id: 'orders', label: 'Commandes', icon: Package },
-              { id: 'deliveries', label: 'Livraisons', icon: Truck },
-              { id: 'chat', label: 'Chat', icon: MessageCircle },
-              { id: 'shares', label: 'Partages', icon: Share2 },
-              { id: 'points', label: 'Points', icon: Gift },
-              { id: 'recommendations', label: 'Recommandations IA', icon: Sparkles },
-              { id: 'promotions', label: 'Offres', icon: Tag },
-              { id: 'in_app_notifications', label: 'Notifications', icon: Bell },
-              { id: 'settings', label: 'Paramètres', icon: Settings },
-              { id: 'profile', label: 'Profil', icon: User }
+              { id: 'overview', label: 'Vue d\'ensemble', icon: Activity, iconColor: 'text-sky-600' },
+              { id: 'orders', label: 'Commandes', icon: Package, iconColor: 'text-blue-600' },
+              { id: 'deliveries', label: 'Livraisons', icon: Truck, iconColor: 'text-cyan-600' },
+              { id: 'chat', label: 'Chat', icon: MessageCircle, iconColor: 'text-violet-600' },
+              { id: 'shares', label: 'Partages', icon: Share2, iconColor: 'text-emerald-600' },
+              { id: 'points', label: 'Points', icon: Gift, iconColor: 'text-amber-600' },
+              { id: 'recommendations', label: 'Recommandations IA', icon: Sparkles, iconColor: 'text-purple-600' },
+              { id: 'promotions', label: 'Offres', icon: Tag, iconColor: 'text-rose-600' },
+              { id: 'in_app_notifications', label: 'Notifications', icon: Bell, iconColor: 'text-indigo-600' },
+              { id: 'settings', label: 'Paramètres', icon: Settings, iconColor: 'text-slate-600' },
+              { id: 'profile', label: 'Profil', icon: User, iconColor: 'text-orange-600' }
             ].map((section) => {
               const isActive = activeTab === section.id
               const showBadge = (section.id === 'in_app_notifications' || section.id === 'notifications') && unreadNotifications > 0
@@ -7678,7 +7717,7 @@ Pro Booster - Votre marketplace de confiance
                       : 'bg-white text-gray-600 border-gray-200 hover:bg-orange-50'
                   }`}
                 >
-                  <section.icon className={`w-5 h-5 ${isActive ? 'text-white' : 'text-gray-500'}`} />
+                  <section.icon className={`w-5 h-5 ${isActive ? 'text-white' : section.iconColor}`} />
                   <span className="text-[10px] font-medium leading-tight text-center line-clamp-1">{section.label}</span>
                   {showBadge && (
                     <span className="absolute -top-1 -right-1 bg-red-500 text-white text-[9px] rounded-full h-4 min-w-4 px-1 flex items-center justify-center font-bold">
@@ -7696,22 +7735,23 @@ Pro Booster - Votre marketplace de confiance
           <div className="hidden lg:block w-full lg:w-80 lg:flex-shrink-0">
             <div className="space-y-6">
               {/* Profil utilisateur */}
-              <Card>
-                <CardContent className="p-6">
+              <Card className="relative overflow-hidden border-orange-200/80 bg-gradient-to-br from-white via-orange-50/70 to-rose-50/70 shadow-sm">
+                <div className="pointer-events-none absolute -right-10 -top-12 h-36 w-36 rounded-full bg-orange-200/35 blur-3xl" />
+                <CardContent className="relative z-10 p-6">
                   <div className="flex items-center space-x-4">
-                    <Avatar className="w-16 h-16">
+                    <Avatar className="w-16 h-16 shrink-0 border-2 border-white shadow-md ring-2 ring-orange-200">
                       <AvatarImage src={profileData.avatar || undefined} alt={profileData.fullName || user?.email || 'Utilisateur'} />
-                      <AvatarFallback>
+                      <AvatarFallback className="bg-gradient-to-br from-orange-500 to-red-500 font-bold text-white">
                         {(profileData.fullName || user?.email || 'U').slice(0, 2).toUpperCase()}
                       </AvatarFallback>
                     </Avatar>
-                    <div>
-                      <h3 className="font-semibold text-lg">{profileData.fullName || user?.email || 'Utilisateur'}</h3>
-                      <p className="text-sm text-gray-600">
+                    <div className="min-w-0">
+                      <h3 className="truncate font-bold text-lg text-slate-900">{profileData.fullName || user?.email || 'Utilisateur'}</h3>
+                      <p className="mt-1 inline-flex max-w-full truncate rounded-full border border-orange-200 bg-white/80 px-2.5 py-0.5 text-sm font-medium text-orange-700">
                         {profileData.country || 'Compte client'}
                       </p>
-                      <div className="flex items-center space-x-1 mt-1 text-sm text-gray-600">
-                        <Star className="w-4 h-4 text-yellow-500 fill-current" />
+                      <div className="mt-2 flex items-center space-x-1 text-sm text-slate-600">
+                        <Star className="w-4 h-4 fill-amber-400 text-amber-500" />
                         <span>{stats.totalOrders} commandes • {formatCurrency(stats.totalSpent)}</span>
                       </div>
                     </div>
@@ -7721,36 +7761,39 @@ Pro Booster - Votre marketplace de confiance
 
               {/* Navigation des sections */}
               <Card>
-                <CardHeader>
-                  <CardTitle className="text-lg">Sections</CardTitle>
+                <CardHeader className="rounded-t-xl bg-gradient-to-r from-orange-500 via-orange-500 to-red-500 py-4 text-white">
+                  <CardTitle className="flex items-center gap-2 text-lg font-bold text-white">
+                    <Sparkles className="h-5 w-5 text-white" />
+                    Sections
+                  </CardTitle>
                 </CardHeader>
                 <CardContent className="p-0">
                   <nav className="space-y-1">
                     {[
-                      { id: 'overview', label: 'Vue d\'ensemble', icon: Activity, active: activeTab === 'overview' },
-                      { id: 'orders', label: 'Commandes', icon: Package, active: activeTab === 'orders' },
-                      { id: 'deliveries', label: 'Livraisons', icon: Truck, active: activeTab === 'deliveries' },
-                      { id: 'chat', label: 'Chat', icon: MessageCircle, active: activeTab === 'chat' },
-                      { id: 'shares', label: 'Partages', icon: Share2, active: activeTab === 'shares' },
-                      { id: 'points', label: 'Points', icon: Gift, active: activeTab === 'points' },
-                      { id: 'recommendations', label: 'Recommandations IA', icon: Sparkles, active: activeTab === 'recommendations' },
-                      { id: 'promotions', label: 'Offres Promotionnelles', icon: Tag, active: activeTab === 'promotions' },
-                      { id: 'in_app_notifications', label: 'Notifications', icon: Bell, active: activeTab === 'in_app_notifications' },
-                      { id: 'notifications', label: 'Gestion des notifications', icon: Bell, active: activeTab === 'notifications' },
-                      { id: 'messaging', label: 'Messagerie Interne', icon: Mail, active: activeTab === 'messaging' },
-                      { id: 'settings', label: 'Paramètres Système', icon: Settings, active: activeTab === 'settings' },
-                      { id: 'profile', label: 'Profil', icon: User, active: activeTab === 'profile' }
+                      { id: 'overview', label: 'Vue d\'ensemble', icon: Activity, iconColor: 'text-sky-600', active: activeTab === 'overview' },
+                      { id: 'orders', label: 'Commandes', icon: Package, iconColor: 'text-blue-600', active: activeTab === 'orders' },
+                      { id: 'deliveries', label: 'Livraisons', icon: Truck, iconColor: 'text-cyan-600', active: activeTab === 'deliveries' },
+                      { id: 'chat', label: 'Chat', icon: MessageCircle, iconColor: 'text-violet-600', active: activeTab === 'chat' },
+                      { id: 'shares', label: 'Partages', icon: Share2, iconColor: 'text-emerald-600', active: activeTab === 'shares' },
+                      { id: 'points', label: 'Points', icon: Gift, iconColor: 'text-amber-600', active: activeTab === 'points' },
+                      { id: 'recommendations', label: 'Recommandations IA', icon: Sparkles, iconColor: 'text-purple-600', active: activeTab === 'recommendations' },
+                      { id: 'promotions', label: 'Offres Promotionnelles', icon: Tag, iconColor: 'text-rose-600', active: activeTab === 'promotions' },
+                      { id: 'in_app_notifications', label: 'Notifications', icon: Bell, iconColor: 'text-indigo-600', active: activeTab === 'in_app_notifications' },
+                      { id: 'notifications', label: 'Gestion des notifications', icon: Bell, iconColor: 'text-fuchsia-600', active: activeTab === 'notifications' },
+                      { id: 'messaging', label: 'Messagerie Interne', icon: Mail, iconColor: 'text-teal-600', active: activeTab === 'messaging' },
+                      { id: 'settings', label: 'Paramètres Système', icon: Settings, iconColor: 'text-slate-600', active: activeTab === 'settings' },
+                      { id: 'profile', label: 'Profil', icon: User, iconColor: 'text-orange-600', active: activeTab === 'profile' }
                     ].map((section) => (
                       <button
                         key={section.id}
                         onClick={() => setActiveTab(section.id)}
                         className={`w-full flex items-center space-x-3 px-4 py-3 text-left transition-colors ${
                           section.active
-                            ? 'bg-orange-50 border-r-2 border-orange-500 text-orange-700'
-                            : 'text-gray-700 hover:bg-gray-50'
+                            ? 'bg-gradient-to-r from-orange-500 to-red-500 text-white shadow-sm'
+                            : 'text-gray-700 hover:bg-orange-50/70'
                         }`}
                       >
-                        <section.icon className={`w-5 h-5 ${section.active ? 'text-orange-600' : 'text-gray-500'}`} />
+                        <section.icon className={`w-5 h-5 ${section.active ? 'text-white' : section.iconColor}`} />
                         <span className="font-medium flex-1">{section.label}</span>
                         {(section.id === 'in_app_notifications' || section.id === 'notifications') && unreadNotifications > 0 && (
                           <span className="ml-auto bg-red-500 text-white text-xs rounded-full h-5 min-w-5 px-1 flex items-center justify-center font-medium">

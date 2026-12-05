@@ -28,7 +28,8 @@ const globalForSupabase = globalThis as typeof globalThis & {
  *
  * Stratégie:
  * - Tenter `navigator.locks.request()` avec un timeout court.
- * - Si timeout/erreur: exécuter `fn()` sans lock et journaliser en warn.
+ * - Si le verrou est encore en file d'attente, annuler cette demande avant le fallback.
+ * - Ne jamais exécuter deux fois la même opération si le callback détient déjà le verrou.
  */
 const createBestEffortAuthLock = () => {
   return async <T>(name: string, acquireTimeout: number, fn: () => Promise<T>): Promise<T> => {
@@ -43,11 +44,26 @@ const createBestEffortAuthLock = () => {
 
     const timeoutMs = Math.max(500, Math.min(Number(acquireTimeout) || 10_000, 2_500))
 
+    const controller = new AbortController()
+    let lockCallbackStarted = false
+    let fallbackStarted = false
+    let timeoutId: number | undefined
+
+    const lockRequest = locks.request(
+      String(name),
+      { mode: 'exclusive', signal: controller.signal },
+      async () => {
+        if (fallbackStarted) return undefined
+        lockCallbackStarted = true
+        return await fn()
+      }
+    )
+
     try {
       const res = await Promise.race([
-        locks.request(String(name), async () => await fn()),
+        lockRequest,
         new Promise<never>((_resolve, reject) => {
-          window.setTimeout(() => reject(new Error('Navigator LockManager timeout')), timeoutMs)
+          timeoutId = window.setTimeout(() => reject(new Error('Navigator LockManager timeout')), timeoutMs)
         })
       ])
       return res as T
@@ -66,7 +82,16 @@ const createBestEffortAuthLock = () => {
           console.warn(`⚠️ Supabase Auth lock "${name}" échec. Fallback sans lock.`, error)
         }
       }
+
+      if (lockCallbackStarted) {
+        return (await lockRequest) as T
+      }
+
+      fallbackStarted = true
+      controller.abort()
       return await fn()
+    } finally {
+      if (timeoutId !== undefined) window.clearTimeout(timeoutId)
     }
   }
 }
