@@ -956,13 +956,12 @@ function DashboardPageContent() {
   }
 
   useEffect(() => {
-    if (tabUrlReady) return
     if (typeof window === 'undefined') return
     const fromQuery = normalizeDashboardTab(searchParams?.get('tab'))
     const fromHash = normalizeDashboardTab((window.location.hash || '').replace(/^#/, ''))
     const next = fromQuery || fromHash
     if (next) setActiveTab(next)
-    setTabUrlReady(true)
+    if (!tabUrlReady) setTabUrlReady(true)
   }, [searchParams, tabUrlReady])
 
   useEffect(() => {
@@ -2593,6 +2592,43 @@ function DashboardPageContent() {
     if (activeTab !== 'settings') return
     void loadActiveSessions()
   }, [activeTab, loadActiveSessions])
+
+  useEffect(() => {
+    const openChat = () => setActiveTab('chat')
+    const openMessages = () => setActiveTab('messaging')
+    const openWithdrawal = () => {
+      setActiveTab('points')
+      setShowWithdrawalModal(true)
+    }
+    const openPurchase = () => {
+      setActiveTab('points')
+      setShowPointsPurchaseModal(true)
+    }
+    const openTransfer = () => {
+      setActiveTab('points')
+      setShowTransferPointsModal(true)
+    }
+    const openExchange = () => {
+      setActiveTab('points')
+      setShowExchangePointsModal(true)
+    }
+
+    window.addEventListener('openChatModal', openChat)
+    window.addEventListener('openInternalMessageModal', openMessages)
+    window.addEventListener('openPointsWithdrawalModal', openWithdrawal)
+    window.addEventListener('openPointsPurchaseModal', openPurchase)
+    window.addEventListener('openPointsTransferModal', openTransfer)
+    window.addEventListener('openPointsExchangeModal', openExchange)
+
+    return () => {
+      window.removeEventListener('openChatModal', openChat)
+      window.removeEventListener('openInternalMessageModal', openMessages)
+      window.removeEventListener('openPointsWithdrawalModal', openWithdrawal)
+      window.removeEventListener('openPointsPurchaseModal', openPurchase)
+      window.removeEventListener('openPointsTransferModal', openTransfer)
+      window.removeEventListener('openPointsExchangeModal', openExchange)
+    }
+  }, [])
 
   useEffect(() => {
     setUserPoints(resolvedPointsBalance)
@@ -13525,10 +13561,10 @@ Pro Booster - Votre marketplace de confiance
                         </CardDescription>
                       </CardHeader>
                       <CardContent className="space-y-6">
-                        {/* Langue et devise */}
-                        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                          <div className="space-y-2">
-                            <Label htmlFor="language">Langue</Label>
+                        {/* Langue, devise et fuseau horaire */}
+                        <div className="grid grid-cols-3 gap-2 sm:gap-4">
+                          <div className="min-w-0 space-y-2">
+                            <Label htmlFor="language" className="text-xs sm:text-sm">Langue</Label>
                             <Select value={selectedLanguage} onValueChange={(value) => {
                               setSelectedLanguage(value as any)
                               setLanguage(value as any)
@@ -13538,8 +13574,8 @@ Pro Booster - Votre marketplace de confiance
                                 variant: "default",
                               })
                             }}>
-                              <SelectTrigger>
-                                <SelectValue placeholder="Sélectionnez une langue" />
+                              <SelectTrigger className="min-w-0 px-2 text-xs sm:px-3 sm:text-sm">
+                                <SelectValue placeholder="Langue" />
                               </SelectTrigger>
                               <SelectContent>
                                 <SelectItem value="fr">Français</SelectItem>
@@ -13549,8 +13585,8 @@ Pro Booster - Votre marketplace de confiance
                             </Select>
                           </div>
 
-                          <div className="space-y-2">
-                            <Label htmlFor="currency">Devise</Label>
+                          <div className="min-w-0 space-y-2">
+                            <Label htmlFor="currency" className="text-xs sm:text-sm">Devise</Label>
                             <Select value={selectedCurrency} onValueChange={(value) => {
                               setSelectedCurrency(value as any)
                               setCurrency(value as any)
@@ -13560,8 +13596,8 @@ Pro Booster - Votre marketplace de confiance
                                 variant: "default",
                               })
                             }}>
-                              <SelectTrigger>
-                                <SelectValue placeholder="Sélectionnez une devise" />
+                              <SelectTrigger className="min-w-0 px-2 text-xs sm:px-3 sm:text-sm">
+                                <SelectValue placeholder="Devise" />
                               </SelectTrigger>
                               <SelectContent>
                                 <SelectItem value="xof">XOF</SelectItem>
@@ -13570,14 +13606,45 @@ Pro Booster - Votre marketplace de confiance
                               </SelectContent>
                             </Select>
                           </div>
+
+                          <div className="min-w-0 space-y-2">
+                            <Label htmlFor="timezone" className="text-xs sm:text-sm">Fuseau horaire</Label>
+                            <Select value={selectedTimezone} onValueChange={(value) => {
+                              const timezoneLabelMap = {
+                                africa_cotonou: 'Afrique/Cotonou',
+                                europe_paris: 'Europe/Paris',
+                                america_new_york: 'America/New_York',
+                                asia_tokyo: 'Asia/Tokyo'
+                              } as const
+
+                              const next = value as any
+                              setSelectedTimezone(next)
+                              setTimezone(next)
+                              toast({
+                                title: "Fuseau horaire modifié !",
+                                description: `Votre fuseau horaire a été changé vers ${timezoneLabelMap[next as keyof typeof timezoneLabelMap]}`,
+                                variant: "default",
+                              })
+                            }}>
+                              <SelectTrigger className="min-w-0 px-2 text-xs sm:px-3 sm:text-sm">
+                                <SelectValue placeholder="Fuseau horaire" />
+                              </SelectTrigger>
+                              <SelectContent>
+                                <SelectItem value="africa_cotonou">Afrique/Cotonou</SelectItem>
+                                <SelectItem value="europe_paris">Europe/Paris</SelectItem>
+                                <SelectItem value="america_new_york">America/New_York</SelectItem>
+                                <SelectItem value="asia_tokyo">Asia/Tokyo</SelectItem>
+                              </SelectContent>
+                            </Select>
+                          </div>
                         </div>
 
                         {/* Thème */}
                         <div className="space-y-2">
                           <Label htmlFor="theme">Thème</Label>
-                          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                          <div className="grid grid-cols-3 gap-2 sm:gap-4">
                             <div className="space-y-2">
-                              <div className={`w-full h-20 bg-white dark:bg-slate-900/60 border-2 rounded-lg flex items-center justify-center cursor-pointer transition-all ${
+                              <div className={`w-full h-14 sm:h-20 bg-white dark:bg-slate-900/60 border-2 rounded-lg flex items-center justify-center cursor-pointer transition-all ${
                                 selectedTheme === 'light' ? 'border-orange-500 bg-orange-50' : 'border-gray-300'
                               }`} onClick={() => {
                                 setSelectedTheme('light')
@@ -13588,7 +13655,7 @@ Pro Booster - Votre marketplace de confiance
                                   variant: "default",
                                 })
                               }}>
-                                <Sun className="w-8 h-8 text-yellow-500" />
+                                <Sun className="h-6 w-6 text-yellow-500 sm:h-8 sm:w-8" />
                               </div>
                               <div className="flex items-center space-x-2">
                                 <input 
@@ -13607,12 +13674,12 @@ Pro Booster - Votre marketplace de confiance
                                     })
                                   }}
                                 />
-                                <Label htmlFor="light" className="text-sm">Clair</Label>
+                                <Label htmlFor="light" className="text-xs sm:text-sm">Clair</Label>
                               </div>
                             </div>
 
                             <div className="space-y-2">
-                              <div className={`w-full h-20 bg-slate-900 dark:bg-slate-900/80 border-2 rounded-lg flex items-center justify-center cursor-pointer transition-all ${
+                              <div className={`w-full h-14 sm:h-20 bg-slate-900 dark:bg-slate-900/80 border-2 rounded-lg flex items-center justify-center cursor-pointer transition-all ${
                                 selectedTheme === 'dark' ? 'border-orange-500 bg-orange-50 dark:bg-slate-800/60' : 'border-gray-300 dark:border-slate-600'
                               }`} onClick={() => {
                                 setSelectedTheme('dark')
@@ -13623,7 +13690,7 @@ Pro Booster - Votre marketplace de confiance
                                   variant: "default",
                                 })
                               }}>
-                                <Moon className="w-8 h-8 text-blue-400" />
+                                <Moon className="h-6 w-6 text-blue-400 sm:h-8 sm:w-8" />
                               </div>
                               <div className="flex items-center space-x-2">
                                 <input 
@@ -13642,12 +13709,12 @@ Pro Booster - Votre marketplace de confiance
                                     })
                                   }}
                                 />
-                                <Label htmlFor="dark" className="text-sm">Sombre</Label>
+                                <Label htmlFor="dark" className="text-xs sm:text-sm">Sombre</Label>
                               </div>
                             </div>
 
                             <div className="space-y-2">
-                              <div className={`w-full h-20 bg-gradient-to-br from-gray-100 to-gray-300 dark:from-slate-900/60 dark:to-slate-800/40 border-2 rounded-lg flex items-center justify-center cursor-pointer transition-all ${
+                              <div className={`w-full h-14 sm:h-20 bg-gradient-to-br from-gray-100 to-gray-300 dark:from-slate-900/60 dark:to-slate-800/40 border-2 rounded-lg flex items-center justify-center cursor-pointer transition-all ${
                                 selectedTheme === 'auto' ? 'border-orange-500 bg-orange-50 dark:bg-slate-800/60' : 'border-gray-300 dark:border-slate-600'
                               }`} onClick={() => {
                                 setSelectedTheme('auto')
@@ -13658,7 +13725,7 @@ Pro Booster - Votre marketplace de confiance
                                   variant: "default",
                                 })
                               }}>
-                                <Monitor className="w-8 h-8 text-gray-600 dark:text-slate-200" />
+                                <Monitor className="h-6 w-6 text-gray-600 dark:text-slate-200 sm:h-8 sm:w-8" />
                               </div>
                               <div className="flex items-center space-x-2">
                                 <input 
@@ -13677,43 +13744,12 @@ Pro Booster - Votre marketplace de confiance
                                     })
                                   }}
                                 />
-                                <Label htmlFor="system" className="text-sm">Système</Label>
+                                <Label htmlFor="system" className="text-xs sm:text-sm">Système</Label>
                               </div>
                             </div>
                           </div>
                         </div>
 
-                        {/* Fuseau horaire */}
-                        <div className="space-y-2">
-                          <Label htmlFor="timezone">Fuseau horaire</Label>
-                          <Select value={selectedTimezone} onValueChange={(value) => {
-                            const timezoneLabelMap = {
-                              africa_cotonou: 'Afrique/Cotonou',
-                              europe_paris: 'Europe/Paris',
-                              america_new_york: 'America/New_York',
-                              asia_tokyo: 'Asia/Tokyo'
-                            } as const
-
-                            const next = value as any
-                            setSelectedTimezone(next)
-                            setTimezone(next)
-                            toast({
-                              title: "Fuseau horaire modifié !",
-                              description: `Votre fuseau horaire a été changé vers ${timezoneLabelMap[next as keyof typeof timezoneLabelMap]}`,
-                              variant: "default",
-                            })
-                          }}>
-                            <SelectTrigger>
-                              <SelectValue placeholder="Sélectionnez un fuseau horaire" />
-                            </SelectTrigger>
-                            <SelectContent>
-                              <SelectItem value="africa_cotonou">Afrique/Cotonou</SelectItem>
-                              <SelectItem value="europe_paris">Europe/Paris</SelectItem>
-                              <SelectItem value="america_new_york">America/New_York</SelectItem>
-                              <SelectItem value="asia_tokyo">Asia/Tokyo</SelectItem>
-                            </SelectContent>
-                          </Select>
-                        </div>
                       </CardContent>
                     </Card>
                   </TabsContent>
