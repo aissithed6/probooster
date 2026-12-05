@@ -546,45 +546,45 @@ export default function ProfileSection({
       <Tabs value={activeTab} onValueChange={setActiveTab} className="space-y-6">
         {!hideNavigation && (
           <div className="w-full touch-pan-x overflow-x-auto overscroll-x-contain scrollbar-hide">
-          <TabsList className="inline-flex w-max min-w-max justify-start gap-1 bg-gray-100 p-1 rounded-xl">
+          <TabsList className="inline-flex w-max min-w-max flex-nowrap justify-start gap-1 bg-gray-100 p-1 rounded-xl">
             <TabsTrigger 
               value="profile" 
-              className="shrink-0 data-[state=active]:bg-white data-[state=active]:text-[#ff6600] data-[state=active]:shadow-sm"
+              className="shrink-0 whitespace-nowrap data-[state=active]:bg-white data-[state=active]:text-[#ff6600] data-[state=active]:shadow-sm"
             >
               <User className="w-4 h-4 mr-2" />
               Profil
             </TabsTrigger>
                        <TabsTrigger 
                value="social"
-               className="shrink-0 data-[state=active]:bg-white data-[state=active]:text-[#ff6600] data-[state=active]:shadow-sm"
+               className="shrink-0 whitespace-nowrap data-[state=active]:bg-white data-[state=active]:text-[#ff6600] data-[state=active]:shadow-sm"
              >
               <Globe className="w-4 h-4 mr-2" />
               Réseaux
             </TabsTrigger>
                        <TabsTrigger 
                value="security"
-               className="shrink-0 data-[state=active]:bg-white data-[state=active]:text-[#ff6600] data-[state=active]:shadow-sm"
+               className="shrink-0 whitespace-nowrap data-[state=active]:bg-white data-[state=active]:text-[#ff6600] data-[state=active]:shadow-sm"
              >
               <Shield className="w-4 h-4 mr-2" />
               Sécurité
             </TabsTrigger>
                        <TabsTrigger 
                value="preferences"
-               className="shrink-0 data-[state=active]:bg-white data-[state=active]:text-[#ff6600] data-[state=active]:shadow-sm"
+               className="shrink-0 whitespace-nowrap data-[state=active]:bg-white data-[state=active]:text-[#ff6600] data-[state=active]:shadow-sm"
              >
               <Settings className="w-4 h-4 mr-2" />
               Préférences
             </TabsTrigger>
                        <TabsTrigger 
                value="documents"
-              className="shrink-0 data-[state=active]:bg-white data-[state=active]:text-[#ff6600] data-[state=active]:shadow-sm"
+              className="shrink-0 whitespace-nowrap data-[state=active]:bg-white data-[state=active]:text-[#ff6600] data-[state=active]:shadow-sm"
              >
               <FileText className="w-4 h-4 mr-2" />
               Documents
             </TabsTrigger>
                        <TabsTrigger 
                value="analytics"
-              className="shrink-0 data-[state=active]:bg-white data-[state=active]:text-[#ff6600] data-[state=active]:shadow-sm"
+              className="shrink-0 whitespace-nowrap data-[state=active]:bg-white data-[state=active]:text-[#ff6600] data-[state=active]:shadow-sm"
              >
               <BarChart3 className="w-4 h-4 mr-2" />
               Statistiques

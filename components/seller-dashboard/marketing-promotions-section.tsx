@@ -1724,10 +1724,10 @@ export default function MarketingPromotionsSection() {
           <h1 className="text-2xl font-bold text-gray-900 sm:text-3xl">Marketing & Promotions</h1>
           <p className="text-gray-600 mt-2">Gérez vos promotions, campagnes et services publicitaires</p>
         </div>
-        <div className="flex w-full flex-wrap gap-2 xl:w-auto">
+        <div className="flex w-full flex-nowrap gap-2 overflow-x-auto overscroll-x-contain touch-pan-x scrollbar-hide xl:w-auto">
           <Button
             onClick={() => setShowCreatePromotion(true)}
-            className="basis-[10rem] whitespace-nowrap text-white xl:flex-none" style={{ background: 'linear-gradient(135deg, #ff6600, #e55a00)' }}
+            className="shrink-0 whitespace-nowrap text-white" style={{ background: 'linear-gradient(135deg, #ff6600, #e55a00)' }}
             disabled={isLoading}
           >
             <Plus className="w-4 h-4 mr-2" />
@@ -1736,7 +1736,7 @@ export default function MarketingPromotionsSection() {
           <Button
             onClick={() => setActiveTab('boosting-pro')}
             variant="outline"
-            className="basis-[10rem] whitespace-nowrap border-orange-500 text-orange-600 hover:bg-orange-50 xl:flex-none"
+            className="shrink-0 whitespace-nowrap border-orange-500 text-orange-600 hover:bg-orange-50"
             disabled={isLoading}
           >
             <Zap className="w-4 h-4 mr-2" />
@@ -1745,7 +1745,7 @@ export default function MarketingPromotionsSection() {
           <Button
             onClick={() => setShowAdvertisingServices(true)}
             variant="outline"
-            className="basis-[10rem] whitespace-nowrap border-gray-500 text-gray-600 hover:bg-gray-50 xl:flex-none"
+            className="shrink-0 whitespace-nowrap border-gray-500 text-gray-600 hover:bg-gray-50"
           >
             <Globe className="w-4 h-4 mr-2" />
             Services Publicitaires

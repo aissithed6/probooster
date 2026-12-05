@@ -1846,6 +1846,7 @@ export default function HeaderModular({
           profileHref={getDashboardPath(userRole, 'profile')}
           onCartClick={() => setShowCartModal(true)}
           onChatClick={() => setIsAnyChatOpen(true)}
+          isSellerDashboard={Boolean(pathname?.startsWith('/seller-dashboard'))}
         />
       )}
 
