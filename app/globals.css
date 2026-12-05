@@ -3264,7 +3264,7 @@ table {
   }
 
   /* Rangées de cartes KPI : 2 par ligne sur mobile au lieu de s'empiler.
-     Cible uniquement les grilles 3/4 colonnes (statistiques, résumés),
+     Cible les grilles de 3 à 5 colonnes (statistiques, résumés),
      sans toucher aux grilles de contenu à 2 colonnes. */
   .dashboard-mobile-compact .grid-cols-1.md\:grid-cols-3,
   .dashboard-mobile-compact .grid-cols-1.md\:grid-cols-4,
@@ -3273,5 +3273,12 @@ table {
   .dashboard-mobile-compact .grid-cols-1.md\:grid-cols-2.lg\:grid-cols-3,
   .dashboard-mobile-compact .grid-cols-1.md\:grid-cols-2.lg\:grid-cols-4 {
     grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+  .dashboard-mobile-compact .grid-cols-1.md\:grid-cols-2.lg\:grid-cols-5 {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+
+  .dashboard-mobile-compact .grid > * {
+    min-width: 0;
   }
 }

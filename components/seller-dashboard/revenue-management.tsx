@@ -875,25 +875,25 @@ export default function RevenueManagement({
             <div className="space-y-3">
               <Button 
                 onClick={() => setShowAllVendorsModal(true)}
-                className="w-full bg-[#ff6600] hover:bg-[#ff6600]/90 text-white shadow-md hover:shadow-lg transition-all duration-300"
+                className="w-full min-w-0 justify-start whitespace-normal text-left leading-tight bg-[#ff6600] text-white shadow-md transition-all duration-300 hover:bg-[#ff6600]/90 hover:shadow-lg"
               >
-                <DollarSign className="w-4 h-4 mr-2" />
+                <DollarSign className="w-4 h-4 mr-2 shrink-0" />
                 Demander un Paiement
               </Button>
               <Button 
                 variant="outline" 
                 onClick={handleExportRevenueReport}
                 disabled={isLoading}
-                className="w-full justify-start hover:bg-blue-50 hover:border-blue-200 transition-colors"
+                className="w-full min-w-0 justify-start whitespace-normal text-left leading-tight hover:bg-blue-50 hover:border-blue-200 transition-colors"
               >
-                <Download className={`w-4 h-4 mr-2 ${isLoading ? 'animate-spin' : ''}`} />
+                <Download className={`w-4 h-4 mr-2 shrink-0 ${isLoading ? 'animate-spin' : ''}`} />
                 {isLoading ? 'Export en cours...' : 'Exporter Rapport'}
               </Button>
               <Button 
                 variant="outline" 
                 onClick={handleGenerateInvoices}
                 disabled={isLoading}
-                className="w-full justify-start hover:bg-green-50 hover:border-green-200 transition-colors"
+                className="w-full min-w-0 justify-start whitespace-normal text-left leading-tight hover:bg-green-50 hover:border-green-200 transition-colors"
               >
                 <Receipt className={`w-4 h-4 mr-2 ${isLoading ? 'animate-spin' : ''}`} />
                 {isLoading ? 'Génération...' : 'Générer Factures'}
@@ -902,7 +902,7 @@ export default function RevenueManagement({
                 variant="outline" 
                 onClick={handleSchedulePayments}
                 disabled={isLoading}
-                className="w-full justify-start hover:bg-purple-50 hover:border-purple-200 transition-colors"
+                className="w-full min-w-0 justify-start whitespace-normal text-left leading-tight hover:bg-purple-50 hover:border-purple-200 transition-colors"
               >
                 <Calendar className={`w-4 h-4 mr-2 ${isLoading ? 'animate-spin' : ''}`} />
                 {isLoading ? 'Planification...' : 'Planifier Paiement'}

@@ -939,19 +939,19 @@ export default function PaymentRequestsSection({
       {/* Actions et filtres */}
       <Card>
         <CardHeader>
-          <div className="flex items-center justify-between">
-            <div>
+          <div className="flex flex-col gap-4 xl:flex-row xl:items-start xl:justify-between">
+            <div className="min-w-0">
               <CardTitle className="text-[#ff6600] text-2xl font-bold">Demandes de Paiement</CardTitle>
               <CardDescription className="text-gray-600">
                 Gérez les demandes de paiement pour vos commandes éligibles (net disponible)
               </CardDescription>
             </div>
-            <div className="flex items-center space-x-2">
+            <div className="flex w-full flex-wrap gap-2 xl:w-auto">
               <Button
                 onClick={() => {
                   setShowAllVendorsModal(true)
                 }}
-                className="bg-[#8b5cf6] hover:bg-[#8b5cf6]/90 text-white shadow-md hover:shadow-lg transition-all duration-300"
+                className="min-w-[11rem] flex-1 whitespace-normal bg-[#8b5cf6] text-white shadow-md transition-all duration-300 hover:bg-[#8b5cf6]/90 hover:shadow-lg xl:flex-none"
               >
                 <Users className="w-4 h-4 mr-2" />
                 Demander un Paiement (Tout)
@@ -959,7 +959,7 @@ export default function PaymentRequestsSection({
               {selectedOrders.length > 0 && (
                 <Button 
                   onClick={() => setShowBulkModal(true)}
-                  className="bg-[#10b981] hover:bg-[#10b981]/90 text-white shadow-md hover:shadow-lg transition-all duration-300"
+                  className="min-w-[11rem] flex-1 whitespace-normal bg-[#10b981] text-white shadow-md transition-all duration-300 hover:bg-[#10b981]/90 hover:shadow-lg xl:flex-none"
                 >
                   <DollarSign className="w-4 h-4 mr-2" />
                   Demande Groupée ({selectedOrders.length})
@@ -969,7 +969,7 @@ export default function PaymentRequestsSection({
                 variant="outline" 
                 onClick={handleExportRevenueReport}
                 disabled={isLoading}
-                className="border-[#ff6600] text-[#ff6600] hover:bg-[#ff6600] hover:text-white transition-colors"
+                className="min-w-[11rem] flex-1 whitespace-normal border-[#ff6600] text-[#ff6600] transition-colors hover:bg-[#ff6600] hover:text-white xl:flex-none"
               >
                 <Download className={`w-4 h-4 mr-2 ${isLoading ? 'animate-spin' : ''}`} />
                 {isLoading ? 'Export en cours...' : 'Exporter Rapport'}
@@ -977,16 +977,16 @@ export default function PaymentRequestsSection({
               <Button 
                 variant="outline"
                 onClick={handleOpenSchedulePayments}
-                className="border-purple-300 text-purple-700 hover:bg-purple-50 transition-colors"
+                className="min-w-[11rem] flex-1 whitespace-normal border-purple-300 text-purple-700 transition-colors hover:bg-purple-50 xl:flex-none"
               >
                 <Calendar className="w-4 h-4 mr-2" />
                 Planifier Paiement
               </Button>
-              <div className="relative">
+              <div className="relative min-w-[11rem] flex-1 xl:flex-none">
                 <Button 
                   variant="outline" 
                   onClick={() => setExportMenuOpen((prev) => !prev)}
-                  className="border-[#ff6600] text-[#ff6600] hover:bg-[#ff6600] hover:text-white transition-colors"
+                  className="w-full whitespace-normal border-[#ff6600] text-[#ff6600] transition-colors hover:bg-[#ff6600] hover:text-white"
                 >
                   <Download className="w-4 h-4 mr-2" />
                   Exporter
@@ -1029,7 +1029,7 @@ export default function PaymentRequestsSection({
           </div>
         </CardHeader>
         <CardContent>
-          <div className="flex items-center space-x-4 mb-6">
+          <div className="mb-6 flex min-w-0 flex-col gap-3 sm:flex-row sm:items-center">
             <div className="relative flex-1">
               <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-[#ff6600] w-4 h-4" />
               <Input 
@@ -1040,7 +1040,7 @@ export default function PaymentRequestsSection({
               />
             </div>
             <Select value={filterStatus} onValueChange={setFilterStatus}>
-              <SelectTrigger className="w-48 border-[#ff6600] focus:border-[#ff6600] focus:ring-[#ff6600] focus:ring-2">
+              <SelectTrigger className="w-full border-[#ff6600] focus:border-[#ff6600] focus:ring-[#ff6600] focus:ring-2 sm:w-48">
                 <SelectValue placeholder="Filtrer par statut" />
               </SelectTrigger>
               <SelectContent>
@@ -1056,18 +1056,18 @@ export default function PaymentRequestsSection({
             {filteredOrders.map((order) => (
               <Card key={order.id} className="hover:shadow-md transition-shadow">
                 <CardContent className="p-6">
-                  <div className="flex items-start justify-between">
-                    <div className="flex items-start space-x-4 flex-1">
+                  <div className="flex min-w-0 flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
+                    <div className="flex min-w-0 items-start space-x-3 sm:space-x-4 sm:flex-1">
                       <Checkbox 
                         checked={selectedOrders.includes(order.id)}
                         onCheckedChange={() => handleSelectOrder(order.id)}
                         disabled={order.isPaymentRequested}
                       />
                       
-                      <div className="flex-1">
-                        <div className="flex items-center justify-between mb-2">
-                          <div className="flex items-center space-x-2">
-                            <h3 className="font-semibold text-lg">{getOrderLabel(order)}</h3>
+                      <div className="min-w-0 flex-1">
+                        <div className="mb-2 flex flex-col gap-2 sm:flex-row sm:items-start sm:justify-between">
+                          <div className="flex min-w-0 flex-wrap items-center gap-2">
+                            <h3 className="min-w-0 break-all font-semibold text-lg">{getOrderLabel(order)}</h3>
                             {renderOrderStatusBadge(order.status)}
                             {renderPaymentStatusBadge(order.paymentStatus)}
                             {order.isPaymentRequested && (
@@ -1077,7 +1077,7 @@ export default function PaymentRequestsSection({
                               </Badge>
                             )}
                           </div>
-                          <div className="text-right">
+                          <div className="shrink-0 text-left sm:text-right">
                             <p className="text-lg font-bold text-green-600">
                               {formatCurrency(order.netRevenue)}
                             </p>
@@ -1087,14 +1087,14 @@ export default function PaymentRequestsSection({
                           </div>
                         </div>
 
-                        <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
+                        <div className="mb-4 grid grid-cols-1 gap-4 md:grid-cols-2">
                           <div>
                             <div className="flex items-center space-x-2 mb-2">
                               <User className="w-4 h-4 text-gray-500" />
-                              <span className="font-medium">{order.customerName}</span>
+                              <span className="min-w-0 break-words font-medium">{order.customerName}</span>
                             </div>
-                            <p className="text-sm text-gray-600">{order.customerEmail}</p>
-                            <p className="text-sm text-gray-600">{order.customerPhone}</p>
+                            <p className="break-all text-sm text-gray-600">{order.customerEmail}</p>
+                            <p className="break-words text-sm text-gray-600">{order.customerPhone}</p>
                           </div>
                           
                           <div>
@@ -1102,10 +1102,10 @@ export default function PaymentRequestsSection({
                               <Truck className="w-4 h-4 text-gray-500" />
                               <span className="font-medium">Livraison</span>
                             </div>
-                            <p className="text-sm text-gray-600">
+                            <p className="break-words text-sm text-gray-600">
                               Livré le {formatDate(order.deliveryDate)}
                             </p>
-                            <p className="text-sm text-gray-600">
+                            <p className="break-words text-sm text-gray-600">
                               {order.shippingMethod} • {order.trackingNumber}
                             </p>
                           </div>
@@ -1146,11 +1146,11 @@ export default function PaymentRequestsSection({
                       </div>
                     </div>
 
-                    <div className="flex flex-col items-end space-y-2 ml-4">
+                    <div className="flex flex-col items-stretch gap-2 sm:ml-4 sm:items-end">
                       {!order.isPaymentRequested ? (
                         <Button 
                           onClick={() => handlePaymentRequestClick(order)}
-                          className="bg-[#10b981] hover:bg-[#10b981]/90 text-white shadow-md hover:shadow-lg transition-all duration-300"
+                          className="w-full whitespace-normal bg-[#10b981] text-white shadow-md transition-all duration-300 hover:bg-[#10b981]/90 hover:shadow-lg sm:w-auto"
                         >
                           <DollarSign className="w-4 h-4 mr-2" />
                           Demander Paiement
@@ -1185,7 +1185,7 @@ export default function PaymentRequestsSection({
 
       {/* Modal pour demande de paiement individuelle */}
       <Dialog open={showPaymentModal} onOpenChange={setShowPaymentModal}>
-        <DialogContent className={`max-w-2xl h-[90vh] flex flex-col transition-all duration-500 ease-out ${animateModal ? 'scale-100 opacity-100' : 'scale-95 opacity-0'}`}>
+        <DialogContent className={`w-[calc(100vw-1rem)] max-w-2xl h-[90vh] max-h-[calc(100dvh-1rem)] min-w-0 flex flex-col overflow-x-hidden transition-all duration-500 ease-out ${animateModal ? 'scale-100 opacity-100' : 'scale-95 opacity-0'}`}>
           <DialogHeader className="space-y-4 pb-4 border-b border-[#ff6600] flex-shrink-0">
             <div className="flex items-center space-x-3">
               <div className="p-2 bg-[#ff6600]/20 rounded-full animate-pulse">
@@ -1200,7 +1200,7 @@ export default function PaymentRequestsSection({
             </div>
           </DialogHeader>
           
-          <div className={`space-y-6 overflow-y-auto flex-1 pr-2 ${animateContent ? 'animate-in slide-in-from-bottom-4 duration-300' : ''}`}>
+          <div className={`min-w-0 flex-1 space-y-6 overflow-y-auto pr-2 ${animateContent ? 'animate-in slide-in-from-bottom-4 duration-300' : ''}`}>
             {/* Informations de la commande et du client */}
             {selectedOrder && (
               <div className={`p-4 bg-gradient-to-r from-[#3b82f6]/20 to-[#8b5cf6]/20 rounded-lg border border-[#3b82f6] ${animateContent ? 'animate-in slide-in-from-top-4 duration-300 delay-100' : ''}`}>
@@ -1210,11 +1210,11 @@ export default function PaymentRequestsSection({
                 </div>
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                   <div>
-                    <div className="flex items-center justify-between mb-2">
+                    <div className="mb-2 flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
                       <span className="font-medium text-sm">Commande :</span>
-                      <span className="font-bold text-[#3b82f6]">{getOrderLabel(selectedOrder)}</span>
+                      <span className="break-all font-bold text-[#3b82f6]">{getOrderLabel(selectedOrder)}</span>
                     </div>
-                    <div className="flex items-center justify-between mb-2">
+                    <div className="mb-2 flex flex-wrap items-start justify-between gap-2">
                       <span className="font-medium text-sm">Montant à recevoir :</span>
                       <span className="text-lg font-bold text-[#10b981]">
                         {formatCurrency(selectedOrder.netRevenue)}
@@ -1222,13 +1222,13 @@ export default function PaymentRequestsSection({
                     </div>
                   </div>
                   <div>
-                    <div className="flex items-center justify-between mb-2">
+                    <div className="mb-2 flex flex-col gap-1 sm:flex-row sm:items-center sm:justify-between">
                       <span className="font-medium text-sm">Client :</span>
-                      <span className="font-semibold">{selectedOrder.customerName}</span>
+                      <span className="break-words font-semibold">{selectedOrder.customerName}</span>
                     </div>
-                    <div className="flex items-center justify-between">
+                    <div className="flex flex-col gap-1 sm:flex-row sm:items-center sm:justify-between">
                       <span className="font-medium text-sm">Email client :</span>
-                      <span className="text-sm text-gray-600">{selectedOrder.customerEmail}</span>
+                      <span className="break-all text-sm text-gray-600">{selectedOrder.customerEmail}</span>
                     </div>
                   </div>
                 </div>
@@ -1237,7 +1237,7 @@ export default function PaymentRequestsSection({
 
                           {/* Formulaire de paiement */}
               <div className={`space-y-4 ${animateContent ? 'animate-in slide-in-from-top-4 duration-300 delay-200' : ''}`}>
-                <div className="flex items-center space-x-3 mb-4">
+                <div className="mb-4 flex items-center space-x-3">
                   <UserCheck className="w-5 h-5 text-[#ff6600]" />
                   <h3 className="font-semibold text-[#ff6600]">Informations du Vendeur</h3>
                 </div>
@@ -1246,18 +1246,18 @@ export default function PaymentRequestsSection({
               <div className="space-y-2">
                 <Label htmlFor="sellerProfile">Email/Nom du Vendeur</Label>
                 <div className="w-full rounded-md border bg-white px-3 py-2 text-sm text-gray-700">
-                  <div className="flex items-center space-x-2">
+                  <div className="flex min-w-0 flex-wrap items-center gap-x-2 gap-y-1">
                     <Mail className="w-4 h-4" />
-                    <span>{sellerProfile?.email || paymentData.sellerEmail || '-'}</span>
+                    <span className="break-all">{sellerProfile?.email || paymentData.sellerEmail || '-'}</span>
                     <span className="text-gray-500">•</span>
-                    <span className="text-gray-600">{sellerProfile?.name || paymentData.sellerName || 'Vendeur'}</span>
+                    <span className="break-words text-gray-600">{sellerProfile?.name || paymentData.sellerName || 'Vendeur'}</span>
                   </div>
                 </div>
               </div>
 
-              <div className={`grid grid-cols-1 md:grid-cols-2 gap-4 ${animateContent ? 'animate-in slide-in-from-top-4 duration-300 delay-250' : ''}`}>
+              <div className={`grid min-w-0 grid-cols-1 gap-4 md:grid-cols-2 ${animateContent ? 'animate-in slide-in-from-top-4 duration-300 delay-250' : ''}`}>
                 <div className="space-y-2">
-                  <div className="flex items-center justify-between">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
                     <Label htmlFor="requestAmount">Montant à demander *</Label>
                     <Button
                       type="button"
@@ -1399,17 +1399,17 @@ export default function PaymentRequestsSection({
             </div>
           </div>
           
-          <DialogFooter className="flex justify-end space-x-2 pt-4 border-t border-[#ff6600] flex-shrink-0 bg-white">
+          <DialogFooter className="flex-col-reverse gap-2 border-t border-[#ff6600] bg-white pt-4 sm:flex-row sm:justify-end sm:space-x-2">
             <Button 
               variant="outline" 
               onClick={() => setShowPaymentModal(false)}
-              className="border-[#ff6600] text-[#ff6600] hover:bg-[#ff6600] hover:text-white transition-colors"
+              className="w-full whitespace-normal border-[#ff6600] text-[#ff6600] transition-colors hover:bg-[#ff6600] hover:text-white sm:w-auto"
             >
               Annuler
             </Button>
             <Button 
               onClick={handlePaymentRequestSubmit}
-              className="bg-[#ff6600] hover:bg-[#ff6600]/90 text-white shadow-md hover:shadow-lg transition-all duration-300"
+              className="w-full whitespace-normal bg-[#ff6600] text-white shadow-md transition-all duration-300 hover:bg-[#ff6600]/90 hover:shadow-lg sm:w-auto"
               disabled={!paymentData.paymentMethod || (paymentData.paymentMethod === 'mobile_money' && !paymentData.phoneNumber) ||
                        (paymentData.paymentMethod === 'bank_transfer' && (!paymentData.bankName || !paymentData.accountNumber))}
             >
@@ -1432,7 +1432,7 @@ export default function PaymentRequestsSection({
           
           <div className="space-y-4">
             <div className="p-4 bg-[#10b981]/20 rounded-lg border border-[#10b981]">
-              <div className="flex items-center justify-between">
+              <div className="flex flex-wrap items-center justify-between gap-2">
                 <span className="font-medium text-[#10b981]">Montant total :</span>
                 <span className="text-lg font-bold text-[#10b981]">
                   {formatCurrency(selectedAmount)}
@@ -1444,7 +1444,7 @@ export default function PaymentRequestsSection({
             </div>
 
             <div className="space-y-2">
-              <div className="flex items-center justify-between">
+              <div className="flex flex-wrap items-center justify-between gap-2">
                 <Label htmlFor="bulkRequestedAmount">Montant à demander *</Label>
                 <Button
                   type="button"
@@ -1493,9 +1493,9 @@ export default function PaymentRequestsSection({
                 {deliveredOrders
                   .filter(order => selectedOrders.includes(order.id) && !order.isPaymentRequested)
                   .map(order => (
-                    <div key={order.id} className="flex items-center justify-between text-sm p-2 bg-gray-50 rounded">
-                      <span>{getOrderLabel(order)} - {order.customerName}</span>
-                      <span className="font-medium">{formatCurrency(order.netRevenue)}</span>
+                    <div key={order.id} className="flex flex-col gap-1 rounded bg-gray-50 p-2 text-sm sm:flex-row sm:items-center sm:justify-between">
+                      <span className="break-words">{getOrderLabel(order)} - {order.customerName}</span>
+                      <span className="shrink-0 font-medium">{formatCurrency(order.netRevenue)}</span>
                     </div>
                   ))
                 }
@@ -1574,17 +1574,17 @@ export default function PaymentRequestsSection({
             </div>
           </div>
           
-          <DialogFooter>
+          <DialogFooter className="flex-col-reverse gap-2 sm:flex-row sm:justify-end sm:space-x-2">
             <Button 
               variant="outline" 
               onClick={() => setShowBulkModal(false)}
-              className="border-[#10b981] text-[#10b981] hover:bg-[#10b981] hover:text-white transition-colors"
+              className="w-full whitespace-normal border-[#10b981] text-[#10b981] transition-colors hover:bg-[#10b981] hover:text-white sm:w-auto"
             >
               Annuler
             </Button>
             <Button 
               onClick={handleBulkRequest}
-              className="bg-[#10b981] hover:bg-[#10b981]/90 text-white shadow-md hover:shadow-lg transition-all duration-300"
+              className="w-full whitespace-normal bg-[#10b981] text-white shadow-md transition-all duration-300 hover:bg-[#10b981]/90 hover:shadow-lg sm:w-auto"
               disabled={
                 !Number.isFinite(bulkRequestedAmount) || bulkRequestedAmount <= 0 ||
                 (bulkPaymentMethod === 'mobile_money'
@@ -1625,13 +1625,13 @@ export default function PaymentRequestsSection({
               </div>
             )}
             <div className="p-4 bg-gradient-to-r from-[#8b5cf6]/20 to-[#3b82f6]/20 rounded-lg border border-[#8b5cf6]">
-              <div className="flex items-center justify-between mb-2">
+              <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
                 <span className="font-medium text-[#8b5cf6]">Commandes éligibles disponibles :</span>
                 <span className="text-lg font-bold text-[#8b5cf6]">
                   {availableForPayment.length}
                 </span>
               </div>
-              <div className="flex items-center justify-between">
+              <div className="flex flex-wrap items-center justify-between gap-2">
                 <span className="font-medium text-[#3b82f6]">Net disponible :</span>
                 <span className="text-xl font-bold text-[#3b82f6]">
                   {formatCurrency(totalAvailableAmount)}
@@ -1686,19 +1686,19 @@ export default function PaymentRequestsSection({
             <div className="space-y-2">
               <h4 className="font-medium text-sm">Aperçu des revenus :</h4>
               <div className="space-y-1">
-                <div className="flex items-center justify-between text-sm p-2 bg-gray-50 rounded">
+                <div className="flex flex-wrap items-center justify-between gap-2 rounded bg-gray-50 p-2 text-sm">
                   <span>Chiffre d'affaires total</span>
                   <span className="font-medium">{formatCurrency(totalRevenueAll)}</span>
                 </div>
-                <div className="flex items-center justify-between text-sm p-2 bg-gray-50 rounded">
+                <div className="flex flex-wrap items-center justify-between gap-2 rounded bg-gray-50 p-2 text-sm">
                   <span>Revenu net disponible</span>
                   <span className="font-medium">{formatCurrency(totalAvailableAmount)}</span>
                 </div>
-                <div className="flex items-center justify-between text-sm p-2 bg-gray-50 rounded">
+                <div className="flex flex-wrap items-center justify-between gap-2 rounded bg-gray-50 p-2 text-sm">
                   <span>Commissions</span>
                   <span className="font-medium">{formatCurrency(totalCommissionsAll)}</span>
                 </div>
-                <div className="flex items-center justify-between text-sm p-2 bg-gray-50 rounded">
+                <div className="flex flex-wrap items-center justify-between gap-2 rounded bg-gray-50 p-2 text-sm">
                   <span>Paiements en attente</span>
                   <span className="font-medium">{formatCurrency(pendingPaymentsAmount)}</span>
                 </div>
@@ -1787,11 +1787,11 @@ export default function PaymentRequestsSection({
             </div>
           </div>
           
-          <DialogFooter>
+          <DialogFooter className="flex-col-reverse gap-2 sm:flex-row sm:justify-end sm:space-x-2">
             <Button 
               variant="outline" 
               onClick={() => setShowAllVendorsModal(false)}
-              className="border-[#8b5cf6] text-[#8b5cf6] hover:bg-[#8b5cf6] hover:text-white transition-colors"
+              className="w-full whitespace-normal border-[#8b5cf6] text-[#8b5cf6] transition-colors hover:bg-[#8b5cf6] hover:text-white sm:w-auto"
             >
               Annuler
             </Button>
@@ -1809,7 +1809,7 @@ export default function PaymentRequestsSection({
                     ? !bulkBankName || !bulkAccountNumber
                     : false)
               }
-              className="bg-[#8b5cf6] hover:bg-[#8b5cf6]/90 text-white shadow-md hover:shadow-lg transition-all duration-300"
+              className="w-full whitespace-normal bg-[#8b5cf6] text-white shadow-md transition-all duration-300 hover:bg-[#8b5cf6]/90 hover:shadow-lg sm:w-auto"
             >
               <Users className="w-4 h-4 mr-2" />
               Confirmer la Demande
@@ -1892,8 +1892,9 @@ export default function PaymentRequestsSection({
                 <CardDescription>Gérez les échéances et priorités de vos paiements</CardDescription>
               </CardHeader>
               <CardContent>
-                <div className="space-y-4">
-                  <div className="grid grid-cols-6 gap-4 p-3 bg-gray-50 rounded-lg font-medium text-sm text-gray-700">
+                <div className="overflow-x-auto scrollbar-hide">
+                  <div className="min-w-[760px] space-y-4">
+                  <div className="grid grid-cols-6 gap-4 rounded-lg bg-gray-50 p-3 text-sm font-medium text-gray-700">
                     <div>Client</div>
                     <div>Montant</div>
                     <div>Date d'échéance</div>
@@ -1907,7 +1908,7 @@ export default function PaymentRequestsSection({
                       <div className="text-sm text-gray-500">Aucun paiement planifié pour le moment.</div>
                     ) : (
                       scheduledPayments.map((p) => (
-                        <div key={p.id} className="grid grid-cols-6 gap-4 p-3 border rounded-lg items-center">
+                        <div key={p.id} className="grid grid-cols-6 items-center gap-4 rounded-lg border p-3">
                           <div className="font-medium">{p.customerName}</div>
                           <div className="font-bold text-green-600">{formatCurrency(p.amount)}</div>
                           <div className="text-sm text-gray-600">
@@ -1939,6 +1940,7 @@ export default function PaymentRequestsSection({
                         </div>
                       ))
                     )}
+                  </div>
                   </div>
                 </div>
               </CardContent>

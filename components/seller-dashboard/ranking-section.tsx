@@ -1343,32 +1343,34 @@ export default function RankingSection() {
 
       {/* Onglets de classement */}
       <Tabs value={activeTab} onValueChange={setActiveTab} className="w-full">
-        <TabsList className="grid w-full grid-cols-6">
-          <TabsTrigger value="overall" className="flex items-center space-x-2">
-            <Trophy className="w-4 h-4" />
-            <span>Global</span>
-          </TabsTrigger>
-          <TabsTrigger value="sales" className="flex items-center space-x-2">
-            <ShoppingCart className="w-4 h-4" />
-            <span>Ventes</span>
-          </TabsTrigger>
-          <TabsTrigger value="shares" className="flex items-center space-x-2">
-            <Share2 className="w-4 h-4" />
-            <span>Partages</span>
-          </TabsTrigger>
-          <TabsTrigger value="views" className="flex items-center space-x-2">
-            <Eye className="w-4 h-4" />
-            <span>Vues</span>
-          </TabsTrigger>
-          <TabsTrigger value="charts" className="flex items-center space-x-2">
-            <BarChart3 className="w-4 h-4" />
-            <span>Graphiques</span>
-          </TabsTrigger>
-          <TabsTrigger value="notifications" className="flex items-center space-x-2">
-            <Bell className="w-4 h-4" />
-            <span>Alertes</span>
-          </TabsTrigger>
-        </TabsList>
+        <div className="w-full overflow-x-auto scrollbar-hide">
+          <TabsList className="inline-flex w-max min-w-max justify-start gap-1">
+            <TabsTrigger value="overall" className="flex shrink-0 items-center space-x-2 whitespace-nowrap">
+              <Trophy className="w-4 h-4" />
+              <span>Global</span>
+            </TabsTrigger>
+            <TabsTrigger value="sales" className="flex shrink-0 items-center space-x-2 whitespace-nowrap">
+              <ShoppingCart className="w-4 h-4" />
+              <span>Ventes</span>
+            </TabsTrigger>
+            <TabsTrigger value="shares" className="flex shrink-0 items-center space-x-2 whitespace-nowrap">
+              <Share2 className="w-4 h-4" />
+              <span>Partages</span>
+            </TabsTrigger>
+            <TabsTrigger value="views" className="flex shrink-0 items-center space-x-2 whitespace-nowrap">
+              <Eye className="w-4 h-4" />
+              <span>Vues</span>
+            </TabsTrigger>
+            <TabsTrigger value="charts" className="flex shrink-0 items-center space-x-2 whitespace-nowrap">
+              <BarChart3 className="w-4 h-4" />
+              <span>Graphiques</span>
+            </TabsTrigger>
+            <TabsTrigger value="notifications" className="flex shrink-0 items-center space-x-2 whitespace-nowrap">
+              <Bell className="w-4 h-4" />
+              <span>Alertes</span>
+            </TabsTrigger>
+          </TabsList>
+        </div>
 
         <TabsContent value="overall" className="space-y-4">
           <Card>

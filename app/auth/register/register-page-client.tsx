@@ -422,9 +422,9 @@ export default function RegisterPageClient() {
                       )}
                     </div>
 
-                    <RadioGroup value={userType} onValueChange={setUserType} className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <RadioGroup value={userType} onValueChange={setUserType} className="grid grid-cols-2 gap-2 sm:gap-4">
                       <div
-                        className={`flex items-center space-x-3 border-2 rounded-lg p-4 cursor-pointer transition-all duration-300 ${
+                        className={`flex min-w-0 items-center space-x-2 sm:space-x-3 border-2 rounded-lg p-2 sm:p-4 cursor-pointer transition-all duration-300 ${
                           userType === "buyer"
                             ? "border-[#ff6600] bg-[#ff6600]/20"
                             : "border-white/30 bg-white/5 hover:bg-white/10"
@@ -433,21 +433,21 @@ export default function RegisterPageClient() {
                         <RadioGroupItem
                           value="buyer"
                           id="buyer"
-                          className="border-white/30 data-[state=checked]:bg-[#ff6600] data-[state=checked]:border-[#ff6600]"
+                          className="shrink-0 border-white/30 data-[state=checked]:bg-[#ff6600] data-[state=checked]:border-[#ff6600]"
                         />
-                        <Label htmlFor="buyer" className="cursor-pointer flex items-center space-x-3 text-white">
-                          <div className="w-10 h-10 bg-blue-500 rounded-full flex items-center justify-center">
-                            <User className="h-5 w-5 text-white" />
+                        <Label htmlFor="buyer" className="min-w-0 cursor-pointer flex items-center space-x-2 sm:space-x-3 text-white">
+                          <div className="h-8 w-8 sm:h-10 sm:w-10 shrink-0 bg-blue-500 rounded-full flex items-center justify-center">
+                            <User className="h-4 w-4 sm:h-5 sm:w-5 text-white" />
                           </div>
-                          <div>
+                          <div className="min-w-0">
                             <div className="font-semibold">Acheteur</div>
-                            <div className="text-sm text-gray-300">Achetez et gagnez des points</div>
+                            <div className="text-xs sm:text-sm leading-tight text-gray-300">Achetez et gagnez des points</div>
                           </div>
                         </Label>
                       </div>
 
                       <div
-                        className={`flex items-center space-x-3 border-2 rounded-lg p-4 cursor-pointer transition-all duration-300 ${
+                        className={`flex min-w-0 items-center space-x-2 sm:space-x-3 border-2 rounded-lg p-2 sm:p-4 cursor-pointer transition-all duration-300 ${
                           userType === "seller"
                             ? "border-[#ff6600] bg-[#ff6600]/20"
                             : "border-white/30 bg-white/5 hover:bg-white/10"
@@ -456,15 +456,15 @@ export default function RegisterPageClient() {
                         <RadioGroupItem
                           value="seller"
                           id="seller"
-                          className="border-white/30 data-[state=checked]:bg-[#ff6600] data-[state=checked]:border-[#ff6600]"
+                          className="shrink-0 border-white/30 data-[state=checked]:bg-[#ff6600] data-[state=checked]:border-[#ff6600]"
                         />
-                        <Label htmlFor="seller" className="cursor-pointer flex items-center space-x-3 text-white">
-                          <div className="w-10 h-10 bg-[#ff6600] rounded-full flex items-center justify-center">
-                            <Store className="h-5 w-5 text-white" />
+                        <Label htmlFor="seller" className="min-w-0 cursor-pointer flex items-center space-x-2 sm:space-x-3 text-white">
+                          <div className="h-8 w-8 sm:h-10 sm:w-10 shrink-0 bg-[#ff6600] rounded-full flex items-center justify-center">
+                            <Store className="h-4 w-4 sm:h-5 sm:w-5 text-white" />
                           </div>
-                          <div>
+                          <div className="min-w-0">
                             <div className="font-semibold">Vendeur</div>
-                            <div className="text-sm text-gray-300">Vendez et développez votre business</div>
+                            <div className="text-xs sm:text-sm leading-tight text-gray-300">Vendez et développez votre business</div>
                           </div>
                         </Label>
                       </div>

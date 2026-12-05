@@ -765,9 +765,9 @@ export default function ProductManagement({ vendorId, refreshSignal, onCreatePro
       {/* Barre d'outils */}
       <Card>
         <CardContent className="p-4">
-          <div className="flex flex-col lg:flex-row gap-4 items-center justify-between">
-            <div className="flex flex-col sm:flex-row gap-4 flex-1">
-              <div className="relative flex-1 max-w-md">
+          <div className="flex flex-col xl:flex-row gap-4 items-stretch xl:items-center justify-between">
+            <div className="flex w-full min-w-0 flex-nowrap items-center gap-2 overflow-x-auto overscroll-x-contain pb-1 xl:flex-1 xl:overflow-visible">
+              <div className="relative w-56 shrink-0 xl:w-auto xl:flex-1 xl:max-w-md">
                 <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 h-4 w-4 text-gray-400" />
                 <Input
                   placeholder="Rechercher un produit..."
@@ -778,7 +778,7 @@ export default function ProductManagement({ vendorId, refreshSignal, onCreatePro
               </div>
 
               <Select value={selectedCategory} onValueChange={setSelectedCategory}>
-                <SelectTrigger className="w-40">
+                <SelectTrigger className="w-40 shrink-0">
                   <SelectValue placeholder="Catégorie" />
                 </SelectTrigger>
                 <SelectContent>
@@ -794,7 +794,7 @@ export default function ProductManagement({ vendorId, refreshSignal, onCreatePro
               </Select>
 
               <Select value={selectedStatus} onValueChange={setSelectedStatus}>
-                <SelectTrigger className="w-40">
+                <SelectTrigger className="w-40 shrink-0">
                   <SelectValue placeholder="Statut" />
                 </SelectTrigger>
                 <SelectContent>
@@ -807,7 +807,7 @@ export default function ProductManagement({ vendorId, refreshSignal, onCreatePro
               </Select>
 
               <Select value={sortBy} onValueChange={setSortBy}>
-                <SelectTrigger className="w-40">
+                <SelectTrigger className="w-40 shrink-0">
                   <SelectValue placeholder="Trier par" />
                 </SelectTrigger>
                 <SelectContent>
@@ -821,11 +821,12 @@ export default function ProductManagement({ vendorId, refreshSignal, onCreatePro
               </Select>
             </div>
 
-            <div className="flex gap-2">
+            <div className="flex w-full shrink-0 gap-2 sm:w-auto">
               <Button
                 variant="outline"
                 size="sm"
                 onClick={() => setViewMode(viewMode === 'grid' ? 'list' : 'grid')}
+                className="flex-1 whitespace-nowrap sm:flex-none"
               >
                 {viewMode === 'grid' ? 'Liste' : 'Grille'}
               </Button>
@@ -834,7 +835,7 @@ export default function ProductManagement({ vendorId, refreshSignal, onCreatePro
                 variant="outline"
                 size="sm"
                 onClick={handleOpenCreateModal}
-                className="bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-700 hover:to-purple-700 text-white"
+                className="flex-1 whitespace-nowrap bg-gradient-to-r from-blue-600 to-purple-600 text-white hover:from-blue-700 hover:to-purple-700 sm:flex-none"
               >
                 <Plus className="h-4 w-4 mr-2" />
                 Nouveau Produit
@@ -848,14 +849,14 @@ export default function ProductManagement({ vendorId, refreshSignal, onCreatePro
       {selectedProducts.length > 0 && (
         <Card className="bg-yellow-50 border-yellow-200">
           <CardContent className="p-4">
-            <div className="flex items-center justify-between">
+            <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
               <div className="flex items-center gap-2">
                 <AlertTriangle className="h-5 w-5 text-yellow-600" />
                 <span className="font-medium text-yellow-800">
                   {selectedProducts.length} produit(s) sélectionné(s)
                 </span>
               </div>
-              <div className="flex gap-2">
+              <div className="flex flex-wrap gap-2">
                 <Button
                   variant="outline"
                   size="sm"
@@ -899,9 +900,9 @@ export default function ProductManagement({ vendorId, refreshSignal, onCreatePro
         {filteredProducts.map((product) => (
           <Card key={product.id} className="hover:shadow-lg transition-shadow duration-200">
             <CardHeader className="pb-3">
-              <div className="flex items-start justify-between">
-                <div className="flex-1">
-                  <div className="flex items-center gap-2 mb-2">
+                <div className="flex min-w-0 items-start justify-between">
+                <div className="min-w-0 flex-1">
+                  <div className="flex min-w-0 items-center gap-2 mb-2">
                     <input
                       type="checkbox"
                       checked={selectedProducts.includes(product.id)}
@@ -924,12 +925,12 @@ export default function ProductManagement({ vendorId, refreshSignal, onCreatePro
                         target.src = '/placeholder.jpg'
                       }}
                     />
-                    <CardTitle className="text-lg font-semibold text-gray-900 line-clamp-2">
+                    <CardTitle className="min-w-0 text-lg font-semibold text-gray-900 line-clamp-2">
                       {product.name}
                     </CardTitle>
                   </div>
                   
-                  <div className="flex items-center gap-2 mb-2">
+                  <div className="flex flex-wrap items-center gap-2 mb-2">
                     <Badge variant={product.status === 'active' ? 'default' : 'secondary'}>
                       {product.status === 'active' ? 'Actif' : 
                        product.status === 'inactive' ? 'Inactif' :
@@ -954,11 +955,11 @@ export default function ProductManagement({ vendorId, refreshSignal, onCreatePro
 
             <CardContent className="space-y-4">
               {/* Prix et informations de base */}
-              <div className="flex items-center justify-between">
-                <div className="space-y-1">
+              <div className="flex min-w-0 items-start justify-between gap-2">
+                <div className="min-w-0 space-y-1">
                   {product.salePrice ? (
-                    <div className="flex items-center gap-2">
-                      <span className="text-2xl font-bold text-red-600">{formatPrice(product.salePrice)}</span>
+                    <div className="flex flex-wrap items-baseline gap-2">
+                      <span className="break-words text-2xl font-bold text-red-600">{formatPrice(product.salePrice)}</span>
                       <span className="text-lg text-gray-500 line-through">{formatPrice(product.price)}</span>
                       <Badge variant="outline" className="border-red-500 text-red-600">
                         -{Math.round((1 - product.salePrice / product.price) * 100)}%
@@ -972,14 +973,14 @@ export default function ProductManagement({ vendorId, refreshSignal, onCreatePro
                   </div>
                 </div>
                 
-                <div className="flex items-center gap-1">
+                <div className="flex shrink-0 items-center gap-1">
                   <Star className="h-4 w-4 text-yellow-500 fill-current" />
                   <span className="text-sm font-medium">{product.rating}</span>
                 </div>
               </div>
 
               {/* Statistiques */}
-              <div className="grid grid-cols-3 gap-4 text-center">
+              <div className="grid grid-cols-3 gap-2 text-center sm:gap-4">
                 <div>
                   <div className="text-lg font-bold text-blue-600">{product.stock}</div>
                   <div className="text-xs text-gray-500">En stock</div>
@@ -989,7 +990,7 @@ export default function ProductManagement({ vendorId, refreshSignal, onCreatePro
                   <div className="text-xs text-gray-500">Ventes</div>
                 </div>
                 <div>
-                  <div className="text-lg font-bold text-purple-600">{formatMoney(product.revenue ?? 0)}</div>
+                  <div className="break-words text-lg font-bold text-purple-600">{formatMoney(product.revenue ?? 0)}</div>
                   <div className="text-xs text-gray-500">Revenus</div>
                   <div className="text-xs text-purple-500">{convertToPoints(product.revenue ?? 0)} points</div>
                 </div>
@@ -1005,7 +1006,7 @@ export default function ProductManagement({ vendorId, refreshSignal, onCreatePro
               </div>
 
               {/* Actions */}
-              <div className="flex items-center justify-between pt-2">
+              <div className="flex flex-wrap items-center justify-between gap-2 pt-2">
                 <div className="flex gap-2">
                   <Button
                     variant="outline"
