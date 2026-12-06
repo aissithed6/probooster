@@ -3,6 +3,7 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react'
 
 import { supabase } from '@/lib/supabase'
+import type { SupportChatConfig } from '@/lib/types/support-chat'
 
 type PublicSiteConfig = {
   siteName: string | null
@@ -143,6 +144,7 @@ type PublicGlobalSettings = {
     provider: string | null
     embedCode: string | null
   }
+  supportChat?: SupportChatConfig | null
 }
 
 type PublicGlobalSettingsState = {

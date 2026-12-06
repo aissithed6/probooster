@@ -122,6 +122,21 @@ type PublicPaymentMethod = {
   } | null
 }
 
+type PublicSupportDaySchedule = {
+  enabled: boolean
+  start: string
+  end: string
+}
+
+type PublicSupportChatConfig = {
+  enabled: boolean
+  timezone: string
+  welcomeMessage: string
+  offlineMessage: string
+  schedule: Record<string, PublicSupportDaySchedule>
+  holidays: string[]
+}
+
 type PublicGlobalSettings = {
   siteConfig: PublicSiteConfig
   contactInfo: PublicContactInfo
@@ -143,6 +158,55 @@ type PublicGlobalSettings = {
     enabled: boolean
     provider: string | null
     embedCode: string | null
+  }
+  supportChat: PublicSupportChatConfig
+}
+
+const SUPPORT_WEEKDAY_KEYS = [
+  'monday',
+  'tuesday',
+  'wednesday',
+  'thursday',
+  'friday',
+  'saturday',
+  'sunday'
+] as const
+
+const SUPPORT_FALLBACK_MESSAGE =
+  'Nos conseillers sont actuellement hors ligne. Laissez votre message ici : nous vous répondrons dès notre retour.'
+
+function normalizeSupportSchedule(value: unknown): Record<string, PublicSupportDaySchedule> {
+  const raw = value && typeof value === 'object' && !Array.isArray(value) ? (value as Record<string, any>) : {}
+  const result: Record<string, PublicSupportDaySchedule> = {}
+  for (const day of SUPPORT_WEEKDAY_KEYS) {
+    const dayRaw = raw?.[day] && typeof raw[day] === 'object' ? (raw[day] as any) : {}
+    const start = asString(dayRaw?.start) ?? '08:00'
+    const end = asString(dayRaw?.end) ?? '20:00'
+    result[day] = {
+      enabled: asBoolean(dayRaw?.enabled),
+      start: /^\d{1,2}:\d{2}$/.test(start) ? start : '08:00',
+      end: /^\d{1,2}:\d{2}$/.test(end) ? end : '20:00'
+    }
+  }
+  return result
+}
+
+function normalizeSupportChat(value: unknown): PublicSupportChatConfig {
+  const raw = value && typeof value === 'object' && !Array.isArray(value) ? (value as any) : {}
+  const holidays = Array.isArray(raw?.holidays)
+    ? (raw.holidays as unknown[])
+        .map((item) => asString(item))
+        .filter((item): item is string => Boolean(item) && /^\d{4}-\d{2}-\d{2}$/.test(item!))
+    : []
+
+  return {
+    // Par défaut le service est activé si l'admin n'a jamais rien configuré.
+    enabled: raw?.enabled === undefined ? true : asBoolean(raw?.enabled),
+    timezone: asString(raw?.timezone) ?? 'Africa/Porto-Novo',
+    welcomeMessage: asString(raw?.welcomeMessage) ?? "Bonjour 👋 Notre équipe Support est en ligne. Comment pouvons-nous vous aider ?",
+    offlineMessage: asString(raw?.offlineMessage) ?? SUPPORT_FALLBACK_MESSAGE,
+    schedule: normalizeSupportSchedule(raw?.schedule),
+    holidays
   }
 }
 
@@ -382,7 +446,8 @@ export async function GET(_request: NextRequest) {
         enabled: asBoolean(chatWidgetRaw?.enabled),
         provider: asString(chatWidgetRaw?.provider),
         embedCode: sanitizeCustomScript(chatWidgetRaw?.code ?? chatWidgetRaw?.embedCode)
-      }
+      },
+      supportChat: normalizeSupportChat((integrationConfigRaw as any)?.supportChat)
     }
 
     return NextResponse.json(

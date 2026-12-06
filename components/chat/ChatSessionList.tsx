@@ -1,15 +1,19 @@
 'use client'
 
-import React, { useEffect, useState } from 'react'
+import React, { useEffect, useMemo, useState } from 'react'
 import { useChatContext } from '@/lib/chat-context-supabase'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar'
 import { Badge } from '@/components/ui/badge'
-import { MessageCircle, Search, Plus } from 'lucide-react'
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
+import { MessageCircle, Search, Plus, LifeBuoy, Loader2, ChevronRight } from 'lucide-react'
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from '@/components/ui/dialog'
 import { useToast } from '@/hooks/use-toast'
 import { useAuth } from '@/contexts/AuthContext'
+import { ChatService } from '@/lib/services/chat-service'
+import { useSupportStatus } from '@/lib/hooks/use-support-status'
+import { formatNextOpening } from '@/lib/utils/support-hours'
 
 interface VendorItem {
   id: string
@@ -17,9 +21,16 @@ interface VendorItem {
   email: string | null
 }
 
+interface CategoryItem {
+  id: string
+  name: string
+}
+
 interface ChatSessionListProps {
   onSelectSession?: () => void
 }
+
+const ALL_CATEGORIES = 'all'
 
 export const ChatSessionList: React.FC<ChatSessionListProps> = ({ onSelectSession }) => {
   const { user } = useAuth()
@@ -33,23 +44,60 @@ export const ChatSessionList: React.FC<ChatSessionListProps> = ({ onSelectSessio
   } = useChatContext()
 
   const { toast } = useToast()
+  const { config: supportConfig, status: supportStatus } = useSupportStatus()
 
   const canStartNewChat = user?.role === 'client'
+  const canContactSupport = user?.role === 'client' || user?.role === 'vendor'
 
   const [isVendorPickerOpen, setIsVendorPickerOpen] = useState(false)
   const [vendorSearch, setVendorSearch] = useState('')
   const [vendors, setVendors] = useState<VendorItem[]>([])
   const [isLoadingVendors, setIsLoadingVendors] = useState(false)
+  const [categories, setCategories] = useState<CategoryItem[]>([])
+  const [selectedCategoryId, setSelectedCategoryId] = useState<string>(ALL_CATEGORIES)
+  const [isLoadingCategories, setIsLoadingCategories] = useState(false)
+  const [isStartingSupport, setIsStartingSupport] = useState(false)
+
+  const nextOpeningLabel = useMemo(
+    () => formatNextOpening(supportStatus.nextOpenAt, supportConfig.timezone),
+    [supportStatus.nextOpenAt, supportConfig.timezone]
+  )
+
+  /**
+   * Charge les catégories de produits actives pour le filtre du sélecteur de vendeurs.
+   */
+  const loadCategories = async () => {
+    setIsLoadingCategories(true)
+    try {
+      const res = await fetch('/api/catalog/categories', { method: 'GET', cache: 'no-store' })
+      const json = await res.json().catch(() => null)
+      const items = (json?.data?.items ?? []) as Array<{ id?: string; name?: string }>
+      setCategories(
+        items
+          .map((c) => ({ id: String(c?.id ?? '').trim(), name: String(c?.name ?? '').trim() }))
+          .filter((c) => c.id && c.name)
+      )
+    } catch (error) {
+      console.error('Erreur loadCategories:', error)
+      setCategories([])
+    } finally {
+      setIsLoadingCategories(false)
+    }
+  }
 
   /**
    * Charge la liste des vendeurs réels (UUID) depuis la DB via la route serveur.
+   * Un filtre par catégorie de produit est appliqué si fourni.
    */
-  const loadVendors = async (search: string) => {
+  const loadVendors = async (search: string, categoryId: string) => {
     setIsLoadingVendors(true)
     try {
       const url = new URL('/api/catalog/vendors', window.location.origin)
       if (search.trim().length > 0) {
         url.searchParams.set('search', search.trim())
+      }
+      if (categoryId && categoryId !== ALL_CATEGORIES) {
+        url.searchParams.set('categoryId', categoryId)
       }
 
       const res = await fetch(url.toString(), { method: 'GET' })
@@ -93,18 +141,55 @@ export const ChatSessionList: React.FC<ChatSessionListProps> = ({ onSelectSessio
     }
   }
 
+  /**
+   * Ouvre la conversation avec le service Assistance.
+   * Disponible pour les clients et les vendeurs ; le message peut être laissé
+   * même hors des horaires d'ouverture (réponse au retour des conseillers).
+   */
+  const handleContactSupport = async () => {
+    if (!canContactSupport || isStartingSupport) return
+    setIsStartingSupport(true)
+    try {
+      const admin = await ChatService.getSystemAdmin(user?.id)
+      if (!admin?.id) {
+        toast({
+          title: 'Assistance indisponible',
+          description: "Le service assistance n'est pas joignable pour le moment. Réessayez plus tard.",
+          variant: 'destructive'
+        })
+        return
+      }
+
+      const sessionId = await createChatSession(admin.id, 'Support Probooster')
+      if (sessionId) {
+        openChatSession(sessionId)
+        onSelectSession?.()
+      }
+    } catch (error) {
+      console.error('Erreur handleContactSupport:', error)
+      toast({
+        title: 'Erreur',
+        description: "Impossible d'ouvrir la conversation avec l'assistance.",
+        variant: 'destructive'
+      })
+    } finally {
+      setIsStartingSupport(false)
+    }
+  }
+
   useEffect(() => {
     if (!isVendorPickerOpen) return
-    void loadVendors('')
+    void loadCategories()
+    void loadVendors('', ALL_CATEGORIES)
   }, [isVendorPickerOpen])
 
   useEffect(() => {
     if (!isVendorPickerOpen) return
     const t = setTimeout(() => {
-      void loadVendors(vendorSearch)
+      void loadVendors(vendorSearch, selectedCategoryId)
     }, 250)
     return () => clearTimeout(t)
-  }, [vendorSearch, isVendorPickerOpen])
+  }, [vendorSearch, selectedCategoryId, isVendorPickerOpen])
 
   const filteredSessions = chatSessions.filter(session =>
     session.sellerName.toLowerCase().includes(searchQuery.toLowerCase()) ||
@@ -138,6 +223,43 @@ export const ChatSessionList: React.FC<ChatSessionListProps> = ({ onSelectSessio
             className="pl-10"
           />
         </div>
+
+        {/* Accès rapide au service Assistance */}
+        {canContactSupport && (
+          <div className="mt-3 overflow-hidden rounded-xl border border-orange-100 bg-orange-50/60">
+            <button
+              type="button"
+              onClick={() => void handleContactSupport()}
+              disabled={isStartingSupport}
+              className="flex w-full items-center gap-3 p-3 text-left transition-colors hover:bg-orange-100/70 disabled:opacity-70"
+            >
+              <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#ff6600] text-white">
+                {isStartingSupport ? <Loader2 className="h-5 w-5 animate-spin" /> : <LifeBuoy className="h-5 w-5" />}
+              </div>
+              <div className="min-w-0 flex-1">
+                <div className="truncate text-sm font-semibold text-gray-900">Contacter l&apos;assistance</div>
+                <div className="flex items-center gap-1.5 text-xs">
+                  <span className={`inline-block h-2 w-2 rounded-full ${supportStatus.online ? 'bg-green-500' : 'bg-gray-400'}`} />
+                  <span className={supportStatus.online ? 'text-green-700' : 'text-gray-500'}>
+                    {supportStatus.disabled
+                      ? 'Service momentanément indisponible'
+                      : supportStatus.online
+                        ? 'En ligne maintenant'
+                        : nextOpeningLabel
+                          ? `Hors ligne · de retour ${nextOpeningLabel}`
+                          : 'Hors ligne'}
+                  </span>
+                </div>
+              </div>
+              {!isStartingSupport && <ChevronRight className="h-4 w-4 shrink-0 text-gray-400" />}
+            </button>
+            {!supportStatus.online && !supportStatus.disabled && (
+              <p className="border-t border-orange-100 px-3 py-2 text-[11px] leading-snug text-gray-600">
+                {supportStatus.message}
+              </p>
+            )}
+          </div>
+        )}
       </div>
 
       {/* Liste des conversations */}
@@ -221,11 +343,32 @@ export const ChatSessionList: React.FC<ChatSessionListProps> = ({ onSelectSessio
             <DialogHeader>
               <DialogTitle>Choisir un vendeur</DialogTitle>
               <DialogDescription>
-                Sélectionnez un vendeur réel pour démarrer une conversation synchronisée.
+                Filtrez par catégorie de produit ou recherchez un vendeur par nom ou email.
               </DialogDescription>
             </DialogHeader>
 
             <div className="space-y-3">
+              <div className="space-y-1.5">
+                <label className="text-xs font-medium text-gray-600">Catégorie de produit</label>
+                <Select
+                  value={selectedCategoryId}
+                  onValueChange={(value) => setSelectedCategoryId(value)}
+                  disabled={isLoadingCategories}
+                >
+                  <SelectTrigger>
+                    <SelectValue placeholder={isLoadingCategories ? 'Chargement des catégories...' : 'Toutes les catégories'} />
+                  </SelectTrigger>
+                  <SelectContent className="z-[10002] max-h-72">
+                    <SelectItem value={ALL_CATEGORIES}>Toutes les catégories</SelectItem>
+                    {categories.map((cat) => (
+                      <SelectItem key={cat.id} value={cat.id}>
+                        {cat.name}
+                      </SelectItem>
+                    ))}
+                  </SelectContent>
+                </Select>
+              </div>
+
               <Input
                 placeholder="Rechercher un vendeur (nom ou email)..."
                 value={vendorSearch}
@@ -238,7 +381,9 @@ export const ChatSessionList: React.FC<ChatSessionListProps> = ({ onSelectSessio
                     {isLoadingVendors ? (
                       <div className="text-sm text-gray-500 p-2">Chargement...</div>
                     ) : vendors.length === 0 ? (
-                      <div className="text-sm text-gray-500 p-2">Aucun vendeur trouvé</div>
+                      <div className="text-sm text-gray-500 p-2">
+                        Aucun vendeur trouvé{selectedCategoryId !== ALL_CATEGORIES ? ' pour cette catégorie' : ''}
+                      </div>
                     ) : (
                       vendors.map((v) => (
                         <button

@@ -3,9 +3,12 @@
 import React, { useEffect, useState } from 'react'
 import { ChatSessionList } from './ChatSessionList'
 import { GlobalChat } from './GlobalChat'
+import { GuestSupportChat } from './GuestSupportChat'
 import { useChatContext } from '@/lib/chat-context-supabase'
+import { useAuth } from '@/contexts/AuthContext'
 
 export const ChatInterface: React.FC = () => {
+  const { user } = useAuth()
   const { activeChatSession } = useChatContext()
   const [mobilePane, setMobilePane] = useState<'list' | 'chat'>(() =>
     activeChatSession ? 'chat' : 'list'
@@ -14,6 +17,11 @@ export const ChatInterface: React.FC = () => {
   useEffect(() => {
     setMobilePane(activeChatSession ? 'chat' : 'list')
   }, [activeChatSession?.id])
+
+  // Visiteur non connecté : interface dédiée (assistance + vendeurs par catégorie)
+  if (!user) {
+    return <GuestSupportChat />
+  }
 
   return (
     <div className="flex h-full min-h-0 overflow-hidden bg-gray-50">

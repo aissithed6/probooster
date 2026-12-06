@@ -23,6 +23,14 @@ import {
 import { useNotifications } from '@/components/ui/modern-notification'
 import { getClientAccessToken, supabase } from '@/lib/supabase'
 import { COUNTRIES_SORTED } from '@/lib/countries'
+import {
+  DEFAULT_SUPPORT_CHAT_CONFIG,
+  SUPPORT_WEEKDAYS,
+  SUPPORT_WEEKDAY_LABELS,
+  type SupportChatConfig,
+  type SupportDaySchedule,
+  type SupportWeekday
+} from '@/lib/types/support-chat'
 
 // Interfaces pour la configuration globale
 interface SiteConfig {
@@ -177,6 +185,7 @@ interface IntegrationConfig {
     enabled: boolean
     code: string
   }
+  supportChat?: SupportChatConfig
 }
 
 type PrivacyPolicyRule = {
@@ -375,7 +384,8 @@ Sitemap: https://marketplace-innovante.com/sitemap.xml`
     chatWidget: {
       enabled: false,
       code: ''
-    }
+    },
+    supportChat: { ...DEFAULT_SUPPORT_CHAT_CONFIG, schedule: { ...DEFAULT_SUPPORT_CHAT_CONFIG.schedule } }
   })
 
   // États pour les modals et actions
@@ -385,6 +395,7 @@ Sitemap: https://marketplace-innovante.com/sitemap.xml`
   const [showIntegrationModal, setShowIntegrationModal] = useState(false)
   const [selectedPaymentMethod, setSelectedPaymentMethod] = useState<PaymentMethod | null>(null)
   const [isEditing, setIsEditing] = useState(false)
+  const [holidayDraft, setHolidayDraft] = useState('')
 
   const loadedSnapshotRef = useRef<{
     globalSettingsBase: Record<string, any>
@@ -534,8 +545,20 @@ Sitemap: https://marketplace-innovante.com/sitemap.xml`
         ? ({ ...notificationConfig, ...(settings as any).notificationConfig } as NotificationConfig)
         : notificationConfig
 
-      const nextIntegrationConfig = ((settings as any)?.integrationConfig && typeof (settings as any).integrationConfig === 'object')
-        ? ({ ...integrationConfig, ...(settings as any).integrationConfig } as IntegrationConfig)
+      const rawIntegrationConfig = (settings as any)?.integrationConfig
+      const nextIntegrationConfig = (rawIntegrationConfig && typeof rawIntegrationConfig === 'object')
+        ? ({
+            ...integrationConfig,
+            ...rawIntegrationConfig,
+            supportChat: {
+              ...DEFAULT_SUPPORT_CHAT_CONFIG,
+              ...(rawIntegrationConfig.supportChat ?? {}),
+              schedule: {
+                ...DEFAULT_SUPPORT_CHAT_CONFIG.schedule,
+                ...((rawIntegrationConfig.supportChat?.schedule) ?? {})
+              }
+            }
+          } as IntegrationConfig)
         : integrationConfig
 
       const nextPrivacyPolicy = normalizePrivacyPolicy((settings as any)?.privacyPolicy, privacyPolicy)
@@ -592,6 +615,39 @@ Sitemap: https://marketplace-innovante.com/sitemap.xml`
         ...updates
       }
     }))
+  }
+
+  // Configuration du service Assistance (support chat) et helpers d'édition
+  const supportConfig: SupportChatConfig = integrationConfig.supportChat ?? DEFAULT_SUPPORT_CHAT_CONFIG
+
+  const updateSupportConfig = (updates: Partial<SupportChatConfig>) => {
+    updateIntegrationConfig('supportChat', updates)
+  }
+
+  const updateSupportDay = (day: SupportWeekday, updates: Partial<SupportDaySchedule>) => {
+    updateIntegrationConfig('supportChat', {
+      schedule: {
+        ...supportConfig.schedule,
+        [day]: { ...supportConfig.schedule[day], ...updates }
+      }
+    })
+  }
+
+  const addSupportHoliday = () => {
+    const value = holidayDraft.trim()
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(value)) return
+    if (supportConfig.holidays.includes(value)) {
+      setHolidayDraft('')
+      return
+    }
+    updateSupportConfig({
+      holidays: [...supportConfig.holidays, value].sort()
+    })
+    setHolidayDraft('')
+  }
+
+  const removeSupportHoliday = (value: string) => {
+    updateSupportConfig({ holidays: supportConfig.holidays.filter((item) => item !== value) })
   }
 
   const handleLogoUpload = (event: React.ChangeEvent<HTMLInputElement>) => {
@@ -2177,6 +2233,153 @@ Sitemap: https://marketplace-innovante.com/sitemap.xml`
                       />
                     </div>
                   )}
+
+                  <Separator />
+
+                  {/* Service Assistance : disponibilité + horaires */}
+                  <div className="space-y-4">
+                    <div className="flex items-center justify-between">
+                      <div>
+                        <Label className="text-sm font-medium">Service Assistance</Label>
+                        <p className="text-xs text-gray-600">
+                          Bouton de chat direct avec l&apos;assistance, disponible selon les horaires ci-dessous.
+                        </p>
+                      </div>
+                      <Switch
+                        checked={supportConfig.enabled}
+                        onCheckedChange={(checked) => updateSupportConfig({ enabled: checked })}
+                        disabled={!isEditing}
+                      />
+                    </div>
+
+                    {supportConfig.enabled && (
+                      <div className="space-y-4 rounded-lg border border-gray-200 p-4 bg-gray-50">
+                        <div className="space-y-2">
+                          <Label htmlFor="supportTimezone" className="text-sm">Fuseau horaire</Label>
+                          <Select
+                            value={supportConfig.timezone}
+                            onValueChange={(value) => updateSupportConfig({ timezone: value })}
+                            disabled={!isEditing}
+                          >
+                            <SelectTrigger id="supportTimezone">
+                              <SelectValue />
+                            </SelectTrigger>
+                            <SelectContent>
+                              <SelectItem value="Africa/Porto-Novo">Afrique/Porto-Novo (GMT+1)</SelectItem>
+                              <SelectItem value="Africa/Abidjan">Afrique/Abidjan (GMT+0)</SelectItem>
+                              <SelectItem value="Africa/Lagos">Afrique/Lagos (GMT+1)</SelectItem>
+                              <SelectItem value="Africa/Dakar">Afrique/Dakar (GMT+0)</SelectItem>
+                              <SelectItem value="Europe/Paris">Europe/Paris (GMT+1/+2)</SelectItem>
+                              <SelectItem value="America/New_York">Amérique/New York (GMT-5/-4)</SelectItem>
+                              <SelectItem value="Asia/Tokyo">Asie/Tokyo (GMT+9)</SelectItem>
+                            </SelectContent>
+                          </Select>
+                        </div>
+
+                        <div className="space-y-2">
+                          <Label className="text-sm">Horaires d&apos;ouverture</Label>
+                          <div className="space-y-2">
+                            {SUPPORT_WEEKDAYS.map((day) => {
+                              const daySchedule = supportConfig.schedule[day]
+                              return (
+                                <div key={day} className="flex items-center gap-2">
+                                  <Switch
+                                    checked={daySchedule.enabled}
+                                    onCheckedChange={(checked) => updateSupportDay(day, { enabled: checked })}
+                                    disabled={!isEditing}
+                                  />
+                                  <span className={`w-24 text-sm ${daySchedule.enabled ? 'text-gray-900' : 'text-gray-400'}`}>
+                                    {SUPPORT_WEEKDAY_LABELS[day]}
+                                  </span>
+                                  <Input
+                                    type="time"
+                                    className="w-28"
+                                    value={daySchedule.start}
+                                    onChange={(e) => updateSupportDay(day, { start: e.target.value })}
+                                    disabled={!isEditing || !daySchedule.enabled}
+                                  />
+                                  <span className="text-gray-400">→</span>
+                                  <Input
+                                    type="time"
+                                    className="w-28"
+                                    value={daySchedule.end}
+                                    onChange={(e) => updateSupportDay(day, { end: e.target.value })}
+                                    disabled={!isEditing || !daySchedule.enabled}
+                                  />
+                                </div>
+                              )
+                            })}
+                          </div>
+                        </div>
+
+                        <div className="space-y-2">
+                          <Label htmlFor="supportWelcome" className="text-sm">Message d&apos;accueil (en ligne)</Label>
+                          <Textarea
+                            id="supportWelcome"
+                            value={supportConfig.welcomeMessage}
+                            onChange={(e) => updateSupportConfig({ welcomeMessage: e.target.value })}
+                            disabled={!isEditing}
+                            rows={2}
+                          />
+                        </div>
+
+                        <div className="space-y-2">
+                          <Label htmlFor="supportOffline" className="text-sm">Message d&apos;absence (hors ligne)</Label>
+                          <Textarea
+                            id="supportOffline"
+                            value={supportConfig.offlineMessage}
+                            onChange={(e) => updateSupportConfig({ offlineMessage: e.target.value })}
+                            disabled={!isEditing}
+                            rows={2}
+                          />
+                        </div>
+
+                        <div className="space-y-2">
+                          <Label className="text-sm">Jours fériés (service fermé)</Label>
+                          <div className="flex items-center gap-2">
+                            <Input
+                              type="date"
+                              value={holidayDraft}
+                              onChange={(e) => setHolidayDraft(e.target.value)}
+                              disabled={!isEditing}
+                              className="w-44"
+                            />
+                            <Button
+                              type="button"
+                              variant="outline"
+                              size="sm"
+                              onClick={addSupportHoliday}
+                              disabled={!isEditing || !/^\d{4}-\d{2}-\d{2}$/.test(holidayDraft.trim())}
+                            >
+                              <Plus className="h-4 w-4 mr-1" />
+                              Ajouter
+                            </Button>
+                          </div>
+                          {supportConfig.holidays.length > 0 ? (
+                            <div className="flex flex-wrap gap-2 pt-1">
+                              {supportConfig.holidays.map((holiday) => (
+                                <Badge key={holiday} variant="secondary" className="flex items-center gap-1">
+                                  {holiday}
+                                  {isEditing && (
+                                    <button
+                                      type="button"
+                                      onClick={() => removeSupportHoliday(holiday)}
+                                      className="ml-1 text-gray-500 hover:text-red-600"
+                                      aria-label={`Retirer ${holiday}`}
+                                    >
+                                      <XCircle className="h-3.5 w-3.5" />
+                                    </button>
+                                  )}
+                                </Badge>
+                              ))}
+                            </div>
+                          ) : (
+                            <p className="text-xs text-gray-500">Aucun jour férié configuré.</p>
+                          )}
+                        </div>
+                      </div>
+                    )}
+                  </div>
                 </div>
               </CardContent>
             </Card>
