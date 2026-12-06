@@ -90,16 +90,12 @@ export async function GET(request: Request) {
 
     let query = supabase
       .from('users')
-      .select('id, name, email, role')
+      .select('id, email, role')
       .eq('role', 'vendor')
-      .order('name', { ascending: true })
+      .order('created_at', { ascending: false })
 
     if (categoryVendorIds) {
       query = query.in('id', categoryVendorIds)
-    }
-
-    if (search.length > 0) {
-      query = query.or(`name.ilike.%${search}%,email.ilike.%${search}%`)
     }
 
     const { data, error } = await query
@@ -108,7 +104,47 @@ export async function GET(request: Request) {
       return NextResponse.json({ error: error.message }, { status: 400 })
     }
 
-    const items: VendorRecord[] = (data ?? []).map((u: any) => ({ id: u.id, name: u.name ?? null, email: u.email ?? null }))
+    const vendorIds = (data ?? [])
+      .map((u: any) => String(u?.id ?? '').trim())
+      .filter((id: string) => UUID_REGEX.test(id))
+
+    // Le nom n'existe pas sur `users` (seulement id/email/role) :
+    // il est stocké dans `user_profiles.first_name` + `last_name`.
+    const { data: profiles } = vendorIds.length
+      ? await supabase
+          .from('user_profiles')
+          .select('user_id, first_name, last_name')
+          .in('user_id', vendorIds)
+      : ({ data: [] } as any)
+
+    const profileByUserId = new Map<string, any>()
+    for (const profile of profiles ?? []) {
+      const uid = String((profile as any)?.user_id ?? '').trim()
+      if (uid) profileByUserId.set(uid, profile)
+    }
+
+    const normalizedSearch = search.toLowerCase()
+
+    const items: VendorRecord[] = (data ?? [])
+      .map((u: any) => {
+        const id = String(u?.id ?? '').trim()
+        if (!UUID_REGEX.test(id)) return null
+        const profile = profileByUserId.get(id)
+        const first = String(profile?.first_name ?? '').trim()
+        const last = String(profile?.last_name ?? '').trim()
+        const name = [first, last].filter(Boolean).join(' ').trim()
+        const email = String(u?.email ?? '').trim()
+        return { id, name: name || null, email: email || null }
+      })
+      .filter((item): item is VendorRecord => item !== null)
+      .filter((item) => {
+        if (normalizedSearch.length === 0) return true
+        return (
+          (item.name ?? '').toLowerCase().includes(normalizedSearch) ||
+          (item.email ?? '').toLowerCase().includes(normalizedSearch)
+        )
+      })
+
     return NextResponse.json({ data: { items } }, { status: 200 })
   } catch (error) {
     console.error('❌ GET /api/catalog/vendors failed', error)
