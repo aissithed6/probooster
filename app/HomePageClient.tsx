@@ -332,7 +332,7 @@ function HomePageClientInner({ initialProducts }: { initialProducts: any[] }) {
           </div>
         {/* Hero Section - La Marketplace du Futur */}
         <section
-          className="relative overflow-hidden bg-white text-black py-12 sm:py-20 lg:py-24"
+          className="relative overflow-hidden bg-white text-black pt-12 pb-4 sm:pt-20 sm:pb-6 lg:pt-24 lg:pb-8"
           style={{
             position: 'relative',
             overflow: 'hidden',
@@ -521,7 +521,7 @@ function HomePageClientInner({ initialProducts }: { initialProducts: any[] }) {
         </section>
 
         {/* Section Produits Populaires */}
-        <section className="home-popular-products-section py-12 sm:py-20 bg-white" style={{
+        <section className="home-popular-products-section pt-6 pb-12 sm:pt-8 sm:pb-20 bg-white" style={{
           backgroundColor: 'white'
         }}>
           <div style={{

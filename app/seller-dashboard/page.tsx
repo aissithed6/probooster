@@ -238,6 +238,16 @@ function SellerDashboardPageInner() {
   const [activeTab, setActiveTab] = useState('overview')
   const [settingsTab, setSettingsTab] = useState<'preferences' | 'security' | 'documents' | 'profile'>('preferences')
   const [showChatModal, setShowChatModal] = useState(false)
+  const [chatModalSearch, setChatModalSearch] = useState('')
+  const chatModalConversations = [
+    { id: '1', name: 'Client Probooster', time: '2 min', preview: 'Bonjour ! Je suis intéressé par votre produit...', initials: 'C', color: 'orange', online: true },
+    { id: '2', name: 'Marie Dubois', time: '1h', preview: 'Pouvez-vous me donner plus d\'informations...', initials: 'M', color: 'blue', online: false }
+  ]
+  const filteredChatModalConversations = chatModalConversations.filter(c => {
+    const q = chatModalSearch.trim().toLowerCase()
+    if (!q) return true
+    return c.name.toLowerCase().includes(q) || c.preview.toLowerCase().includes(q)
+  })
   const [showProductModal, setShowProductModal] = useState(false)
   const [showRevenueModal, setShowRevenueModal] = useState(false)
   
@@ -2754,6 +2764,8 @@ function SellerDashboardPageInner() {
                   <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 w-4 h-4 text-gray-400" />
                   <Input
                     placeholder="Rechercher des conversations..."
+                    value={chatModalSearch}
+                    onChange={(e) => setChatModalSearch(e.target.value)}
                     className="pl-10 pr-4 py-2 bg-gray-50 border-gray-200 focus:bg-white focus:border-orange-300 transition-all duration-200"
                   />
                 </div>
@@ -2762,47 +2774,30 @@ function SellerDashboardPageInner() {
               {/* Liste des conversations */}
               <div className="flex-1 overflow-y-auto p-2">
                 <div className="space-y-2">
-                  {/* Conversation exemple */}
-                  <div className="p-3 rounded-lg cursor-pointer transition-all duration-200 hover:bg-orange-50 border border-gray-100 hover:border-orange-200">
-                    <div className="flex items-start space-x-3">
-                      <div className="relative">
-                        <Avatar className="w-10 h-10 border-2 border-white shadow-sm">
-                          <AvatarFallback className="bg-gradient-to-br from-orange-100 to-orange-200 text-orange-700 font-semibold">
-                            C
-                          </AvatarFallback>
-                        </Avatar>
-                        <div className="absolute -bottom-1 -right-1 w-3 h-3 bg-green-500 rounded-full border-2 border-white" />
-                      </div>
-                      <div className="flex-1 min-w-0">
-                        <div className="flex items-center justify-between mb-1">
-                          <h4 className="font-semibold text-gray-900 text-sm">Client Probooster</h4>
-                          <span className="text-xs text-gray-500">2 min</span>
+                  {filteredChatModalConversations.length === 0 && (
+                    <div className="p-4 text-center text-sm text-gray-400">Aucune conversation trouvée</div>
+                  )}
+                  {filteredChatModalConversations.map((conv) => (
+                    <div key={conv.id} className="p-3 rounded-lg cursor-pointer transition-all duration-200 hover:bg-orange-50 border border-gray-100 hover:border-orange-200">
+                      <div className="flex items-start space-x-3">
+                        <div className="relative">
+                          <Avatar className="w-10 h-10 border-2 border-white shadow-sm">
+                            <AvatarFallback className={`bg-gradient-to-br ${conv.color === 'orange' ? 'from-orange-100 to-orange-200 text-orange-700' : 'from-blue-100 to-blue-200 text-blue-700'} font-semibold`}>
+                              {conv.initials}
+                            </AvatarFallback>
+                          </Avatar>
+                          <div className={`absolute -bottom-1 -right-1 w-3 h-3 ${conv.online ? 'bg-green-500' : 'bg-gray-400'} rounded-full border-2 border-white`} />
                         </div>
-                        <p className="text-xs text-gray-600 truncate">Bonjour ! Je suis intéressé par votre produit...</p>
+                        <div className="flex-1 min-w-0">
+                          <div className="flex items-center justify-between mb-1">
+                            <h4 className="font-semibold text-gray-900 text-sm">{conv.name}</h4>
+                            <span className="text-xs text-gray-500">{conv.time}</span>
+                          </div>
+                          <p className="text-xs text-gray-600 truncate">{conv.preview}</p>
+                        </div>
                       </div>
                     </div>
-                  </div>
-
-                  {/* Autres conversations */}
-                  <div className="p-3 rounded-lg cursor-pointer transition-all duration-200 hover:bg-orange-50 border border-gray-100 hover:border-orange-200">
-                    <div className="flex items-start space-x-3">
-                      <div className="relative">
-                        <Avatar className="w-10 h-10 border-2 border-white shadow-sm">
-                          <AvatarFallback className="bg-gradient-to-br from-blue-100 to-blue-200 text-blue-700 font-semibold">
-                            M
-                          </AvatarFallback>
-                        </Avatar>
-                        <div className="absolute -bottom-1 -right-1 w-3 h-3 bg-gray-400 rounded-full border-2 border-white" />
-                      </div>
-                      <div className="flex-1 min-w-0">
-                        <div className="flex items-center justify-between mb-1">
-                          <h4 className="font-semibold text-gray-900 text-sm">Marie Dubois</h4>
-                          <span className="text-xs text-gray-500">1h</span>
-                        </div>
-                        <p className="text-xs text-gray-600 truncate">Pouvez-vous me donner plus d'informations...</p>
-                      </div>
-                    </div>
-                  </div>
+                  ))}
                 </div>
               </div>
             </div>

@@ -869,6 +869,17 @@ export default function ProductManagement({ prefetchedProducts }: ProductManagem
     }
   }, [prefetchedProducts])
 
+  // Recherche serveur debouncee : relance loadProducts quand le terme de
+  // recherche change (au lieu de filtrer uniquement la page courante).
+  useEffect(() => {
+    setCurrentPage(1)
+    const timer = window.setTimeout(() => {
+      void loadProductsRef.current({ showSpinner: true })
+    }, 350)
+    return () => window.clearTimeout(timer)
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [searchTerm])
+
   useEffect(() => {
     void loadVendors()
   }, [loadVendors])

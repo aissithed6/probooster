@@ -2221,6 +2221,8 @@ function DashboardPageContent() {
   const [openingChatContact, setOpeningChatContact] = useState<ChatContact | null>(null)
   const [chatSearchQuery, setChatSearchQuery] = useState('')
   const [productSearchQuery, setProductSearchQuery] = useState('')
+  const [orderSearchTerm, setOrderSearchTerm] = useState('')
+  const [promoSearchTerm, setPromoSearchTerm] = useState('')
   const [messageFilterCategory, setMessageFilterCategory] = useState<'all' | MessageCategory>('all')
   const [messageFilterPriority, setMessageFilterPriority] = useState<'all' | MessagePriority>('all')
   const [messageSearchTerm, setMessageSearchTerm] = useState('')
@@ -2921,8 +2923,16 @@ function DashboardPageContent() {
   const realOrders = useMemo(() => realOrdersRaw.map(order => mapSupabaseOrderToInternal(order)), [realOrdersRaw])
 
   const visibleOrders = useMemo(() => {
-    return realOrders.filter(order => (Array.isArray(order.items) && order.items.length > 0) || (Number.isFinite(order.total) && order.total > 0))
-  }, [realOrders])
+    const base = realOrders.filter(order => (Array.isArray(order.items) && order.items.length > 0) || (Number.isFinite(order.total) && order.total > 0))
+    const q = orderSearchTerm.trim().toLowerCase()
+    if (!q) return base
+    return base.filter(order => {
+      const idMatch = String(order.id ?? '').toLowerCase().includes(q)
+      const statusMatch = String(order.status ?? '').toLowerCase().includes(q)
+      const itemMatch = Array.isArray(order.items) && order.items.some(item => String(item?.name ?? '').toLowerCase().includes(q))
+      return idMatch || statusMatch || itemMatch
+    })
+  }, [realOrders, orderSearchTerm])
 
   const orderStatusCounts = useMemo(() => {
     return visibleOrders.reduce(
@@ -3082,7 +3092,16 @@ function DashboardPageContent() {
     if (selectedNotificationCategory === 'all') return notificationsByPreferences
     return notificationsByPreferences.filter((n) => n.category === selectedNotificationCategory)
   }, [notificationsByPreferences, selectedNotificationCategory])
-  const promotionalProducts = useMemo(() => dashboardData?.products ?? [], [dashboardData?.products])
+  const promotionalProducts = useMemo(() => {
+    const all = dashboardData?.products ?? []
+    const q = promoSearchTerm.trim().toLowerCase()
+    if (!q) return all
+    return all.filter((product: any) =>
+      String(product?.name ?? '').toLowerCase().includes(q) ||
+      String(product?.category ?? '').toLowerCase().includes(q) ||
+      String(product?.description ?? '').toLowerCase().includes(q)
+    )
+  }, [dashboardData?.products, promoSearchTerm])
   const realSellers = useMemo<Seller[]>(() => dashboardData?.sellers ?? [], [dashboardData?.sellers])
   const realPromotions = dashboardData?.promotions ?? []
   const pointsHistory = dashboardData?.pointsHistory ?? []
@@ -8459,17 +8478,8 @@ Pro Booster - Votre marketplace de confiance
                         <Input
                           placeholder="Rechercher une commande..."
                           className="pl-10"
-                          onChange={(e) => {
-                            const searchTerm = e.target.value.toLowerCase()
-                            // Simuler la recherche
-                            if (searchTerm.length > 2) {
-                              toast({
-                                title: "Recherche effectuée !",
-                                description: `Résultats pour "${searchTerm}"`,
-                                variant: "default",
-                              })
-                            }
-                          }}
+                          value={orderSearchTerm}
+                          onChange={(e) => setOrderSearchTerm(e.target.value)}
                         />
                       </div>
                       <Select defaultValue="all" onValueChange={(value) => {
@@ -16713,6 +16723,8 @@ Pro Booster - Votre marketplace de confiance
                 <Input 
                   placeholder="Rechercher des produits..." 
                   className="w-full"
+                  value={promoSearchTerm}
+                  onChange={(e) => setPromoSearchTerm(e.target.value)}
                 />
               </div>
               <Select defaultValue="all">
