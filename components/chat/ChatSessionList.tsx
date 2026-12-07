@@ -19,6 +19,7 @@ interface VendorItem {
   id: string
   name: string | null
   email: string | null
+  matchedProducts?: string[]
 }
 
 interface CategoryItem {
@@ -88,13 +89,18 @@ export const ChatSessionList: React.FC<ChatSessionListProps> = ({ onSelectSessio
   /**
    * Charge la liste des vendeurs réels (UUID) depuis la DB via la route serveur.
    * Un filtre par catégorie de produit est appliqué si fourni.
+   * `search` sert aussi de recherche produit (paramètre `product`) dès 2 caractères.
    */
   const loadVendors = async (search: string, categoryId: string) => {
     setIsLoadingVendors(true)
     try {
       const url = new URL('/api/catalog/vendors', window.location.origin)
-      if (search.trim().length > 0) {
-        url.searchParams.set('search', search.trim())
+      const q = search.trim()
+      if (q.length > 0) {
+        url.searchParams.set('search', q)
+      }
+      if (q.length >= 2) {
+        url.searchParams.set('product', q)
       }
       if (categoryId && categoryId !== ALL_CATEGORIES) {
         url.searchParams.set('categoryId', categoryId)
@@ -343,7 +349,7 @@ export const ChatSessionList: React.FC<ChatSessionListProps> = ({ onSelectSessio
             <DialogHeader>
               <DialogTitle>Choisir un vendeur</DialogTitle>
               <DialogDescription>
-                Filtrez par catégorie de produit ou recherchez un vendeur par nom ou email.
+                Recherchez un produit (ex. iPhone, robe) ou un vendeur. Les vendeurs qui proposent le produit apparaissent en premier.
               </DialogDescription>
             </DialogHeader>
 
@@ -370,7 +376,7 @@ export const ChatSessionList: React.FC<ChatSessionListProps> = ({ onSelectSessio
               </div>
 
               <Input
-                placeholder="Rechercher un vendeur (nom ou email)..."
+                placeholder="Produit, vendeur ou email..."
                 value={vendorSearch}
                 onChange={(e) => setVendorSearch(e.target.value)}
               />
@@ -399,6 +405,11 @@ export const ChatSessionList: React.FC<ChatSessionListProps> = ({ onSelectSessio
                               </div>
                               {v.email && (
                                 <div className="text-xs text-gray-500 truncate">{v.email}</div>
+                              )}
+                              {v.matchedProducts && v.matchedProducts.length > 0 && (
+                                <div className="text-xs text-orange-700 truncate">
+                                  Produits : {v.matchedProducts.join(' · ')}
+                                </div>
                               )}
                             </div>
                           </div>

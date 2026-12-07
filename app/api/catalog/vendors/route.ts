@@ -6,6 +6,7 @@ interface VendorRecord {
   id: string
   name: string | null
   email: string | null
+  matchedProducts?: string[]
 }
 
 const UUID_REGEX = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i
@@ -67,17 +68,84 @@ async function resolveVendorIdsByCategory(categoryId: string): Promise<string[]>
   return Array.from(vendorIds)
 }
 
+const MAX_MATCHED_PRODUCTS = 3
+
+/**
+ * Trouve les vendeurs dont au moins un produit correspond au texte recherché
+ * (nom de produit). Retourne jusqu'à 3 noms de produits par vendeur.
+ * Interroge `user_products` puis le modèle historique `products`.
+ */
+async function resolveVendorsByProductQuery(productQuery: string): Promise<Map<string, string[]>> {
+  const supabase = getSupabaseAdmin()
+  const matches = new Map<string, string[]>()
+  const safe = productQuery.replace(/[%_]/g, ' ').trim()
+  if (safe.length < 2) return matches
+  const pattern = `%${safe}%`
+
+  const pushMatch = (vendorIdRaw: unknown, nameRaw: unknown) => {
+    const vendorId = String(vendorIdRaw ?? '').trim()
+    const name = String(nameRaw ?? '').trim()
+    if (!UUID_REGEX.test(vendorId) || !name) return
+    const list = matches.get(vendorId) ?? []
+    if (list.length >= MAX_MATCHED_PRODUCTS || list.some((n) => n.toLowerCase() === name.toLowerCase())) {
+      matches.set(vendorId, list)
+      return
+    }
+    list.push(name)
+    matches.set(vendorId, list)
+  }
+
+  try {
+    const { data } = await supabase
+      .from('user_products')
+      .select('vendor_id, name')
+      .ilike('name', pattern)
+      .limit(120)
+
+    for (const row of data ?? []) {
+      pushMatch((row as any)?.vendor_id, (row as any)?.name)
+    }
+  } catch (error) {
+    console.warn('⚠️ resolveVendorsByProductQuery (user_products) failed', error)
+  }
+
+  try {
+    const { data } = await supabase
+      .from('products')
+      .select('vendor_id, name')
+      .ilike('name', pattern)
+      .limit(120)
+
+    for (const row of data ?? []) {
+      pushMatch((row as any)?.vendor_id, (row as any)?.name)
+    }
+  } catch (error) {
+    console.warn('⚠️ resolveVendorsByProductQuery (products) failed', error)
+  }
+
+  return matches
+}
+
 /**
  * Retourne la liste des vendeurs (accès public via route serveur).
- * Filtres optionnels : `search` (nom/email) et `categoryId` (catégorie de produit).
+ * Filtres optionnels :
+ * - `search` : nom ou email du vendeur
+ * - `categoryId` : catégorie de produit
+ * - `product` : recherche intelligente par nom de produit (min. 2 caractères)
  */
 export async function GET(request: Request) {
   try {
     const { searchParams } = new URL(request.url)
     const search = searchParams.get('search')?.trim() ?? ''
     const categoryId = searchParams.get('categoryId')?.trim() ?? ''
+    const productQuery = searchParams.get('product')?.trim() ?? ''
 
     const supabase = getSupabaseAdmin()
+
+    let productMatches: Map<string, string[]> | null = null
+    if (productQuery.length >= 2) {
+      productMatches = await resolveVendorsByProductQuery(productQuery)
+    }
 
     // Vendors restriction when a category filter is provided.
     let categoryVendorIds: string[] | null = null
@@ -124,6 +192,7 @@ export async function GET(request: Request) {
     }
 
     const normalizedSearch = search.toLowerCase()
+    const normalizedProduct = productQuery.toLowerCase()
 
     const items: VendorRecord[] = (data ?? [])
       .map((u: any) => {
@@ -134,15 +203,39 @@ export async function GET(request: Request) {
         const last = String(profile?.last_name ?? '').trim()
         const name = [first, last].filter(Boolean).join(' ').trim()
         const email = String(u?.email ?? '').trim()
-        return { id, name: name || null, email: email || null }
+        const matchedProducts = productMatches?.get(id)
+        return {
+          id,
+          name: name || null,
+          email: email || null,
+          ...(matchedProducts && matchedProducts.length > 0 ? { matchedProducts } : {})
+        }
       })
       .filter((item): item is VendorRecord => item !== null)
       .filter((item) => {
+        const nameHit =
+          normalizedSearch.length > 0 &&
+          ((item.name ?? '').toLowerCase().includes(normalizedSearch) ||
+            (item.email ?? '').toLowerCase().includes(normalizedSearch))
+
+        if (normalizedProduct.length >= 2) {
+          const productHit = (item.matchedProducts?.length ?? 0) > 0
+          const identityHit =
+            (item.name ?? '').toLowerCase().includes(normalizedProduct) ||
+            (item.email ?? '').toLowerCase().includes(normalizedProduct)
+          if (!(productHit || identityHit)) return false
+          if (normalizedSearch.length > 0 && normalizedSearch !== normalizedProduct && !nameHit) return false
+          return true
+        }
+
         if (normalizedSearch.length === 0) return true
-        return (
-          (item.name ?? '').toLowerCase().includes(normalizedSearch) ||
-          (item.email ?? '').toLowerCase().includes(normalizedSearch)
-        )
+        return nameHit
+      })
+      // Les vendeurs dont un produit correspond remontent en premier.
+      .sort((a, b) => {
+        const aHit = (a.matchedProducts?.length ?? 0) > 0 ? 1 : 0
+        const bHit = (b.matchedProducts?.length ?? 0) > 0 ? 1 : 0
+        return bHit - aHit
       })
 
     return NextResponse.json({ data: { items } }, { status: 200 })

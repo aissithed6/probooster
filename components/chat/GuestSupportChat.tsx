@@ -20,6 +20,7 @@ interface VendorItem {
   id: string
   name: string | null
   email: string | null
+  matchedProducts?: string[]
 }
 
 interface CategoryItem {
@@ -69,6 +70,7 @@ export const GuestSupportChat: React.FC = () => {
 
   const [categories, setCategories] = useState<CategoryItem[]>([])
   const [selectedCategoryId, setSelectedCategoryId] = useState<string>(ALL_CATEGORIES)
+  const [productQuery, setProductQuery] = useState('')
   const [vendors, setVendors] = useState<VendorItem[]>([])
   const [isLoadingVendors, setIsLoadingVendors] = useState(false)
   const [selectedVendor, setSelectedVendor] = useState<VendorItem | null>(null)
@@ -137,27 +139,35 @@ export const GuestSupportChat: React.FC = () => {
   // Chargement des vendeurs selon la catégorie (onglet vendeurs)
   useEffect(() => {
     let cancelled = false
-    setIsLoadingVendors(true)
-    ;(async () => {
-      try {
-        const url = new URL('/api/catalog/vendors', window.location.origin)
-        if (selectedCategoryId !== ALL_CATEGORIES) {
-          url.searchParams.set('categoryId', selectedCategoryId)
+    const timer = window.setTimeout(() => {
+      setIsLoadingVendors(true)
+      ;(async () => {
+        try {
+          const url = new URL('/api/catalog/vendors', window.location.origin)
+          if (selectedCategoryId !== ALL_CATEGORIES) {
+            url.searchParams.set('categoryId', selectedCategoryId)
+          }
+          const q = productQuery.trim()
+          if (q.length >= 2) {
+            url.searchParams.set('product', q)
+            url.searchParams.set('search', q)
+          }
+          const res = await fetch(url.toString(), { method: 'GET' })
+          const json = await res.json().catch(() => null)
+          const items = (json?.data?.items ?? []) as VendorItem[]
+          if (!cancelled) setVendors(Array.isArray(items) ? items : [])
+        } catch {
+          if (!cancelled) setVendors([])
+        } finally {
+          if (!cancelled) setIsLoadingVendors(false)
         }
-        const res = await fetch(url.toString(), { method: 'GET' })
-        const json = await res.json().catch(() => null)
-        const items = (json?.data?.items ?? []) as VendorItem[]
-        if (!cancelled) setVendors(Array.isArray(items) ? items : [])
-      } catch {
-        if (!cancelled) setVendors([])
-      } finally {
-        if (!cancelled) setIsLoadingVendors(false)
-      }
-    })()
+      })()
+    }, 250)
     return () => {
       cancelled = true
+      window.clearTimeout(timer)
     }
-  }, [selectedCategoryId])
+  }, [selectedCategoryId, productQuery])
 
   const persistProfile = (name: string, email: string) => {
     try {
@@ -358,6 +368,12 @@ export const GuestSupportChat: React.FC = () => {
                 ))}
               </SelectContent>
             </Select>
+            <Input
+              placeholder="Rechercher un produit (ex. téléphone, robe)..."
+              value={productQuery}
+              onChange={(e) => setProductQuery(e.target.value)}
+              className="h-9 text-sm"
+            />
           </div>
 
           <div className="min-h-0 flex-1 overflow-y-auto p-3">
@@ -384,7 +400,11 @@ export const GuestSupportChat: React.FC = () => {
                     </div>
                     <div className="min-w-0 flex-1">
                       <div className="truncate text-sm font-medium text-gray-900">{v.name || v.email || 'Vendeur'}</div>
-                      {v.email && <div className="truncate text-xs text-gray-500">{v.email}</div>}
+                      {v.matchedProducts && v.matchedProducts.length > 0 ? (
+                        <div className="truncate text-xs text-orange-700">Produits : {v.matchedProducts.join(' · ')}</div>
+                      ) : (
+                        v.email && <div className="truncate text-xs text-gray-500">{v.email}</div>
+                      )}
                     </div>
                     <Lock className="h-4 w-4 shrink-0 text-gray-300" />
                   </button>
