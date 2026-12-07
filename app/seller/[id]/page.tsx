@@ -38,7 +38,7 @@ import {
 } from "lucide-react"
 import { FaWhatsapp, FaFacebook, FaXTwitter, FaInstagram, FaLinkedin, FaTiktok } from 'react-icons/fa6'
 import Image from "next/image"
-import { usePathname, useRouter } from "next/navigation"
+import { useRouter } from "next/navigation"
 import Link from "next/link"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle, CardFooter } from "@/components/ui/card"
@@ -190,9 +190,33 @@ type PublicVendorProfile = {
   createdAt: string
 }
 
+
+type SellerPageSnapshot = {
+  vendorId: string
+  seller: Seller
+  products: Product[]
+}
+
+const sellerPageCache = new Map<string, SellerPageSnapshot>()
+
+function rememberSellerPage(keys: Array<string | null | undefined>, snapshot: SellerPageSnapshot) {
+  for (const key of keys) {
+    const raw = String(key ?? "").trim()
+    if (!raw) continue
+    sellerPageCache.set(raw, snapshot)
+    const slug = toComparableSlug(raw)
+    if (slug) sellerPageCache.set(slug, snapshot)
+  }
+}
+
+function readSellerPage(key: string): SellerPageSnapshot | null {
+  const raw = String(key ?? "").trim()
+  if (!raw) return null
+  return sellerPageCache.get(raw) || sellerPageCache.get(toComparableSlug(raw)) || null
+}
+
 export default function SellerPage({ params }: { params: Promise<{ id: string }> }) {
   const router = useRouter()
-  const pathname = usePathname()
   const { id } = use(params)
   const rawSellerId = String(id ?? '').trim()
   const { addToCart, isInCart } = useCart()
@@ -375,7 +399,6 @@ export default function SellerPage({ params }: { params: Promise<{ id: string }>
   const [isModalOpen, setIsModalOpen] = useState(false)
   const [selectedProductForModal, setSelectedProductForModal] = useState<Product | null>(null)
 
-  const [didReplaceSlug, setDidReplaceSlug] = useState(false)
   const { isOnline } = useVendorPresence(resolvedVendorId)
   const { summary } = useVendorSummary(resolvedVendorId)
   const isSellerOnline = isOnline === true
@@ -391,110 +414,133 @@ export default function SellerPage({ params }: { params: Promise<{ id: string }>
   const ratingValue = typeof summary?.averageRating === 'number' ? summary.averageRating : seller?.rating
   const reviewsValue = typeof summary?.reviewCount === 'number' ? summary.reviewCount : seller?.reviews
 
-  // Charge les données réelles du vendeur + ses produits (fallback sur mock si indisponible)
+  // Ouvre la boutique dès que profil + produits sont là.
+  // Le résumé (notes / chats) et la réécriture d'URL ne bloquent plus l'affichage,
+  // et un second passage (slug) réutilise le cache au lieu de relancer le chargement.
   useEffect(() => {
+    let cancelled = false
+    const incomingId = rawSellerId
+    const cached = readSellerPage(incomingId)
+    if (cached) {
+      setSeller(cached.seller)
+      setProducts(cached.products)
+      setFilteredProducts(cached.products)
+      if (cached.vendorId) setResolvedVendorId(cached.vendorId)
+      setIsLoading(false)
+    } else {
+      const painted = (() => {
+        if (typeof window === "undefined") return false
+        try {
+          const raw = sessionStorage.getItem(`probooster-seller-preview:${incomingId}`)
+          if (!raw) return false
+          const preview = JSON.parse(raw) as Partial<Seller>
+          const name = String(preview?.name ?? "").trim()
+          if (!name) return false
+          const previewSeller: Seller = {
+            id: String(preview.id ?? incomingId),
+            name,
+            avatar: String(preview.avatar ?? "/placeholder-user.jpg"),
+            initials: String(preview.initials ?? buildInitials(name)),
+            rating: Number(preview.rating ?? 0) || 0,
+            reviews: Number(preview.reviews ?? 0) || 0,
+            products: Number(preview.products ?? 0) || 0,
+            sales: Number(preview.sales ?? 0) || 0,
+            isVerified: Boolean(preview.isVerified),
+            isPremium: false,
+            badge: String(preview.badge ?? (preview.isVerified ? "Vérifié" : "Standard")),
+            badgeColor: String(preview.badgeColor ?? (preview.isVerified ? "bg-green-500" : "bg-gray-500")),
+            avatarColor: String(preview.avatarColor ?? "bg-gradient-to-r from-purple-500 to-blue-600"),
+            description: String(preview.description ?? ""),
+            specialties: Array.isArray(preview.specialties) ? preview.specialties : [],
+            responseTime: "",
+            deliveryTime: String(preview.deliveryTime ?? ""),
+            isOnline: false,
+            location: "",
+            phone: "",
+            email: "",
+            joinedDate: "",
+            totalProducts: Number(preview.products ?? 0) || 0,
+            categories: Array.isArray(preview.specialties) ? preview.specialties : []
+          }
+          setSeller(previewSeller)
+          if (UUID_REGEX.test(incomingId)) setResolvedVendorId(incomingId)
+          setIsLoading(false)
+          return true
+        } catch {
+          return false
+        }
+      })()
+      if (!painted) setIsLoading(true)
+    }
+
     const loadSellerData = async () => {
-      setIsLoading(true)
       try {
-        const incomingId = rawSellerId
         const incomingIsUuid = UUID_REGEX.test(incomingId)
         const incomingSlug = toComparableSlug(incomingId)
+        let vendorFromApi: any = null
+        let vendorId = incomingIsUuid ? incomingId : ""
 
-        const [vendorsRes] = await Promise.all([
-          fetch('/api/public/vendors/list', { method: 'GET', cache: 'force-cache' }).catch(() => null as any)
-        ])
-
-        const vendorsJson = vendorsRes ? await vendorsRes.json().catch(() => null) : null
-        const vendors = Array.isArray(vendorsJson?.data) ? vendorsJson.data : []
-
-        const vendorFromApi = incomingIsUuid
-          ? vendors.find((v: any) => String(v?.id ?? '').trim() === incomingId)
-          : vendors.find((v: any) => {
-              const shortCode = toComparableSlug(String(v?.shortCode ?? ''))
-              const nameSlug = toComparableSlug(String(v?.name ?? ''))
-              return (
-                (shortCode && shortCode === incomingSlug) ||
-                (nameSlug && nameSlug === incomingSlug)
-              )
-            })
-
-        // Remplacer l'URL par le slug du NOM (jamais shortCode) pour une URL propre.
-        if (!didReplaceSlug && vendorFromApi) {
-          const nameSlug = toComparableSlug(String(vendorFromApi?.name ?? '').trim())
-          const fallbackSlug = toComparableSlug(String(vendorFromApi?.shortCode ?? '').trim())
-          const preferred = nameSlug || fallbackSlug
-
-          const currentPath = typeof pathname === 'string' ? pathname : ''
-
-          // Cas 1) URL en UUID -> replace
-          if (incomingIsUuid && preferred && currentPath.endsWith(`/seller/${incomingId}`)) {
-            router.replace(`/seller/${preferred}`)
-            setDidReplaceSlug(true)
-          }
-
-          // Cas 2) URL en shortCode/slug différent -> replace vers slug du nom
-          if (!incomingIsUuid && preferred && incomingSlug && incomingSlug !== preferred && currentPath.endsWith(`/seller/${incomingId}`)) {
-            router.replace(`/seller/${preferred}`)
-            setDidReplaceSlug(true)
-          }
+        if (!incomingIsUuid) {
+          const vendorsRes = await fetch("/api/public/vendors/list", { method: "GET", cache: "force-cache" }).catch(() => null as any)
+          const vendorsJson = vendorsRes ? await vendorsRes.json().catch(() => null) : null
+          const vendors = Array.isArray(vendorsJson?.data) ? vendorsJson.data : []
+          vendorFromApi = vendors.find((v: any) => {
+            const shortCode = toComparableSlug(String(v?.shortCode ?? ""))
+            const nameSlug = toComparableSlug(String(v?.name ?? ""))
+            return (shortCode && shortCode === incomingSlug) || (nameSlug && nameSlug === incomingSlug)
+          })
+          vendorId = String(vendorFromApi?.id ?? "").trim()
         }
 
-        const vendorId = String(vendorFromApi?.id ?? '').trim() || (incomingIsUuid ? incomingId : '')
-        if (vendorId && vendorId !== resolvedVendorId) {
-          setResolvedVendorId(vendorId)
-        }
+        if (cancelled) return
+        if (vendorId) setResolvedVendorId(vendorId)
 
-        const [productsRes2, profileRes, categoriesRes, summaryRes] = await Promise.all([
+        const [productsRes2, profileRes, categoriesRes] = await Promise.all([
           vendorId
-            ? fetch(`/api/public/products/by-vendor?vendorId=${encodeURIComponent(vendorId)}&limit=96`, { method: 'GET' }).catch(() => null as any)
+            ? fetch(`/api/public/products/by-vendor?vendorId=${encodeURIComponent(vendorId)}&limit=96`, { method: "GET" }).catch(() => null as any)
             : Promise.resolve(null as any),
           vendorId
-            ? fetch(`/api/public/vendors/profile?vendorId=${encodeURIComponent(vendorId)}`, { method: 'GET' }).catch(() => null as any)
-            : Promise.resolve(null as any)
-          ,
-          fetch('/api/catalog/categories', { method: 'GET', cache: 'no-store' }).catch(() => null as any),
-          vendorId
-            ? fetch(`/api/public/vendors/summary?vendorId=${encodeURIComponent(vendorId)}`, { method: 'GET' }).catch(() => null as any)
-            : Promise.resolve(null as any)
+            ? fetch(`/api/public/vendors/profile?vendorId=${encodeURIComponent(vendorId)}`, { method: "GET" }).catch(() => null as any)
+            : Promise.resolve(null as any),
+          fetch("/api/catalog/categories", { method: "GET", cache: "force-cache" }).catch(() => null as any)
         ])
+
+        if (cancelled) return
 
         const productsJson = productsRes2 ? await productsRes2.json().catch(() => null) : null
         const items = Array.isArray(productsJson?.data?.items) ? productsJson.data.items : []
 
         const profileJson = profileRes ? await profileRes.json().catch(() => null) : null
-        const profile: PublicVendorProfile | null = profileJson?.data && typeof profileJson.data === 'object' ? (profileJson.data as PublicVendorProfile) : null
+        const profile: PublicVendorProfile | null = profileJson?.data && typeof profileJson.data === "object" ? (profileJson.data as PublicVendorProfile) : null
 
         const categoriesJson = categoriesRes ? await categoriesRes.json().catch(() => null) : null
         const categoryRows = Array.isArray(categoriesJson?.data?.items) ? categoriesJson.data.items : []
         const categoryNameById = new Map<string, string>()
         for (const row of categoryRows) {
-          const cid = String((row as any)?.id ?? '').trim()
-          const cname = String((row as any)?.name ?? '').trim()
+          const cid = String((row as any)?.id ?? "").trim()
+          const cname = String((row as any)?.name ?? "").trim()
           if (cid && cname) categoryNameById.set(cid, cname)
         }
 
-        const summaryJson = summaryRes ? await summaryRes.json().catch(() => null) : null
-        const isVendorVerified = Boolean(summaryJson?.data?.isVerified)
-
-        const sellerName = String(profile?.name ?? vendorFromApi?.name ?? '').trim() || "Vendeur"
-        const sellerAvatar = String(profile?.avatar ?? vendorFromApi?.avatar ?? '').trim() || "/placeholder-user.jpg"
-        const sellerCreatedAt = String(profile?.createdAt ?? (typeof (vendorFromApi as any)?.createdAt === 'string' ? String((vendorFromApi as any).createdAt).trim() : '')).trim()
+        const sellerName = String(profile?.name ?? vendorFromApi?.name ?? "").trim() || "Vendeur"
+        const sellerAvatar = String(profile?.avatar ?? vendorFromApi?.avatar ?? "").trim() || "/placeholder-user.jpg"
+        const sellerCreatedAt = String(profile?.createdAt ?? (typeof (vendorFromApi as any)?.createdAt === "string" ? String((vendorFromApi as any).createdAt).trim() : "")).trim()
         const memberMeta = buildMemberSinceLabel(sellerCreatedAt || null)
 
         const nextProducts: Product[] = items.map((p: any) => {
           const categoryIds = Array.isArray(p?.categoryIds) ? p.categoryIds : Array.isArray(p?.category_ids) ? p.category_ids : []
-          const normalizedCategoryIds = categoryIds.map((v: any) => String(v ?? '').trim()).filter(Boolean)
+          const normalizedCategoryIds = categoryIds.map((v: any) => String(v ?? "").trim()).filter(Boolean)
           const categoryName = (() => {
             for (const id of normalizedCategoryIds) {
               const name = categoryNameById.get(id)
               if (name) return name
             }
-            return 'Produit'
+            return "Produit"
           })()
 
           return {
-            id: String(p?.id ?? ''),
-            name: String(p?.name ?? 'Produit'),
+            id: String(p?.id ?? ""),
+            name: String(p?.name ?? "Produit"),
             price: (() => {
               const raw = Number(p?.price ?? NaN)
               const original = Number(p?.originalPrice ?? NaN)
@@ -504,19 +550,19 @@ export default function SellerPage({ params }: { params: Promise<{ id: string }>
             })(),
             originalPrice: Number.isFinite(Number(p?.originalPrice)) ? Number(p.originalPrice) : undefined,
             salePrice: p?.salePrice === null || p?.salePrice === undefined ? null : (Number.isFinite(Number(p?.salePrice)) ? Number(p.salePrice) : null),
-            image: String(p?.image ?? '/placeholder.svg'),
+            image: String(p?.image ?? "/placeholder.svg"),
             category: categoryName,
             rating: Number.isFinite(Number(p?.averageRating)) ? Math.max(0, Number(p.averageRating)) : 0,
             reviews: Number.isFinite(Number(p?.reviewCount)) ? Math.max(0, Math.floor(Number(p.reviewCount))) : 0,
             inStock: Boolean(p?.inStock ?? true),
             stockCount: Number.isFinite(Number(p?.stockCount)) ? Number(p.stockCount) : undefined,
-            createdAt: typeof p?.createdAt === 'string' ? String(p.createdAt).trim() : undefined,
+            createdAt: typeof p?.createdAt === "string" ? String(p.createdAt).trim() : undefined,
             totalSales: Number.isFinite(Number(p?.totalSales)) ? Math.max(0, Number(p.totalSales)) : undefined,
             shareCount: Number.isFinite(Number(p?.shareCount)) ? Math.max(0, Math.floor(Number(p.shareCount))) : undefined,
             vendorId: String(p?.vendorId ?? vendorId),
             discount: Number(p?.discount ?? 0) || 0,
             isNew: (() => {
-              const iso = typeof p?.createdAt === 'string' ? String(p.createdAt).trim() : ''
+              const iso = typeof p?.createdAt === "string" ? String(p.createdAt).trim() : ""
               const d = iso ? new Date(iso) : null
               if (!d || Number.isNaN(d.getTime())) return false
               const days = (Date.now() - d.getTime()) / 86400000
@@ -527,7 +573,7 @@ export default function SellerPage({ params }: { params: Promise<{ id: string }>
               if (!Number.isFinite(sales)) return false
               return sales >= 10
             })(),
-            description: '',
+            description: "",
             specifications: {}
           }
         })
@@ -535,44 +581,102 @@ export default function SellerPage({ params }: { params: Promise<{ id: string }>
         const nextCategories = Array.from(new Set(nextProducts.map((p) => p.category).filter(Boolean))).sort((a, b) => a.localeCompare(b))
 
         const nextSeller: Seller = {
-          id: vendorId || String(id ?? '').trim(),
+          id: vendorId || String(id ?? "").trim(),
           name: sellerName,
           avatar: sellerAvatar,
           initials: buildInitials(sellerName),
           rating: 0,
           reviews: 0,
           products: items.length,
-          sales: 0,
-          isVerified: isVendorVerified,
+          sales: nextProducts.reduce((acc, product) => acc + Number(product.totalSales ?? 0), 0),
+          isVerified: false,
           isPremium: false,
-          badge: isVendorVerified ? "Vérifié" : "Standard",
-          badgeColor: isVendorVerified ? "bg-green-500" : "bg-gray-500",
+          badge: "Standard",
+          badgeColor: "bg-gray-500",
           avatarColor: "bg-gradient-to-r from-purple-500 to-blue-600",
-          description: String(profile?.description ?? '').trim(),
+          description: String(profile?.description ?? "").trim(),
           specialties: Array.isArray(profile?.specialties) ? profile!.specialties : [],
           responseTime: "",
-          deliveryTime: String(profile?.deliveryTime ?? '').trim(),
+          deliveryTime: String(profile?.deliveryTime ?? "").trim(),
           isOnline: false,
-          location: String(profile?.location ?? '').trim(),
-          phone: String(profile?.phone ?? '').trim(),
-          email: String(profile?.email ?? '').trim(),
+          location: String(profile?.location ?? "").trim(),
+          phone: String(profile?.phone ?? "").trim(),
+          email: String(profile?.email ?? "").trim(),
           joinedDate: memberMeta.memberSince || "",
           totalProducts: items.length,
           categories: nextCategories
         }
 
+        const snapshot = { vendorId, seller: nextSeller, products: nextProducts }
+        rememberSellerPage([vendorId, incomingId, sellerName, nextSeller.id], snapshot)
+
+        if (cancelled) return
         setSeller(nextSeller)
         setProducts(nextProducts)
         setFilteredProducts(nextProducts)
+
+        if (incomingIsUuid && vendorId) {
+          void (async () => {
+            const vendorsRes = await fetch("/api/public/vendors/list", { method: "GET", cache: "force-cache" }).catch(() => null as any)
+            const vendorsJson = vendorsRes ? await vendorsRes.json().catch(() => null) : null
+            const vendors = Array.isArray(vendorsJson?.data) ? vendorsJson.data : []
+            const match = vendors.find((v: any) => String(v?.id ?? "").trim() === vendorId)
+            const preferred = toComparableSlug(String(match?.name ?? "").trim()) || toComparableSlug(String(match?.shortCode ?? "").trim())
+            if (!preferred || typeof window === "undefined") return
+            rememberSellerPage([preferred], snapshot)
+            const nextPath = `/seller/${preferred}`
+            if (window.location.pathname !== nextPath) {
+              window.history.replaceState(window.history.state, "", nextPath)
+            }
+          })()
+        }
       } catch (error) {
         console.error("Erreur lors du chargement des données:", error)
       } finally {
-        setIsLoading(false)
+        if (!cancelled) setIsLoading(false)
       }
     }
-    
-    loadSellerData()
-  }, [rawSellerId, resolvedVendorId, didReplaceSlug, pathname, router])
+
+    void loadSellerData()
+    return () => {
+      cancelled = true
+    }
+  }, [rawSellerId, id])
+
+  useEffect(() => {
+    if (!summary) return
+    setSeller((prev) => {
+      if (!prev) return prev
+      const verified = Boolean(summary.isVerified)
+      const secs = summary.avgResponseSeconds
+      const responseTime = typeof secs !== "number"
+        ? prev.responseTime
+        : (() => {
+            const minutes = Math.max(1, Math.round(secs / 60))
+            if (minutes < 60) return `~${minutes} min`
+            return `~${Math.round(minutes / 60)} h`
+          })()
+      const rating = typeof summary.averageRating === "number" ? summary.averageRating : prev.rating
+      const reviews = typeof summary.reviewCount === "number" ? summary.reviewCount : prev.reviews
+      if (
+        prev.isVerified === verified &&
+        prev.rating === rating &&
+        prev.reviews === reviews &&
+        prev.responseTime === responseTime
+      ) {
+        return prev
+      }
+      return {
+        ...prev,
+        isVerified: verified,
+        badge: verified ? "Vérifié" : "Standard",
+        badgeColor: verified ? "bg-green-500" : "bg-gray-500",
+        rating,
+        reviews,
+        responseTime
+      }
+    })
+  }, [summary])
 
   useEffect(() => {
     if (recordedAutomationVendorViewRef.current) return

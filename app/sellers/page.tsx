@@ -20,6 +20,7 @@ import {
   Zap
 } from "lucide-react"
 import Image from "next/image"
+import Link from "next/link"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
 import { Input } from "@/components/ui/input"
@@ -30,16 +31,8 @@ import AutoScrollRail from "@/components/ui/auto-scroll-rail"
 // Import supprimé - remplacé par le nouveau système de chat global
 import { useRouter } from "next/navigation"
 import { useVendorPresence } from "@/lib/hooks/use-vendor-presence"
-import { useVendorSummary } from "@/lib/hooks/use-vendor-summary"
 
 const UUID_REGEX = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i
-
-type PublicVendor = {
-  id: string
-  name: string
-  avatar: string
-  role: string
-}
 
 /**
  * Construit des initiales à partir d'un nom.
@@ -122,9 +115,11 @@ function FeaturedSellerCard({
               >
                 {seller.name}
               </h3>
-              <Badge className={`shrink-0 text-white text-xs font-semibold ${seller.badgeColor} animate-pulse shadow-lg px-2 py-1`}>
+            {seller.badge ? (
+              <Badge className={`shrink-0 text-white text-xs font-semibold ${seller.badgeColor} shadow-lg px-2 py-1`}>
                 {seller.badge}
               </Badge>
+            ) : null}
             </div>
             <p className="text-sm text-gray-600 font-medium break-words">{seller.category}</p>
             <p className="text-xs text-gray-500 mt-1 break-words">{seller.description}</p>
@@ -160,25 +155,26 @@ function FeaturedSellerCard({
         {/* Enhanced Stats Grid */}
         <div className="grid grid-cols-2 gap-2 sm:gap-4">
           <div className="rounded-xl border border-blue-200 bg-gradient-to-br from-blue-50 to-purple-50 p-3 text-center transition-all duration-300 hover:shadow-md sm:p-4">
-            <div className="mb-1 text-xl font-bold text-blue-600 sm:text-2xl">{seller.products}+</div>
+            <div className="mb-1 text-xl font-bold text-blue-600 sm:text-2xl">{Number(seller.products ?? 0).toLocaleString('fr-FR')}</div>
             <div className="text-xs text-gray-600 font-medium">Produits</div>
             <div className="w-8 h-1 bg-blue-200 rounded-full mx-auto mt-2"></div>
           </div>
           <div className="rounded-xl border border-green-200 bg-gradient-to-br from-green-50 to-emerald-50 p-3 text-center transition-all duration-300 hover:shadow-md sm:p-4">
-            <div className="mb-1 text-xl font-bold text-green-600 sm:text-2xl">{Number(seller.sales ?? 0).toLocaleString()}</div>
+            <div className="mb-1 text-xl font-bold text-green-600 sm:text-2xl">{Number(seller.sales ?? 0).toLocaleString('fr-FR')}</div>
             <div className="text-xs text-gray-600 font-medium">Ventes</div>
             <div className="w-8 h-1 bg-green-200 rounded-full mx-auto mt-2"></div>
           </div>
         </div>
 
         {/* Specialties with Enhanced Design */}
+        {specialties.length > 0 && (
         <div className="space-y-3">
           <h4 className="text-sm font-semibold text-gray-700 flex items-center">
             <Award className="h-4 w-4 mr-2 text-[#ff6600]" />
             Spécialités
           </h4>
           <div className="flex flex-wrap gap-2">
-            {seller.specialties.map((specialty: string, idx: number) => (
+            {specialties.map((specialty: string, idx: number) => (
               <Badge
                 key={idx}
                 variant="outline"
@@ -189,6 +185,7 @@ function FeaturedSellerCard({
             ))}
           </div>
         </div>
+        )}
 
         {/* Response and Delivery Time with Enhanced Design */}
         <div className="grid grid-cols-2 gap-2 rounded-xl border border-gray-200 bg-gradient-to-r from-gray-50 to-blue-50 p-3 sm:gap-4 sm:p-4">
@@ -207,7 +204,7 @@ function FeaturedSellerCard({
             </div>
             <div className="min-w-0">
               <div className="text-xs text-gray-500">Livraison</div>
-              <div className="break-words text-xs font-semibold text-gray-700 sm:text-sm">{seller.deliveryTime}</div>
+              <div className="break-words text-xs font-semibold text-gray-700 sm:text-sm">{seller.deliveryTime || '—'}</div>
             </div>
           </div>
         </div>
@@ -224,12 +221,14 @@ function FeaturedSellerCard({
             Chat
           </Button>
           <Button
+            asChild
             size="sm"
-            onClick={() => onViewProducts(seller)}
             className="min-w-0 flex-1 bg-gradient-to-r from-[#ff6600] to-orange-500 px-2 text-xs font-medium text-white shadow-lg transition-all duration-300 hover:from-orange-600 hover:to-[#ff6600] sm:px-4 sm:text-sm"
           >
-            Voir
-            <ArrowRight className="ml-1 h-4 w-4 shrink-0 transition-transform duration-300 group-hover:translate-x-1 sm:ml-2" />
+            <Link href={`/seller/${encodeURIComponent(String(seller.id))}`} prefetch>
+              Voir
+              <ArrowRight className="ml-1 h-4 w-4 shrink-0 transition-transform duration-300 group-hover:translate-x-1 sm:ml-2" />
+            </Link>
           </Button>
         </div>
       </CardContent>
@@ -237,195 +236,110 @@ function FeaturedSellerCard({
   )
 }
 
+const AVATAR_COLORS = [
+  "bg-purple-500",
+  "bg-pink-500",
+  "bg-blue-500",
+  "bg-green-500",
+  "bg-orange-500",
+  "bg-red-500"
+]
+
+function avatarColorFor(id: string): string {
+  let hash = 0
+  for (let i = 0; i < id.length; i += 1) hash = (hash + id.charCodeAt(i)) % AVATAR_COLORS.length
+  return AVATAR_COLORS[hash]
+}
+
+function formatHours(hours: number): string {
+  if (hours < 1) return `${Math.max(1, Math.round(hours * 60))} min`
+  if (hours >= 48 && Math.abs(hours / 24 - Math.round(hours / 24)) < 0.05) {
+    return `${Math.round(hours / 24)} j`
+  }
+  const rounded = hours >= 10 ? Math.round(hours) : Math.round(hours * 10) / 10
+  return `${String(rounded).replace(".", ",")}h`
+}
+
+type DirectorySeller = {
+  id: string
+  name: string
+  slug: string
+  initials: string
+  avatar: string
+  category: string
+  description: string
+  specialties: string[]
+  products: number
+  sales: number
+  rating: number
+  reviews: number
+  isVerified: boolean
+  badge: string
+  badgeColor: string
+  avatarColor: string
+  responseTime: string
+  deliveryTime: string
+  deliveryHours: number | null
+}
+
 export default function SellersPage() {
   const router = useRouter()
   const [searchQuery, setSearchQuery] = useState("")
   const [selectedCategory, setSelectedCategory] = useState("all")
-  const [isChatOpen, setIsChatOpen] = useState(false)
-  const [selectedSeller, setSelectedSeller] = useState<any>(null)
-
-  const stats = [
-    {
-      icon: Users,
-      value: "1,250+",
-      label: "Vendeurs actifs",
-      color: "from-purple-500 to-blue-600",
-      delay: "0s"
-    },
-    {
-      icon: ShoppingBag,
-      value: "15,000+",
-      label: "Produits disponibles",
-      color: "from-pink-500 to-red-600",
-      delay: "0.2s"
-    },
-    {
-      icon: Star,
-      value: "4.8/5",
-      label: "Note moyenne",
-      color: "from-blue-500 to-cyan-600",
-      delay: "0.4s"
-    },
-    {
-      icon: Truck,
-      value: "24h",
-      label: "Livraison moyenne",
-      color: "from-orange-500 to-yellow-600",
-      delay: "0.6s"
-    }
-  ]
-
-  const featuredSellers = [
-    {
-      id: 1,
-      name: "TechStore Pro",
-      initials: "TS",
-      category: "Électronique & High-Tech",
-      avatar: "/placeholder-user.jpg",
-      rating: 4.9,
-      reviews: 342,
-      products: 250,
-      sales: 2150,
-      isVerified: true,
-      isPremium: false,
-      badge: "Vérifié",
-      badgeColor: "bg-green-500",
-      avatarColor: "bg-purple-500",
-      description: "Spécialiste en produits technologiques de pointe",
-      specialties: ["Smartphones", "Ordinateurs", "Accessoires"],
-      responseTime: "2h",
-      deliveryTime: "24h",
-      isOnline: true
-    },
-    {
-      id: 2,
-      name: "Fashion Boutique",
-      initials: "FB",
-      category: "Mode & Accessoires",
-      avatar: "/placeholder-user.jpg",
-      rating: 4.7,
-      reviews: 189,
-      products: 180,
-      sales: 1420,
-      isVerified: true,
-      isPremium: false,
-      badge: "Vérifié",
-      badgeColor: "bg-green-500",
-      avatarColor: "bg-pink-500",
-      description: "Boutique de mode tendance et accessoires élégants",
-      specialties: ["Vêtements", "Chaussures", "Accessoires"],
-      responseTime: "1h",
-      deliveryTime: "48h",
-      isOnline: true
-    },
-    {
-      id: 3,
-      name: "GameZone Electronics",
-      initials: "GZ",
-      category: "Gaming & Ordinateurs",
-      avatar: "/placeholder-user.jpg",
-      rating: 4.8,
-      reviews: 276,
-      products: 95,
-      sales: 890,
-      isVerified: false,
-      isPremium: true,
-      badge: "Premium",
-      badgeColor: "bg-yellow-500",
-      avatarColor: "bg-blue-400",
-      description: "Expert en gaming et équipements informatiques",
-      specialties: ["Gaming", "Ordinateurs", "Accessoires"],
-      responseTime: "3h",
-      deliveryTime: "72h",
-      isOnline: false
-    },
-    {
-      id: 4,
-      name: "Home & Living Pro",
-      initials: "HL",
-      category: "Maison & Jardin",
-      avatar: "/placeholder-user.jpg",
-      rating: 4.6,
-      reviews: 156,
-      products: 320,
-      sales: 980,
-      isVerified: true,
-      isPremium: false,
-      badge: "Vérifié",
-      badgeColor: "bg-green-500",
-      avatarColor: "bg-green-500",
-      description: "Tout pour votre maison et votre jardin",
-      specialties: ["Meubles", "Décoration", "Jardinage"],
-      responseTime: "4h",
-      deliveryTime: "48h",
-      isOnline: true
-    },
-    {
-      id: 5,
-      name: "Sports Elite",
-      initials: "SE",
-      category: "Sports & Loisirs",
-      avatar: "/placeholder-user.jpg",
-      rating: 4.9,
-      reviews: 203,
-      products: 145,
-      sales: 1250,
-      isVerified: true,
-      isPremium: true,
-      badge: "Premium",
-      badgeColor: "bg-yellow-500",
-      avatarColor: "bg-red-500",
-      description: "Équipements sportifs de haute qualité",
-      specialties: ["Fitness", "Running", "Outdoor"],
-      responseTime: "1h",
-      deliveryTime: "24h",
-      isOnline: true
-    },
-    {
-      id: 6,
-      name: "Beauty & Care",
-      initials: "BC",
-      category: "Beauté & Soins",
-      avatar: "/placeholder-user.jpg",
-      rating: 4.7,
-      reviews: 178,
-      products: 210,
-      sales: 890,
-      isVerified: true,
-      isPremium: false,
-      badge: "Vérifié",
-      badgeColor: "bg-green-500",
-      avatarColor: "bg-purple-400",
-      description: "Produits de beauté et soins personnels",
-      specialties: ["Cosmétiques", "Soins", "Parfums"],
-      responseTime: "2h",
-      deliveryTime: "48h",
-      isOnline: false
-    }
-  ]
-
-  const [apiVendors, setApiVendors] = useState<PublicVendor[]>([])
+  const [directorySellers, setDirectorySellers] = useState<DirectorySeller[]>([])
+  const [isDirectoryLoading, setIsDirectoryLoading] = useState(true)
+  const [directoryError, setDirectoryError] = useState("")
 
   useEffect(() => {
     let cancelled = false
 
     ;(async () => {
       try {
-        const res = await fetch('/api/public/vendors/list', { method: 'GET' })
+        const res = await fetch("/api/public/vendors/directory", { method: "GET", cache: "no-store" })
         const json = await res.json().catch(() => null)
-        const raw = Array.isArray(json?.data) ? json.data : []
-        const parsed = raw
-          .map((v: any) => ({
-            id: String(v?.id ?? '').trim(),
-            name: String(v?.name ?? '').trim(),
-            avatar: String(v?.avatar ?? '').trim(),
-            role: String(v?.role ?? '').trim()
-          }))
-          .filter((v: PublicVendor) => UUID_REGEX.test(v.id))
+        const raw = Array.isArray(json?.data?.vendors) ? json.data.vendors : []
+        const parsed: DirectorySeller[] = raw
+          .map((v: any) => {
+            const id = String(v?.id ?? "").trim()
+            if (!UUID_REGEX.test(id)) return null
+            const name = String(v?.name ?? "").trim() || "Boutique"
+            const isVerified = Boolean(v?.isVerified)
+            const deliveryHoursRaw = Number(v?.deliveryHours)
+            return {
+              id,
+              name,
+              slug: String(v?.slug ?? "").trim() || id,
+              initials: buildInitials(name),
+              avatar: String(v?.avatar ?? "").trim() || "/placeholder-user.jpg",
+              category: String(v?.category ?? "").trim() || "Boutique",
+              description: String(v?.description ?? "").trim() || "Boutique partenaire Probooster",
+              specialties: Array.isArray(v?.specialties) ? v.specialties.map((s: any) => String(s ?? "").trim()).filter(Boolean) : [],
+              products: Number.isFinite(Number(v?.products)) ? Math.max(0, Number(v.products)) : 0,
+              sales: Number.isFinite(Number(v?.sales)) ? Math.max(0, Number(v.sales)) : 0,
+              rating: Number.isFinite(Number(v?.rating)) ? Math.max(0, Number(v.rating)) : 0,
+              reviews: Number.isFinite(Number(v?.reviews)) ? Math.max(0, Math.floor(Number(v.reviews))) : 0,
+              isVerified,
+              badge: isVerified ? "Vérifié" : "",
+              badgeColor: isVerified ? "bg-green-500" : "bg-gray-500",
+              avatarColor: avatarColorFor(id),
+              responseTime: "",
+              deliveryTime: String(v?.deliveryTime ?? "").trim(),
+              deliveryHours: Number.isFinite(deliveryHoursRaw) && deliveryHoursRaw > 0 ? deliveryHoursRaw : null
+            }
+          })
+          .filter(Boolean) as DirectorySeller[]
 
-        if (!cancelled) setApiVendors(parsed)
+        if (!cancelled) {
+          setDirectorySellers(parsed)
+          setDirectoryError(res.ok ? "" : "Impossible de charger les vendeurs.")
+        }
       } catch {
-        if (!cancelled) setApiVendors([])
+        if (!cancelled) {
+          setDirectorySellers([])
+          setDirectoryError("Impossible de charger les vendeurs.")
+        }
+      } finally {
+        if (!cancelled) setIsDirectoryLoading(false)
       }
     })()
 
@@ -434,37 +348,122 @@ export default function SellersPage() {
     }
   }, [])
 
-  const sellersForUi = useMemo(() => {
-    if (!apiVendors.length) return featuredSellers
+  const categoryOptions = useMemo(() => {
+    const set = new Set<string>()
+    for (const seller of directorySellers) {
+      if (seller.category && seller.category !== "Boutique") set.add(seller.category)
+      for (const specialty of seller.specialties) set.add(specialty)
+    }
+    return Array.from(set).sort((a, b) => a.localeCompare(b, "fr"))
+  }, [directorySellers])
 
-    return featuredSellers.map((s: any, idx: number) => {
-      const v = apiVendors[idx]
-      if (!v) return s
-
-      return {
-        ...s,
-        id: v.id,
-        name: v.name || s.name,
-        avatar: v.avatar || s.avatar,
-        initials: buildInitials(v.name || s.name)
-      }
+  const filteredSellers = useMemo(() => {
+    const query = searchQuery.trim().toLowerCase()
+    return directorySellers.filter((seller) => {
+      const haystack = [seller.name, seller.category, seller.description, ...seller.specialties].join(" ").toLowerCase()
+      const matchesSearch = !query || haystack.includes(query)
+      const matchesCategory =
+        selectedCategory === "all" ||
+        seller.category === selectedCategory ||
+        seller.specialties.includes(selectedCategory)
+      return matchesSearch && matchesCategory
     })
-  }, [apiVendors, featuredSellers])
+  }, [directorySellers, searchQuery, selectedCategory])
 
-  const filteredSellers = sellersForUi.filter((seller: any) => {
-    const matchesSearch = seller.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
-                         seller.category.toLowerCase().includes(searchQuery.toLowerCase())
-    const matchesCategory = selectedCategory === "all" || seller.category.includes(selectedCategory)
-    return matchesSearch && matchesCategory
-  })
+  const stats = useMemo(() => {
+    const vendorsCount = filteredSellers.length
+    const productsCount = filteredSellers.reduce((acc, seller) => acc + seller.products, 0)
+    const reviewCount = filteredSellers.reduce((acc, seller) => acc + seller.reviews, 0)
+    const weighted = filteredSellers.reduce((acc, seller) => acc + seller.rating * seller.reviews, 0)
+    const avgRating = reviewCount > 0
+      ? weighted / reviewCount
+      : vendorsCount > 0
+        ? filteredSellers.reduce((acc, seller) => acc + seller.rating, 0) / vendorsCount
+        : null
+    const deliveries = filteredSellers
+      .map((seller) => seller.deliveryHours)
+      .filter((hours): hours is number => typeof hours === "number" && hours > 0)
+    const avgDelivery = deliveries.length > 0 ? deliveries.reduce((acc, hours) => acc + hours, 0) / deliveries.length : null
+
+    return [
+      {
+        icon: Users,
+        value: isDirectoryLoading ? "…" : vendorsCount.toLocaleString("fr-FR"),
+        label: "Vendeurs actifs",
+        color: "from-purple-500 to-blue-600",
+        delay: "0s"
+      },
+      {
+        icon: ShoppingBag,
+        value: isDirectoryLoading ? "…" : productsCount.toLocaleString("fr-FR"),
+        label: "Produits disponibles",
+        color: "from-pink-500 to-red-600",
+        delay: "0.2s"
+      },
+      {
+        icon: Star,
+        value: isDirectoryLoading ? "…" : avgRating === null ? "—" : `${avgRating.toFixed(1)}/5`,
+        label: "Note moyenne",
+        color: "from-blue-500 to-cyan-600",
+        delay: "0.4s"
+      },
+      {
+        icon: Truck,
+        value: isDirectoryLoading ? "…" : avgDelivery === null ? "—" : formatHours(avgDelivery),
+        label: "Livraison moyenne",
+        color: "from-orange-500 to-yellow-600",
+        delay: "0.6s"
+      }
+    ]
+  }, [filteredSellers, isDirectoryLoading])
+
+  useEffect(() => {
+    for (const seller of directorySellers) {
+      router.prefetch(`/seller/${seller.id}`)
+      try {
+        sessionStorage.setItem(
+          `probooster-seller-preview:${seller.id}`,
+          JSON.stringify({
+            id: seller.id,
+            name: seller.name,
+            avatar: seller.avatar,
+            initials: seller.initials,
+            category: seller.category,
+            description: seller.description,
+            specialties: seller.specialties,
+            products: seller.products,
+            sales: seller.sales,
+            rating: seller.rating,
+            reviews: seller.reviews,
+            isVerified: seller.isVerified,
+            badge: seller.badge,
+            badgeColor: seller.badgeColor,
+            avatarColor: seller.avatarColor,
+            deliveryTime: seller.deliveryTime
+          })
+        )
+      } catch {
+        // navigation reste possible sans aperçu
+      }
+    }
+  }, [directorySellers, router])
 
   const handleViewProducts = (seller: any) => {
-    router.push(`/seller/${seller.id}`)
+    const sellerId = String(seller?.id ?? "").trim()
+    if (!sellerId) return
+    router.push(`/seller/${sellerId}`)
   }
 
   const handleOpenChat = (seller: any) => {
-    setSelectedSeller(seller)
-    setIsChatOpen(true)
+    const sellerId = String(seller?.id ?? "").trim()
+    if (!sellerId || typeof window === "undefined") return
+    window.dispatchEvent(new CustomEvent("openGlobalChat", {
+      detail: {
+        sellerId,
+        sellerName: String(seller?.name ?? "").trim() || "Vendeur",
+        sellerAvatar: String(seller?.avatar ?? "").trim() || undefined
+      }
+    }))
   }
 
   return (
@@ -534,16 +533,20 @@ export default function SellersPage() {
               </SelectTrigger>
               <SelectContent>
                 <SelectItem value="all">Toutes les catégories</SelectItem>
-                <SelectItem value="Électronique">Électronique & High-Tech</SelectItem>
-                <SelectItem value="Mode">Mode & Accessoires</SelectItem>
-                <SelectItem value="Gaming">Gaming & Ordinateurs</SelectItem>
-                <SelectItem value="Maison">Maison & Jardin</SelectItem>
-                <SelectItem value="Sports">Sports & Loisirs</SelectItem>
-                <SelectItem value="Beauté">Beauté & Soins</SelectItem>
+                {categoryOptions.map((category) => (
+                  <SelectItem key={category} value={category}>{category}</SelectItem>
+                ))}
               </SelectContent>
             </Select>
 
-            <Button variant="outline" className="border-2 hover:border-[#ff6600] transition-all duration-300">
+            <Button
+              variant="outline"
+              className="border-2 hover:border-[#ff6600] transition-all duration-300"
+              onClick={() => {
+                setSearchQuery("")
+                setSelectedCategory("all")
+              }}
+            >
               <Filter className="h-4 w-4 mr-2" />
               Filtres
             </Button>
@@ -565,6 +568,15 @@ export default function SellersPage() {
             className="auto-scroll-rail--visible-scrollbar grid grid-cols-1 gap-6 animate-fade-in-up animation-delay-1200 md:grid-cols-2 md:gap-8 lg:grid-cols-3"
             itemClassName="auto-scroll-rail-item--seller"
           >
+            {isDirectoryLoading && (
+              <p className="col-span-full py-10 text-center text-sm text-gray-500">Chargement des vendeurs…</p>
+            )}
+            {!isDirectoryLoading && directoryError && (
+              <p className="col-span-full py-6 text-center text-sm text-red-600">{directoryError}</p>
+            )}
+            {!isDirectoryLoading && !directoryError && filteredSellers.length === 0 && (
+              <p className="col-span-full py-10 text-center text-sm text-gray-500">Aucun vendeur ne correspond à cette recherche.</p>
+            )}
             {filteredSellers.map((seller: any, index: number) => (
               <FeaturedSellerCard
                 key={String(seller?.id ?? index)}
@@ -581,6 +593,10 @@ export default function SellersPage() {
         <div className="text-center animate-fade-in-up animation-delay-1400">
           <Button 
             size="lg" 
+            onClick={() => {
+              setSearchQuery("")
+              setSelectedCategory("all")
+            }}
             className="bg-gradient-to-r from-purple-500 to-blue-600 hover:from-purple-600 hover:to-blue-700 text-white px-8 py-4 text-lg group relative overflow-hidden transition-all duration-300 hover:scale-105 hover:shadow-xl"
           >
             <Users className="h-5 w-5 mr-2 group-hover:scale-110 transition-transform duration-300" />
@@ -589,25 +605,6 @@ export default function SellersPage() {
           </Button>
         </div>
       </div>
-
-      {/* Widget de chat */}
-      {selectedSeller && (
-        <ChatWidget
-          isOpen={isChatOpen}
-          onClose={() => setIsChatOpen(false)}
-          seller={{
-            name: selectedSeller.name,
-            avatar: selectedSeller.avatar,
-            rating: selectedSeller.rating,
-            totalSales: selectedSeller.sales,
-            responseTime: selectedSeller.responseTime,
-            location: "Abidjan, Côte d'Ivoire",
-            phone: "+225 0123456789",
-            email: "contact@vendeur.com",
-            isOnline: selectedSeller.isOnline
-          }}
-        />
-      )}
     </div>
   )
 }
