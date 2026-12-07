@@ -321,35 +321,35 @@ function PointsPurchaseModalContent({
               </CardTitle>
             </CardHeader>
             <CardContent className="space-y-4">
-              <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+              <div className="grid grid-cols-3 gap-2 sm:gap-4">
                 <Button
                   variant={purchaseMethod === "points" ? "default" : "outline"}
                   onClick={() => handleMethodChange("points")}
-                  className={`h-20 flex-col space-y-2 ${
+                  className={`h-auto min-h-[4.5rem] sm:h-20 flex-col space-y-1 sm:space-y-2 px-1 py-2 sm:px-3 ${
                     purchaseMethod === "points" 
                       ? 'bg-orange-500 hover:bg-orange-600 text-white' 
                       : 'hover:border-orange-300'
                   }`}
                 >
-                  <Coins className="w-6 h-6" />
-                  <span className="text-sm font-semibold">100% Points</span>
-                  <span className="text-xs opacity-80">
-                    {productPointsPrice.toLocaleString()} points requis
+                  <Coins className="w-5 h-5 sm:w-6 sm:h-6 shrink-0" />
+                  <span className="text-[11px] sm:text-sm font-semibold leading-tight text-center">100% Points</span>
+                  <span className="text-[10px] sm:text-xs opacity-80 leading-tight text-center">
+                    {productPointsPrice.toLocaleString()} pts
                   </span>
                 </Button>
 
                 <Button
                   variant={purchaseMethod === "mixed" ? "default" : "outline"}
                   onClick={() => handleMethodChange("mixed")}
-                  className={`h-20 flex-col space-y-2 ${
+                  className={`h-auto min-h-[4.5rem] sm:h-20 flex-col space-y-1 sm:space-y-2 px-1 py-2 sm:px-3 ${
                     purchaseMethod === "mixed" 
                       ? 'bg-blue-500 hover:bg-blue-600 text-white' 
                       : 'hover:border-blue-300'
                   }`}
                 >
-                  <Calculator className="w-6 h-6" />
-                  <span className="text-sm font-semibold">Mixte</span>
-                  <span className="text-xs opacity-80">
+                  <Calculator className="w-5 h-5 sm:w-6 sm:h-6 shrink-0" />
+                  <span className="text-[11px] sm:text-sm font-semibold leading-tight text-center">Mixte</span>
+                  <span className="text-[10px] sm:text-xs opacity-80 leading-tight text-center">
                     Points + Espèces
                   </span>
                 </Button>
@@ -357,15 +357,15 @@ function PointsPurchaseModalContent({
                 <Button
                   variant={purchaseMethod === "cash" ? "default" : "outline"}
                   onClick={() => handleMethodChange("cash")}
-                  className={`h-20 flex-col space-y-2 ${
+                  className={`h-auto min-h-[4.5rem] sm:h-20 flex-col space-y-1 sm:space-y-2 px-1 py-2 sm:px-3 ${
                     purchaseMethod === "cash" 
                       ? 'bg-green-500 hover:bg-green-600 text-white' 
                       : 'hover:border-green-300'
                   }`}
                 >
-                  <CreditCard className="w-6 h-6" />
-                  <span className="text-sm font-semibold">100% Espèces</span>
-                  <span className="text-xs opacity-80">
+                  <CreditCard className="w-5 h-5 sm:w-6 sm:h-6 shrink-0" />
+                  <span className="text-[11px] sm:text-sm font-semibold leading-tight text-center">100% Espèces</span>
+                  <span className="text-[10px] sm:text-xs opacity-80 leading-tight text-center">
                     Paiement classique
                   </span>
                 </Button>

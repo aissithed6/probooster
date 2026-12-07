@@ -2000,102 +2000,107 @@ export default function ProductModal({
                   </div>
                 </div>
 
-                {/* Price Section */}
-                <div className="space-y-2">
-                  <div className="flex flex-wrap items-baseline gap-3">
-                    <span className="text-3xl font-bold text-[#ff6600]">
-                      {effectivePrice.toLocaleString()} FCFA
-                    </span>
-                    {effectiveOriginalPrice > effectivePrice && (
-                      <span className="text-xl text-gray-400 line-through">
-                        {effectiveOriginalPrice.toLocaleString()} FCFA
-                      </span>
-                    )}
-                  </div>
-                  <div className="flex items-center space-x-2">
-                    <Coins className="h-4 w-4 text-yellow-500" />
-                    <span className="text-sm text-gray-600">
-                      {computedPointsPrice} points
-                    </span>
-                  </div>
-                </div>
+                {/* Price + Quantity row (quantity on the right, same line as price on mobile) */}
+                <div className="flex items-start justify-between gap-3">
+                  <div className="min-w-0 flex-1 space-y-2">
+                    {/* Price Section */}
+                    <div className="space-y-1">
+                      <div className="flex flex-wrap items-baseline gap-2">
+                        <span className="text-2xl sm:text-3xl font-bold text-[#ff6600]">
+                          {effectivePrice.toLocaleString()} FCFA
+                        </span>
+                        {effectiveOriginalPrice > effectivePrice && (
+                          <span className="text-lg sm:text-xl text-gray-400 line-through">
+                            {effectiveOriginalPrice.toLocaleString()} FCFA
+                          </span>
+                        )}
+                      </div>
+                      <div className="flex items-center space-x-2">
+                        <Coins className="h-4 w-4 text-yellow-500 shrink-0" />
+                        <span className="text-sm text-gray-600">
+                          {computedPointsPrice} points
+                        </span>
+                      </div>
+                    </div>
 
-                {/* Stock Status */}
-                <div className="flex items-center space-x-2">
-                  {productForModal.inStock ? (
-                    <div className="flex items-center space-x-2 text-green-600">
-                      <CheckCircle className="h-4 w-4" />
-                      {typeof (productForModal as any)?.stock === 'number' && Number.isFinite((productForModal as any).stock) ? (
-                        <span className="text-sm font-medium">En stock ({Math.max(0, Math.trunc((productForModal as any).stock))} disponibles)</span>
+                    {/* Stock Status */}
+                    <div className="flex items-center space-x-2">
+                      {productForModal.inStock ? (
+                        <div className="flex items-center space-x-2 text-green-600">
+                          <CheckCircle className="h-4 w-4 shrink-0" />
+                          {typeof (productForModal as any)?.stock === 'number' && Number.isFinite((productForModal as any).stock) ? (
+                            <span className="text-sm font-medium">En stock ({Math.max(0, Math.trunc((productForModal as any).stock))} disponibles)</span>
+                          ) : (
+                            <span className="text-sm font-medium">En stock (∞)</span>
+                          )}
+                        </div>
                       ) : (
-                        <span className="text-sm font-medium">En stock (∞)</span>
+                        <div className="flex items-center space-x-2 text-red-600">
+                          <AlertCircle className="h-4 w-4 shrink-0" />
+                          <span className="text-sm font-medium">Rupture de stock</span>
+                        </div>
                       )}
                     </div>
-                  ) : (
-                    <div className="flex items-center space-x-2 text-red-600">
-                      <AlertCircle className="h-4 w-4" />
-                      <span className="text-sm font-medium">Rupture de stock</span>
-                    </div>
-                  )}
-                </div>
 
-                {isFreeShippingLabelVisible && (
-                  <div className="mt-2">
-                    <Badge className="w-fit bg-gradient-to-r from-emerald-500 to-green-600 text-white border-0 shadow-sm">
-                      Livraison gratuite
-                    </Badge>
+                    {isFreeShippingLabelVisible && (
+                      <div className="mt-1">
+                        <Badge className="w-fit bg-gradient-to-r from-emerald-500 to-green-600 text-white border-0 shadow-sm">
+                          Livraison gratuite
+                        </Badge>
+                      </div>
+                    )}
                   </div>
-                )}
-              </div>
 
-              {/* Quantity Selector */}
-              <div className="space-y-3">
-                <label className="text-sm font-medium text-gray-700">Quantité</label>
-                <div className="flex items-center space-x-3">
-                  <Button
-                    variant="outline"
-                    size="icon"
-                    onClick={() => handleQuantityChange(false)}
-                    disabled={quantity <= 1}
-                    className="transform hover:scale-110 active:scale-95 transition-all duration-300 hover:bg-red-50 hover:border-red-300"
-                  >
-                    <Minus className="h-4 w-4 animate-pulse" />
-                  </Button>
-                  <span className="w-16 text-center font-semibold animate-pulse">{quantity}</span>
-                  <Button
-                    variant="outline"
-                    size="icon"
-                    onClick={() => handleQuantityChange(true)}
-                    disabled={
-                      typeof (productForModal as any)?.stock === 'number' &&
-                      Number.isFinite((productForModal as any).stock) &&
-                      quantity >= Math.max(1, Math.trunc((productForModal as any).stock))
-                    }
-                    className="transform hover:scale-110 active:scale-95 transition-all duration-300 hover:bg-green-50 hover:border-green-300"
-                  >
-                    <Plus className="h-4 w-4 animate-pulse" />
-                  </Button>
+                  {/* Quantity on the right, opposite to price */}
+                  <div className="flex flex-col items-end shrink-0 pt-1">
+                    <label className="text-xs sm:text-sm font-medium text-gray-700 mb-1">Quantité</label>
+                    <div className="flex items-center space-x-2">
+                      <Button
+                        variant="outline"
+                        size="icon"
+                        onClick={() => handleQuantityChange(false)}
+                        disabled={quantity <= 1}
+                        className="h-8 w-8 sm:h-9 sm:w-9 transform hover:scale-110 active:scale-95 transition-all duration-300 hover:bg-red-50 hover:border-red-300"
+                      >
+                        <Minus className="h-3.5 w-3.5 sm:h-4 sm:w-4" />
+                      </Button>
+                      <span className="w-8 sm:w-12 text-center font-semibold text-sm sm:text-base">{quantity}</span>
+                      <Button
+                        variant="outline"
+                        size="icon"
+                        onClick={() => handleQuantityChange(true)}
+                        disabled={
+                          typeof (productForModal as any)?.stock === 'number' &&
+                          Number.isFinite((productForModal as any).stock) &&
+                          quantity >= Math.max(1, Math.trunc((productForModal as any).stock))
+                        }
+                        className="h-8 w-8 sm:h-9 sm:w-9 transform hover:scale-110 active:scale-95 transition-all duration-300 hover:bg-green-50 hover:border-green-300"
+                      >
+                        <Plus className="h-3.5 w-3.5 sm:h-4 sm:w-4" />
+                      </Button>
+                    </div>
+                  </div>
                 </div>
               </div>
 
-              {/* Action Buttons */}
-              <div className="grid grid-cols-2 gap-2 sm:gap-3">
+              {/* Action Buttons - stacked under quantity on mobile */}
+              <div className="flex flex-col gap-2 sm:grid sm:grid-cols-2 sm:gap-3">
                 <Button 
-                  className="min-w-0 whitespace-normal bg-[#ff6600] px-2 py-2 text-xs font-semibold leading-tight text-white hover:bg-[#e55a00] sm:py-3 sm:text-base"
+                  className="min-w-0 w-full whitespace-normal bg-[#ff6600] px-2 py-2.5 text-sm font-semibold leading-tight text-white hover:bg-[#e55a00] sm:py-3 sm:text-base"
                   onClick={handleAddToCart}
                   disabled={!productForModal.inStock}
                 >
-                  <ShoppingCart className="mr-1 h-4 w-4 shrink-0 sm:mr-2 sm:h-5 sm:w-5" />
+                  <ShoppingCart className="mr-2 h-4 w-4 shrink-0 sm:h-5 sm:w-5" />
                   Ajouter au panier
                 </Button>
                 
                 <Button 
                   variant="outline" 
-                  className="group min-w-0 whitespace-normal border-purple-200 px-2 py-2 text-xs leading-tight text-purple-600 hover:border-purple-300 hover:bg-purple-50 sm:py-3 sm:text-base"
+                  className="group min-w-0 w-full whitespace-normal border-purple-200 px-2 py-2.5 text-sm leading-tight text-purple-600 hover:border-purple-300 hover:bg-purple-50 sm:py-3 sm:text-base"
                   onClick={handleBuyWithPoints}
                   disabled={!productForModal.inStock}
                 >
-                  <div className="relative mr-1 shrink-0 sm:mr-2">
+                  <div className="relative mr-2 shrink-0">
                     <Coins className="h-4 w-4 animate-bounce group-hover:animate-spin sm:h-5 sm:w-5" />
                     {/* Pièce animée en haut à droite */}
                     <div className="absolute -top-1 -right-1 w-2 h-2 bg-yellow-400 rounded-full animate-ping group-hover:animate-bounce"></div>
