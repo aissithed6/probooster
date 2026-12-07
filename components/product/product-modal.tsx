@@ -2083,25 +2083,25 @@ export default function ProductModal({
                 </div>
               </div>
 
-              {/* Action Buttons - stacked under quantity on mobile */}
-              <div className="flex flex-col gap-2 sm:grid sm:grid-cols-2 sm:gap-3">
+              {/* Action Buttons - always side by side */}
+              <div className="grid grid-cols-2 gap-2 sm:gap-3">
                 <Button 
-                  className="min-w-0 w-full whitespace-normal bg-[#ff6600] px-2 py-2.5 text-sm font-semibold leading-tight text-white hover:bg-[#e55a00] sm:py-3 sm:text-base"
+                  className="min-w-0 w-full whitespace-normal bg-[#ff6600] px-1.5 py-2.5 text-xs font-semibold leading-tight text-white hover:bg-[#e55a00] sm:px-2 sm:py-3 sm:text-base"
                   onClick={handleAddToCart}
                   disabled={!productForModal.inStock}
                 >
-                  <ShoppingCart className="mr-2 h-4 w-4 shrink-0 sm:h-5 sm:w-5" />
+                  <ShoppingCart className="mr-1 h-3.5 w-3.5 shrink-0 sm:mr-2 sm:h-5 sm:w-5" />
                   Ajouter au panier
                 </Button>
                 
                 <Button 
                   variant="outline" 
-                  className="group min-w-0 w-full whitespace-normal border-purple-200 px-2 py-2.5 text-sm leading-tight text-purple-600 hover:border-purple-300 hover:bg-purple-50 sm:py-3 sm:text-base"
+                  className="group min-w-0 w-full whitespace-normal border-purple-200 px-1.5 py-2.5 text-xs leading-tight text-purple-600 hover:border-purple-300 hover:bg-purple-50 sm:px-2 sm:py-3 sm:text-base"
                   onClick={handleBuyWithPoints}
                   disabled={!productForModal.inStock}
                 >
-                  <div className="relative mr-2 shrink-0">
-                    <Coins className="h-4 w-4 animate-bounce group-hover:animate-spin sm:h-5 sm:w-5" />
+                  <div className="relative mr-1 shrink-0 sm:mr-2">
+                    <Coins className="h-3.5 w-3.5 animate-bounce group-hover:animate-spin sm:h-5 sm:w-5" />
                     {/* Pièce animée en haut à droite */}
                     <div className="absolute -top-1 -right-1 w-2 h-2 bg-yellow-400 rounded-full animate-ping group-hover:animate-bounce"></div>
                     {/* Pièce animée en bas à gauche */}
