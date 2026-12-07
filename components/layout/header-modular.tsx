@@ -172,14 +172,8 @@ export default function HeaderModular({
   const [showUserModal, setShowUserModal] = useState(false)
   const [showCompareModal, setShowCompareModal] = useState(false)
   const [compareListLength, setCompareListLength] = useState(0)
-  const [deliveriesInProgressCount, setDeliveriesInProgressCount] = useState(() => {
-    const cached = readDeliveriesCache()
-    return computeInProgressCounts(cached).deliveriesInProgressCount
-  })
-  const [ordersInProgressCount, setOrdersInProgressCount] = useState(() => {
-    const cached = readDeliveriesCache()
-    return computeInProgressCounts(cached).ordersInProgressCount
-  })
+  const [deliveriesInProgressCount, setDeliveriesInProgressCount] = useState(0)
+  const [ordersInProgressCount, setOrdersInProgressCount] = useState(0)
   const [isClient, setIsClient] = useState(false)
   const [showUserDropdown, setShowUserDropdown] = useState(false)
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false)

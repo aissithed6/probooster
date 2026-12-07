@@ -31,6 +31,7 @@ import AutoScrollRail from "@/components/ui/auto-scroll-rail"
 // Import supprimé - remplacé par le nouveau système de chat global
 import { useRouter } from "next/navigation"
 import { useVendorPresence } from "@/lib/hooks/use-vendor-presence"
+import { useVendorSummary } from "@/lib/hooks/use-vendor-summary"
 
 const UUID_REGEX = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i
 
@@ -65,6 +66,9 @@ function FeaturedSellerCard({
 
   const { isOnline } = useVendorPresence(resolvedVendorId)
   const { summary } = useVendorSummary(resolvedVendorId)
+  const specialties = Array.isArray(seller?.specialties)
+    ? seller.specialties.map((item: unknown) => String(item ?? "").trim()).filter(Boolean)
+    : []
 
   const isSellerOnline = isOnline === true
 
